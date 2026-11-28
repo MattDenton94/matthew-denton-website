@@ -3,14 +3,13 @@ import Base from '../layouts/Base.astro';
 import CrmBoard from '../components/CrmBoard.astro';
 import Phone from '../components/Phone.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import DigitalTakeover from '../components/DigitalTakeover.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
 import { services, process, clients, stats, projects, faqs } from '../data/site';
 
 const featured = projects.find((p) => p.slug === 'party-starters')!;
 const others = ['adamant-aesthetics', 'my-au-pairs', 'harlan', 'nafts', 'creative-pearls', 'tnt-fitness'].map((slug) => projects.find((p) => p.slug === slug)!).filter(Boolean);
-const words = ['custom websites', 'booking systems', 'CRMs', 'back offices', 'brands and logos', 'Meta ads'];
-const marquee = ['Websites', 'Booking systems', 'CRMs', 'Back offices', 'Online stores', 'Logos', 'Branding', 'Meta ads', 'UGC'];
 const path = [
   { when: '2016 to 2020', what: 'Advanced Life Support paramedic', why: 'Four years in emergency care taught me to stay calm, think in systems and look after people properly.' },
   { when: 'Then', what: 'Team lead in AI operations', why: 'Led data and quality teams at Invisible Technologies and FyxerAI. Process, automation and getting the details right.' },
@@ -24,37 +23,41 @@ const values = [
   { t: 'Tested on my own money', d: 'I run my own brands, so the ads and offers I recommend have been tried with my own budget first.' },
 ];
 ---
-<Base title="Matthew Denton | Custom websites, systems, branding and Meta ads">
+<Base title="In Motion Digital | From first click to booked client">
   <!-- HERO -->
   <section class="hero">
-    <div class="hero-bg" aria-hidden="true">
-      <span class="orb o1"></span><span class="orb o2"></span><span class="grid-lines"></span>
-    </div>
+    <canvas class="hero-art" aria-hidden="true"></canvas>
     <div class="wrap hero-inner">
-      <p class="avail" data-h="1"><span class="pulse"></span>Taking on new projects</p>
-      <h1 class="h-title">
-        <span class="ln" data-h="2"><span>I build</span></span>
-        <span class="ln rot-ln" data-h="3">
-          <span class="rot" aria-live="off">
-            {words.map((w, i) => <span class={`w ${i === 0 ? 'on' : ''}`}>{w}</span>)}
-          </span>
-          <span class="sr-only">custom websites, booking systems, CRMs, back offices, brands and Meta ads</span>
-        </span>
-        <span class="ln" data-h="4"><span>that grow your business.</span></span>
-      </h1>
-      <div class="hero-foot" data-h="5">
-        <p class="lede">One person, start to finish. Design, code, branding and ads, built around how your business actually works, so you look the part and your enquiries turn into paying customers.</p>
-        <div class="btn-row">
-          <a class="btn btn-primary btn-big magnet" href="/contact">Start a project <Icon name="arrow" /></a>
-          <a class="btn btn-ghost btn-big" href="/work">See my work</a>
-        </div>
+      <p class="avail"><span class="pulse" aria-hidden="true"></span>Taking on new projects</p>
+      <h1 class="h-title">From first click<br /> to <em>booked client.</em></h1>
+      <p class="lede">I build your website, booking system, and CRM, and manage your Meta ads and social media. One person handles the work from first conversation to launch and beyond.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary btn-big" href="#packages">Explore packages</a>
+        <a class="btn btn-ghost btn-big" href="/work">See my work</a>
       </div>
     </div>
-    <div class="ticker" aria-hidden="true">
-      <div class="tk-track">{[...marquee, ...marquee].map((m) => <span>{m}<i>✦</i></span>)}</div>
-      <div class="tk-track">{[...marquee, ...marquee].map((m) => <span>{m}<i>✦</i></span>)}</div>
+    <button class="motion-control" type="button" hidden>Pause motion</button>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-sec" aria-label="Numbers">
+    <div class="wrap">
+      <dl class="stats">
+        {stats.map((s) => (
+          <div class="stat">
+            <dt>{s.label}</dt>
+            <dd class="num">
+              <span class="stat-readable">{s.prefix}{s.value.toLocaleString('en-GB')}{s.suffix}</span>
+              <span aria-hidden="true">{s.prefix}<span class="count" data-to={s.value}>{s.value.toLocaleString('en-GB')}</span>{s.suffix}</span>
+            </dd>
+            {s.note && <dd class="stat-note">{s.note}</dd>}
+          </div>
+        ))}
+      </dl>
     </div>
   </section>
+
+  <DigitalTakeover />
 
   <!-- CLIENTS -->
   <section class="section clients" aria-labelledby="clients-h">
@@ -99,27 +102,13 @@ const values = [
     </div>
   </section>
 
-  <!-- STATS -->
-  <section class="stats-sec" aria-label="Numbers">
-    <div class="wrap">
-      <dl class="stats">
-        {stats.map((s) => (
-          <div class="stat">
-            <dt>{s.label}</dt>
-            <dd class="num">{s.prefix}<span class="count" data-to={s.value}>{s.value}</span>{s.suffix}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-  </section>
-
   <!-- SERVICES -->
   <section class="section" id="services" aria-labelledby="svc-h">
     <div class="wrap">
       <div class="head">
         <p class="eyebrow">What I build</p>
         <h2 id="svc-h">Everything your business needs to look good and run smoothly.</h2>
-        <p class="lede">Pick one thing or the whole lot. It all works together because the same person builds it.</p>
+        <p class="lede">See what I build and how it works. If you need a back office, online store, branding, or ad creative, ask me about that too.</p>
       </div>
       <ul class="svc-grid">
         {services.map((s, i) => (
@@ -257,32 +246,14 @@ const values = [
 </Base>
 
 <script>
+  import '../scripts/hero-motion.js';
+
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Hero entrance, after the intro loader.
-  const start = () => document.documentElement.classList.add('hero-in');
-  if (document.documentElement.classList.contains('loading')) window.addEventListener('md:ready', start, { once: true });
-  else start();
-
-  // Rotating word in the headline.
-  const ws = Array.from(document.querySelectorAll<HTMLElement>('.rot .w'));
-  if (ws.length && !reduce) {
-    let i = 0;
-    setInterval(() => {
-      const cur = ws[i];
-      i = (i + 1) % ws.length;
-      cur.classList.remove('on');
-      cur.classList.add('off');
-      ws[i].classList.remove('off');
-      ws[i].classList.add('on');
-      setTimeout(() => cur.classList.remove('off'), 700);
-    }, 2400);
-  }
 
   // Count-up numbers.
   const counts = document.querySelectorAll<HTMLElement>('.count');
   if (!reduce && 'IntersectionObserver' in window) {
-    counts.forEach((el) => (el.textContent = '0'));
+    const numberFormat = new Intl.NumberFormat('en-GB');
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (!e.isIntersecting) return;
@@ -292,7 +263,7 @@ const values = [
         const t0 = performance.now();
         const tick = (t: number) => {
           const p = Math.min(1, (t - t0) / 1700);
-          el.textContent = String(Math.round(to * (1 - Math.pow(1 - p, 3))));
+          el.textContent = numberFormat.format(Math.round(to * (1 - Math.pow(1 - p, 3))));
           if (p < 1) requestAnimationFrame(tick);
         };
         requestAnimationFrame(tick);
@@ -309,17 +280,6 @@ const values = [
       card.style.setProperty('--my', `${e.clientY - r.top}px`);
     });
   });
-
-  // Magnetic primary button.
-  if (!reduce && window.matchMedia('(pointer: fine)').matches) {
-    document.querySelectorAll<HTMLElement>('.magnet').forEach((b) => {
-      b.addEventListener('pointermove', (e) => {
-        const r = b.getBoundingClientRect();
-        b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.18}px, ${(e.clientY - r.top - r.height / 2) * 0.3}px)`;
-      });
-      b.addEventListener('pointerleave', () => (b.style.transform = ''));
-    });
-  }
 
   // Live enquiry toast on the systems board.
   const toast = document.querySelector<HTMLElement>('.toast');
@@ -355,47 +315,18 @@ const values = [
 </script>
 
 <style>
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-  /* Hero */
-  .hero { position: relative; overflow: hidden; padding-block: clamp(48px, 7vw, 104px) 0; min-height: calc(100svh - 68px); display: flex; flex-direction: column; justify-content: space-between; gap: clamp(48px, 7vw, 96px); }
-  .hero-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-  .orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .55; }
-  .o1 { width: 46vw; height: 46vw; right: -10vw; top: -14vw; background: radial-gradient(circle, rgba(79,209,184,.5), transparent 65%); animation: float1 16s ease-in-out infinite alternate; }
-  .o2 { width: 34vw; height: 34vw; left: -12vw; bottom: -10vw; background: radial-gradient(circle, rgba(35,102,94,.6), transparent 65%); animation: float2 20s ease-in-out infinite alternate; }
-  @keyframes float1 { to { transform: translate(-8vw, 10vw) scale(1.1); } }
-  @keyframes float2 { to { transform: translate(10vw, -6vw) scale(1.15); } }
-  .grid-lines { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%); }
-  .hero-inner { position: relative; z-index: 1; display: grid; gap: clamp(22px, 3vw, 34px); }
-  .avail { display: inline-flex; align-items: center; gap: 10px; justify-self: start; font-size: .9rem; font-weight: 600; color: var(--ink); border: 1px solid var(--line); background: rgba(255,255,255,.03); padding: 8px 14px; border-radius: 999px; }
-  .pulse { width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 0 0 rgba(61,220,132,.6); animation: pulse 2s infinite; }
-  @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(61,220,132,0); } 100% { box-shadow: 0 0 0 0 rgba(61,220,132,0); } }
-  .h-title { font-size: clamp(2.3rem, 0.9rem + 7vw, 6.4rem); font-weight: 750; letter-spacing: -0.045em; line-height: .98; max-width: none; display: grid; }
-  .ln { display: block; overflow: hidden; padding-bottom: .06em; }
-  .ln > span:not(.rot):not(.sr-only) { display: inline-block; }
-  .rot { position: relative; display: inline-grid; color: var(--accent); font-size: min(1em, 10.4vw); }
-  .rot .w { grid-area: 1 / 1; white-space: nowrap; transform: translateY(105%); opacity: 0; transition: transform .7s cubic-bezier(.2,.8,.2,1), opacity .7s ease; }
-  .rot .w.on { transform: translateY(0); opacity: 1; }
-  .rot .w.off { transform: translateY(-105%); opacity: 0; }
-  .hero-foot { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(24px, 4vw, 64px); align-items: end; margin-top: 8px; }
-  .hero-foot .lede { max-width: 52ch; }
-  .hero-foot .btn-row { justify-content: flex-end; }
-  .btn-big { padding: 17px 28px; font-size: 1.05rem; }
-  .btn :global(.icon) { width: 18px; height: 18px; }
-  @media (max-width: 860px) { .hero-foot { grid-template-columns: 1fr; } .hero-foot .btn-row { justify-content: flex-start; } }
-
-  /* Hero entrance */
-  @media (prefers-reduced-motion: no-preference) {
-    :global(html:not(.hero-in)) [data-h] { opacity: 0; transform: translateY(28px); }
-    [data-h] { transition: opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1); }
-    [data-h="2"] { transition-delay: .08s; } [data-h="3"] { transition-delay: .16s; } [data-h="4"] { transition-delay: .24s; } [data-h="5"] { transition-delay: .4s; }
-  }
-
-  .ticker { position: relative; z-index: 1; border-block: 1px solid var(--line); padding-block: 18px; display: flex; overflow: hidden; background: rgba(255,255,255,.015); }
-  .tk-track { display: flex; flex-shrink: 0; gap: 36px; padding-right: 36px; animation: slide 40s linear infinite; }
-  .tk-track span { display: inline-flex; align-items: center; gap: 36px; font-family: var(--f-display); font-weight: 700; font-size: clamp(1.1rem, .9rem + 1vw, 1.7rem); letter-spacing: -0.02em; color: var(--muted); white-space: nowrap; }
-  .tk-track i { font-style: normal; color: var(--accent); font-size: .8em; }
-  @keyframes slide { to { transform: translateX(-100%); } }
+  .hero { position: relative; isolation: isolate; overflow: hidden; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse at 84% 50%, #112922, var(--bg) 66%); }
+  .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--bg), #090b0ae6 30%, transparent 74%); pointer-events: none; }
+  .hero-art { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; }
+  .hero-inner { display: grid; gap: clamp(20px, 3vw, 34px); padding-block: clamp(74px, 11vw, 158px); }
+  .avail { display: inline-flex; align-items: center; gap: 10px; justify-self: start; font-size: .9rem; font-weight: 600; padding: 7px 13px; border: 1px solid var(--line); border-radius: 999px; }
+  .pulse { width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; }
+  .h-title { font-size: clamp(3rem, 9vw, 7.7rem); font-weight: 750; letter-spacing: -.07em; line-height: .98; text-wrap: initial; }
+  .h-title em { font-style: normal; color: var(--accent); }
+  .hero .lede { max-width: 45ch; }
+  .motion-control { position: absolute; right: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter))); bottom: 14px; padding: 5px 12px; border: 1px solid #51675f; border-radius: 999px; color: var(--ink); background: var(--bg); font: inherit; font-size: .875rem; cursor: pointer; }
+  .motion-control:hover { border-color: var(--accent); }
+  @media (max-width: 570px) { .hero::after { background: linear-gradient(105deg, #090b0af5, #090b0a40); } .h-title br { display: none; } }
 
   /* Heads */
   .head-row { display: flex; justify-content: space-between; align-items: end; gap: 16px 40px; max-width: none; flex-wrap: wrap; }
@@ -436,7 +367,9 @@ const values = [
   @media (max-width: 520px) { .lt-inner { min-height: 120px; padding: 16px; } .lt-inner img { max-height: 80px !important; } .lt-cap { flex-direction: column; gap: 2px; padding: 10px 12px; font-size: .8rem; } .lt-mark { font-size: 1rem; } }
 
   /* Stats */
-  .stats-sec { padding-block: clamp(24px, 4vw, 48px) clamp(56px, 8vw, 104px); }
+  .stats-sec { padding-block: clamp(18px, 3vw, 32px); background: #101b16; border-bottom: 1px solid var(--line); }
+  .stat-readable { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .stat .stat-note { color: var(--muted); font: 500 .9rem var(--f-body); letter-spacing: normal; }
   .stats { margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
   .stat { background: var(--bg-2); padding: clamp(22px, 3vw, 36px); display: flex; flex-direction: column-reverse; gap: 8px; }
   .stat dd { margin: 0; font-family: var(--f-display); font-weight: 750; font-size: clamp(2.6rem, 1.4rem + 3.6vw, 4.4rem); line-height: 1; letter-spacing: -0.045em; background: linear-gradient(180deg, #fff, var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }

@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import WaIcon from '../components/WaIcon.astro';
-import { contact, wa, CRM_INTAKE } from '../data/site';
-const needs = ['Website', 'Booking system', 'CRM', 'Back office', 'Online store', 'Logo and branding', 'Meta ads', 'Ad creative', 'Not sure yet'];
-const audit = ['Tell me about your business and what you need', 'We have a quick chat on WhatsApp or a call', 'You get a clear plan and a fixed quote in writing', 'A 50% deposit and we start building'];
+import { contact, wa, CRM_INTAKE, takeoverPackages } from '../data/site';
+const needs = ['Website', 'Booking system', 'CRM', 'Back office', 'Online store', 'Logo and branding', 'Meta ads', 'Social media management', 'Ad creative', 'Not sure yet'];
+const audit = ['Tell me about your business and what you need', 'We have a quick chat on WhatsApp or a call', 'We agree the scope, price, and timeline in writing', 'Once we agree, I start building'];
 ---
-<Base title="Contact | Matthew Denton" description="Start a project with Matthew Denton: custom websites, booking systems, CRMs, back offices, branding and Meta ads.">
+<Base title="Contact | In Motion Digital" description="Start a project with In Motion Digital. Ask about a Digital Takeover package or tell me what you want to build.">
   <section class="section">
     <div class="wrap grid">
       <div class="left">
@@ -24,6 +24,13 @@ const audit = ['Tell me about your business and what you need', 'We have a quick
         <div class="field"><label for="f-biz">Business name</label><input id="f-biz" name="business" autocomplete="organization" /></div>
         <div class="field"><label for="f-phone">WhatsApp number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="082 123 4567" /></div>
         <div class="field"><label for="f-web">Website or Instagram</label><input id="f-web" name="web" placeholder="yourbusiness.com or @yourbusiness" /></div>
+        <div class="field">
+          <label for="f-package">Package you’re interested in (optional)</label>
+          <select id="f-package" name="package">
+            <option value="">Choose a package</option>
+            {takeoverPackages.map((offer) => <option value={offer.id}>{offer.name}</option>)}
+          </select>
+        </div>
         <fieldset class="field">
           <legend>What do you need?</legend>
           <div class="opts">
@@ -44,6 +51,11 @@ const audit = ['Tell me about your business and what you need', 'We have a quick
 <script define:vars={{ number: contact.whatsappNumber, email: contact.email, CRM_INTAKE }}>
   const form = document.getElementById('enquiry');
   const err = document.getElementById('f-err');
+  const packageField = document.getElementById('f-package');
+  const packageId = new URLSearchParams(location.search).get('package');
+  if ([...packageField.options].some((option) => option.value === packageId)) packageField.value = packageId;
+
+  const selectedPackage = () => packageField.value ? packageField.selectedOptions[0].text : '';
   const build = () => {
     const d = new FormData(form);
     const needs = d.getAll('need').join(', ') || 'Not sure yet';
@@ -51,6 +63,7 @@ const audit = ['Tell me about your business and what you need', 'We have a quick
       (d.get('business') ? `\nBusiness: ${d.get('business')}` : '') +
       (d.get('phone') ? `\nWhatsApp: ${d.get('phone')}` : '') +
       (d.get('web') ? `\nWebsite or Instagram: ${d.get('web')}` : '') +
+      (selectedPackage() ? `\nPackage: ${selectedPackage()}` : '') +
       `\nI need: ${needs}` +
       (d.get('message') ? `\n\n${d.get('message')}` : '');
   };
@@ -62,7 +75,7 @@ const audit = ['Tell me about your business and what you need', 'We have a quick
       const out = new FormData();
       for (const k of ['name', 'business', 'phone', 'message', 'company_url']) out.append(k, String(d.get(k) || ''));
       out.append('website', String(d.get('web') || ''));
-      out.append('needs', d.getAll('need').join(', '));
+      out.append('needs', [selectedPackage(), ...d.getAll('need')].filter(Boolean).join(', '));
       out.append('source', (qs.get('utm_source') || '').toLowerCase() === 'whatsapp' ? 'WhatsApp ad' : 'Website');
       out.append('campaign', qs.get('utm_campaign') || '');
       fetch(CRM_INTAKE, { method: 'POST', body: out, keepalive: true }).catch(() => {});
@@ -95,8 +108,8 @@ const audit = ['Tell me about your business and what you need', 'We have a quick
   .form { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(20px, 3vw, 36px); display: grid; gap: 20px; }
   .field { display: grid; gap: 8px; border: 0; padding: 0; margin: 0; min-width: 0; }
   label, legend { font-weight: 600; font-size: .95rem; padding: 0; }
-  input:not([type=checkbox]), textarea { font: inherit; color: var(--ink); background: var(--bg); border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px; width: 100%; }
-  input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+  input:not([type=checkbox]), textarea, select { font: inherit; color: var(--ink); background: var(--bg); border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px; width: 100%; }
+  input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
   .opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
   .opt { position: relative; }
   .opt input { position: absolute; opacity: 0; }

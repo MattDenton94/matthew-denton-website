@@ -1,0 +1,56 @@
+---
+import { takeoverPackages, takeoverServices, takeoverTerms } from '../data/site';
+---
+<section class="section offers" id="packages" aria-labelledby="packages-h">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Monthly packages</p>
+      <h2 id="packages-h">The Digital Takeover</h2>
+      <p class="lede">Choose all five services or pick the three your business needs most.</p>
+    </div>
+    <div class="package-grid">
+      {takeoverPackages.map((offer, index) => (
+        <article class:list={['package', { featured: index === 0 }]}>
+          <h3>{offer.name}</h3>
+          <p class="price">{offer.price}<span> / month</span></p>
+          <p>{offer.description}</p>
+          <a class:list={['btn', index === 0 ? 'btn-primary' : 'btn-ghost']} href={'/contact?package=' + offer.id}>Ask about {offer.shortName}</a>
+        </article>
+      ))}
+    </div>
+    <p class="terms">{takeoverTerms}</p>
+    <div class="offer-services">
+      <h3>The five services</h3>
+      <dl>
+        {takeoverServices.map(({ title, description }) => (
+          <div><dt>{title}</dt><dd>{description}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .offers { scroll-margin-top: 68px; }
+  .offers .head h2 { font-size: var(--step-4); }
+  .package-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .package { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: clamp(22px, 4vw, 46px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); transition: border-color .25s, transform .25s; }
+  .package.featured { background: radial-gradient(ellipse at 100% 0%, #1a352a, var(--surface) 78%); border-color: #397565; }
+  .package:hover, .package:focus-within { border-color: var(--accent); }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) { .package:hover { transform: translateY(-4px); } }
+  .package h3 { font-size: var(--step-2); }
+  .package p:not(.price), .terms, dd { color: var(--muted); }
+  .price { font: 750 var(--step-4)/1.05 var(--f-display); letter-spacing: -.06em; }
+  .featured .price { color: var(--accent); }
+  .price span { font: 400 var(--step-0) var(--f-body); color: var(--muted); letter-spacing: normal; white-space: nowrap; }
+  .package .btn { margin-top: auto; white-space: normal; }
+  .terms { margin-top: 16px; max-width: 78ch; font-size: .95rem; }
+  .offer-services { display: grid; grid-template-columns: 1fr 2fr; gap: 18px; margin-top: clamp(38px, 6vw, 72px); }
+  .offer-services h3 { font-size: var(--step-2); }
+  dl, dd { margin: 0; }
+  dl div { display: grid; grid-template-columns: minmax(10rem, 1fr) 2fr; gap: 12px; padding-block: 14px; border-top: 1px solid var(--line); }
+  dl div:last-child { border-bottom: 1px solid var(--line); }
+  dt { font-weight: 700; }
+  @media (max-width: 760px) { .offer-services { grid-template-columns: 1fr; } }
+  @media (max-width: 570px) { .package-grid, dl div { grid-template-columns: 1fr; } dl div { gap: 3px; } }
+</style>

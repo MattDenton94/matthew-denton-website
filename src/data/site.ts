@@ -1,3 +1,5 @@
+export const agencyName = 'In Motion Digital';
+
 export const contact = {
   name: 'Matthew Denton',
   email: 'mattdenton94@gmail.com',
@@ -29,10 +31,23 @@ export const services: Service[] = [
   { slug: 'creative', icon: 'play', title: 'Ad creative and UGC', line: 'Scroll-stopping images and short videos that feel real, made for your ads and socials.', items: ['Scripts and hooks', 'Edited video cuts', 'Fresh creative monthly'] },
 ];
 
+export const takeoverPackages = [
+  { id: 'full', name: 'Full Digital Takeover', shortName: 'Full Takeover', price: '$1,500', description: 'Get your website, booking system, CRM, Meta ads, and social media working together.' },
+  { id: 'custom', name: 'Custom Digital Takeover', shortName: 'Custom Takeover', price: '$750', description: 'Choose any three of the five services to suit how your business works today.' },
+];
+export const takeoverServices = [
+  { title: 'Custom website', description: 'Show what you do and give visitors a clear way to enquire.' },
+  { title: 'Custom booking system', description: 'Let customers book online through a system built for your business.' },
+  { title: 'Custom CRM', description: 'Keep enquiries, customer details, and follow-ups in one place.' },
+  { title: 'Meta ads', description: 'Reach potential customers through Facebook and Instagram campaigns.' },
+  { title: 'Social media management', description: 'Keep your social channels active with content that fits your brand.' },
+];
+export const takeoverTerms = 'Meta ads and social media management, when included in your package, continue monthly until you cancel. You pay your ad budget directly to Meta.';
+
 /* ---------- How a project runs ---------- */
 export const process = [
   { t: 'Chat', d: 'A quick call or WhatsApp about your business, what is slowing you down and what you want to build.' },
-  { t: 'Plan and quote', d: 'A clear scope and a fixed price in writing, so you know exactly what you are getting before anything starts.' },
+  { t: 'Agree the scope', d: 'We agree what is included and put the scope, price, and timeline in writing before work begins.' },
   { t: 'Build', d: 'I design and build it, and you see progress along the way. Two rounds of changes are included.' },
   { t: 'Launch and grow', d: 'It goes live, I show you how to use it, and I stay on to support it, add features and run your ads.' },
 ];
@@ -50,9 +65,9 @@ export const clients: Client[] = [
 ];
 
 /* ---------- Numbers (keep these real) ---------- */
-export const stats = [
+export const stats: { value: number; prefix: string; suffix: string; label: string; note?: string }[] = [
   { value: 6, prefix: '', suffix: '', label: 'Active clients right now' },
-  { value: 30, prefix: 'R', suffix: 'k+', label: 'In client sales generated' },
+  { value: 57300, prefix: 'R', suffix: '', label: 'In client sales generated', note: 'And rising.' },
   { value: 7, prefix: '', suffix: '', label: 'Brands built and grown' },
   { value: 5, prefix: '', suffix: '', label: 'Industries served' },
 ];
@@ -329,7 +344,7 @@ export const faqs = [
   },
   {
     q: 'Do I have to take everything?',
-    a: 'No. Some clients start with a logo or a website, others with a booking system or ads. Start with what will make the biggest difference now and add the rest when you are ready.',
+    a: 'Full Digital Takeover includes all five services. With Custom Digital Takeover, you choose the three that will make the biggest difference now. If you have a standalone project in mind, get in touch.',
   },
   {
     q: 'How long does a project take?',
@@ -337,7 +352,11 @@ export const faqs = [
   },
   {
     q: 'How much does it cost?',
-    a: 'Every business is different, so every project gets a fixed quote after a short chat. You see the scope and the price in writing before anything starts, with a 50% deposit to begin.',
+    a: 'Full Digital Takeover is $1,500 a month and Custom Digital Takeover is $750 a month. Get in touch for a quote on other work.',
+  },
+  {
+    q: 'How do management and ad spend work?',
+    a: takeoverTerms,
   },
   {
     q: 'Where are you based?',
