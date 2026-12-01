@@ -58,7 +58,6 @@ const year = new Date().getFullYear();
       email: contact.email,
       areaServed: 'Worldwide',
       description,
-      sameAs: [contact.linkedin],
     })} />
   </head>
   <body>
@@ -99,7 +98,6 @@ const year = new Date().getFullYear();
           <ul style="font-size:.92rem">
             <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
             {!noWhatsApp && <li><a href={wa()} target="_blank" rel="noopener">WhatsApp {contact.whatsappDisplay}</a></li>}
-            <li><a href={contact.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
           </ul>
           <p style="font-size:.85rem">&copy; {year} {agencyName} · <a href="/privacy">Privacy policy</a></p>
         </div>

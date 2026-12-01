@@ -5,7 +5,6 @@ export const contact = {
   email: 'matt@inmotiondigital.agency',
   whatsappDisplay: '+27 60 802 6755',
   whatsappNumber: '27608026755',
-  linkedin: 'https://www.linkedin.com/in/matthew-denton94',
 };
 
 /* Form submissions also land in the CRM as leads (Supabase function "lead-intake"). */
