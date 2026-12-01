@@ -4,13 +4,13 @@ import ProjectCard from '../../components/ProjectCard.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { projects } from '../../data/site';
 ---
-<Base title="Work | In Motion Digital" description="Websites, booking flows, branding and ads for Harlan, Creative Pearls, TNT Fitness, Nautical Aerial & Fitness and more.">
+<Base title="Work | In Motion Digital" description="Custom websites, booking systems, back offices and Meta ads built by In Motion Digital for clinics, event companies, agencies, studios and retail brands.">
   <section class="section">
     <div class="wrap">
       <div class="head">
         <p class="eyebrow">Work</p>
-        <h1>Recent work.</h1>
-        <p class="lede">My own brand and clients across events, skin care, childcare, fitness and jewellery. Different businesses, same job: look the part and turn visitors into customers.</p>
+        <h1>Selected work.</h1>
+        <p class="lede">Client builds across events, skin care, childcare, fitness and retail, plus Harlan, our in-house brand. Different businesses, same job: look the part and turn visitors into customers.</p>
       </div>
       <div class="grid">
         {[...projects].sort((a, b) => (a.slug === 'party-starters' ? -1 : b.slug === 'party-starters' ? 1 : 0)).map((p) => <ProjectCard p={p} />)}

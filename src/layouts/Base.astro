@@ -15,7 +15,7 @@ interface Props {
 const {
   title,
   noWhatsApp = false,
-  description = 'In Motion Digital builds custom websites, booking systems and CRMs, and manages Meta ads and social media. Based in Cape Town, working with businesses anywhere.',
+  description = 'In Motion Digital builds custom websites, booking systems and CRMs, and runs Meta ads and social media for businesses in the US, UK and beyond.',
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -56,7 +56,6 @@ const year = new Date().getFullYear();
       founder: { '@type': 'Person', name: contact.name },
       url: Astro.site?.toString(),
       email: contact.email,
-      telephone: '+' + contact.whatsappNumber,
       areaServed: 'Worldwide',
       description,
       sameAs: [contact.linkedin],
@@ -87,7 +86,7 @@ const year = new Date().getFullYear();
       <div class="wrap footer-grid">
         <div style="display:grid;gap:8px;max-width:38ch">
           <a href="/" class="brand brand-foot" aria-label={agencyName + ", home"}><img class="wordmark" src="/in-motion-wordmark.webp" alt="" width="960" height="98" /></a>
-          <p>Custom websites, booking systems, CRMs, Meta ads and social media management. Based in Cape Town, working with businesses anywhere.</p>
+          <p>Custom websites, booking systems, CRMs, Meta ads and social media management for growing businesses in the US, UK and beyond.</p>
         </div>
         <div style="display:grid;gap:10px">
           <ul>

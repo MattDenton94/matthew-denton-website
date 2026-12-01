@@ -21,8 +21,8 @@ const work = [
 ];
 
 const faqs = [
-  { q: 'How does the $500 Black Friday credit work?', a: 'It comes straight off your build price. A $1,500 website becomes $1,000. It\'s only for the first 10 HVAC companies and the first 10 restaurants or cafés that sign on. Once those spots are gone, the credit is gone.' },
-  { q: 'Is the preview really free?', a: 'Yes. I design a preview of your new homepage at no cost. If you don\'t love it, you walk away and owe nothing.' },
+  { q: 'How does the $500 launch credit work?', a: 'It comes straight off your build price. A $1,500 website becomes $1,000. It\'s only for the first 10 HVAC companies and the first 10 restaurants or cafés that sign on. Once those spots are gone, the credit is gone.' },
+  { q: 'Is the preview really free?', a: 'Yes. We design a preview of your new homepage at no cost. If you don\'t love it, you walk away and owe nothing.' },
   { q: 'What does the full website cost?', a: 'From $1,500, depending on how many pages and features you need, and your $500 credit comes off that. You get a fixed price in writing before anything starts. No surprises.' },
   { q: 'How do I pay?', a: 'Only if you like the preview. A 50% deposit books the build, and the other 50% is due when the site is finished and you\'ve approved it.' },
   { q: 'How fast is it?', a: 'Your preview is usually ready a few days after our call. Most sites go live 2 to 4 weeks after the deposit.' },
@@ -30,11 +30,11 @@ const faqs = [
   { q: 'You\'re not in the US. Is that a problem?', a: 'No. Calls are booked in your time zone, updates come by email, and you see exactly what you\'re getting before you pay a cent.' },
 ];
 ---
-<Base noWhatsApp title="Black Friday: $500 Off Your New Website | In Motion Digital" description="Your website should bring in customers, not send them to competitors. See a free preview of your new site first, then get $500 off your build. Only 10 spots per industry.">
+<Base noWhatsApp title="$500 Off Your New Website | In Motion Digital" description="Your website should bring in customers, not send them to competitors. See a free preview of your new site first, then get $500 off your build. Only 10 spots per industry.">
   <section class="hero">
     <div class="wrap">
       <div class="bf" role="note">
-        <span class="bf-tag">BLACK FRIDAY</span>
+        <span class="bf-tag">LAUNCH OFFER</span>
         <span class="bf-txt"><b>$500 credit</b> off your new website</span>
         <span class="bf-spots"><span class="dots" aria-hidden="true">{Array.from({ length: 10 }, () => <i></i>)}</span><span id="spots-txt">Only 10 spots per industry</span></span>
       </div>
@@ -43,10 +43,10 @@ const faqs = [
       <div class="hero-copy">
         <p class="eyebrow" id="eyebrow">For US business owners</p>
         <h1 id="h1">Your website is sending customers <em>to your competitors.</em></h1>
-        <p class="lede" id="lede">Slow, outdated sites lose calls every day, and you never find out. I'll build a preview of your new one first. Free. Love it, and $500 comes off your build.</p>
+        <p class="lede" id="lede">Slow, outdated sites lose calls every day, and you never find out. We'll build a preview of your new one first. Free. Love it, and $500 comes off your build.</p>
         <ul class="mini" aria-label="What you get">
           <li>Free preview first</li>
-          <li>$500 Black Friday credit</li>
+          <li>$500 launch credit</li>
           <li>Live in 2 to 4 weeks</li>
         </ul>
       </div>
@@ -125,7 +125,7 @@ const faqs = [
       <h2 class="h2 center">See it before you <mark>pay a cent</mark></h2>
       <ol class="steps">
         <li><b>Apply in 60 seconds</b><span>Answer a few quick questions and book a short call.</span></li>
-        <li><b>Get your free preview</b><span>I design your new homepage around your business. No cost, no obligation.</span></li>
+        <li><b>Get your free preview</b><span>We design your new homepage around your business. No cost, no obligation.</span></li>
         <li><b>Love it? Go live</b><span>Your $500 credit comes off the build, then a 50% deposit books it. Most sites go live in 2 to 4 weeks.</span></li>
       </ol>
       <p class="guarantee"><b>No preview you love, no payment.</b> Love it, and you get $500 off. That's the whole deal.</p>
@@ -152,9 +152,9 @@ const faqs = [
     <div class="wrap me-grid">
       <img src="/apply-us/matt.jpg" alt="Matthew Denton" width="240" height="240" loading="lazy" />
       <div>
-        <h2 class="h2">I'm Matt. I build every site myself.</h2>
-        <p>No templates, no outsourcing, no 40-page contracts. I design and code each site by hand, built to make your phone ring. Before this I was a paramedic, so I'm big on clear communication and doing what I said, when I said.</p>
-        <p class="small">Clients in fitness, events, clinics, childcare and retail.</p>
+        <h2 class="h2">I'm Matt, founder of In Motion Digital.</h2>
+        <p>No templates, no outsourcing, no 40-page contracts. Every site is designed and coded in-house, built to make your phone ring. Before this I was a paramedic, so our team runs on clear communication and doing what we said, when we said.</p>
+        <p class="small">Clients in clinics, events, fitness, childcare and retail.</p>
       </div>
     </div>
   </section>
@@ -169,7 +169,7 @@ const faqs = [
   <section class="final">
     <div class="wrap center">
       <h2 class="h2" id="final-h">Stop losing customers to a better website.</h2>
-      <p class="sub">Only 10 spots per industry get the $500 Black Friday credit. Once they're gone, they're gone. It takes 60 seconds to apply.</p>
+      <p class="sub">Only 10 spots per industry get the $500 launch credit. Once they're gone, they're gone. It takes 60 seconds to apply.</p>
       <a class="btn btn-primary" href="#apply">Claim my $500 credit →</a>
     </div>
   </section>
@@ -266,7 +266,7 @@ const faqs = [
   const utm = (qs.get('utm_source') || '').toLowerCase();
   const source = (qs.get('fbclid') || ['facebook', 'fb', 'ig', 'instagram', 'meta'].includes(utm)) ? 'Meta ad' : 'Website';
   const summary = (qualified) =>
-    `${qualified ? 'Applied' : 'Applied but did not qualify'} for a free website preview + Black Friday $500 credit (US ad${niche ? ', ' + niche : ''}). ` +
+    `${qualified ? 'Applied' : 'Applied but did not qualify'} for a free website preview + $500 launch credit (US ad${niche ? ', ' + niche : ''}). ` +
     `Business: ${val('a-biz')} (${ans.type}), ${val('a-city')}. Website now: ${ans.site}${val('a-url') ? ' (' + val('a-url') + ')' : ''}. ` +
     `Budget from $1,500 ($1,000 after $500 credit) + 50% deposit: ${ans.budget}. Wants it live: ${ans.when}.`;
   const toCrm = (qualified) => {

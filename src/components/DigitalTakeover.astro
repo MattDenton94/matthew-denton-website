@@ -1,12 +1,12 @@
 ---
-import { takeoverPackages, takeoverServices, takeoverTerms } from '../data/site';
+import { takeoverPackages, takeoverServices, takeoverTerms, ownershipTerms, oneOffNote } from '../data/site';
 ---
 <section class="section offers" id="packages" aria-labelledby="packages-h">
   <div class="wrap">
     <div class="head">
       <p class="eyebrow">Monthly packages</p>
       <h2 id="packages-h">The Digital Takeover</h2>
-      <p class="lede">Choose all five services or pick the three your business needs most.</p>
+      <p class="lede">Your website, booking, CRM, ads and social media, built and run by one team for one monthly fee. Choose all five, or the three you need most.</p>
     </div>
     <div class="package-grid">
       {takeoverPackages.map((offer, index) => (
@@ -18,7 +18,7 @@ import { takeoverPackages, takeoverServices, takeoverTerms } from '../data/site'
         </article>
       ))}
     </div>
-    <p class="terms">{takeoverTerms}</p>
+    <div class="terms"><p><b>Terms.</b> {takeoverTerms}</p><p><b>Ownership.</b> {ownershipTerms}</p><p class="oneoff">{oneOffNote} <a href="/contact?package=website">Ask for a quote</a></p></div>
     <div class="offer-services">
       <h3>The five services</h3>
       <dl>
@@ -39,12 +39,16 @@ import { takeoverPackages, takeoverServices, takeoverTerms } from '../data/site'
   .package:hover, .package:focus-within { border-color: var(--accent); }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) { .package:hover { transform: translateY(-4px); } }
   .package h3 { font-size: var(--step-2); }
-  .package p:not(.price), .terms, dd { color: var(--muted); }
+  .package p:not(.price), .terms p, dd { color: var(--muted); }
   .price { font: 750 var(--step-4)/1.05 var(--f-display); letter-spacing: -.06em; }
   .featured .price { color: var(--accent); }
   .price span { font: 400 var(--step-0) var(--f-body); color: var(--muted); letter-spacing: normal; white-space: nowrap; }
   .package .btn { margin-top: auto; white-space: normal; }
-  .terms { margin-top: 16px; max-width: 78ch; font-size: .95rem; }
+  .terms { margin-top: 18px; max-width: 80ch; font-size: .95rem; display: grid; gap: 8px; }
+  .terms b { color: var(--ink); }
+  .terms p { margin: 0; }
+  .oneoff { color: var(--ink) !important; }
+  .oneoff a { color: var(--accent); font-weight: 600; }
   .offer-services { display: grid; grid-template-columns: 1fr 2fr; gap: 18px; margin-top: clamp(38px, 6vw, 72px); }
   .offer-services h3 { font-size: var(--step-2); }
   dl, dd { margin: 0; }

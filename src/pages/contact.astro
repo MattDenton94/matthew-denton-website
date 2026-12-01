@@ -1,34 +1,35 @@
 ---
 import Base from '../layouts/Base.astro';
-import WaIcon from '../components/WaIcon.astro';
 import { contact, wa, CRM_INTAKE, takeoverPackages } from '../data/site';
 const needs = ['Website', 'Booking system', 'CRM', 'Back office', 'Online store', 'Logo and branding', 'Meta ads', 'Social media management', 'Ad creative', 'Not sure yet'];
-const audit = ['Tell me about your business and what you need', 'We have a quick chat on WhatsApp or a call', 'We agree the scope, price, and timeline in writing', 'Once we agree, I start building'];
+const audit = ['Tell us about your business and what you need', 'We book a short discovery call in your time zone', 'You get the scope, price and timeline in writing', 'Once you approve, we start building'];
 ---
-<Base title="Contact | In Motion Digital" description="Start a project with In Motion Digital. Ask about a Digital Takeover package or tell me what you want to build.">
+<Base title="Contact | In Motion Digital" description="Start a project with In Motion Digital. Ask about a Digital Takeover package or tell us what you want to build.">
   <section class="section">
     <div class="wrap grid">
       <div class="left">
         <p class="eyebrow">Start a project</p>
-        <h1>Tell me what you want to build.</h1>
-        <p class="lede">Fill this in and it opens WhatsApp with your message ready to send. I reply personally, usually the same day.</p>
+        <h1>Tell us what you want to build.</h1>
+        <p class="lede">Takes about a minute. We reply by email within one business day with next steps and a time for a call.</p>
         <ol class="audit">{audit.map((a) => <li>{a}</li>)}</ol>
         <dl class="ways">
-          <div><dt>WhatsApp</dt><dd><a href={wa()} target="_blank" rel="noopener">{contact.whatsappDisplay}</a></dd></div>
           <div><dt>Email</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>
-          <div><dt>Where</dt><dd>Cape Town, working with businesses anywhere</dd></div>
+          <div><dt>WhatsApp</dt><dd><a href={wa()} target="_blank" rel="noopener">{contact.whatsappDisplay}</a></dd></div>
+          <div><dt>Clients in</dt><dd>United States, United Kingdom, South Africa</dd></div>
         </dl>
       </div>
       <form class="form" id="enquiry" novalidate>
         <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required /></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required /></div>
         <div class="field"><label for="f-biz">Business name</label><input id="f-biz" name="business" autocomplete="organization" /></div>
-        <div class="field"><label for="f-phone">WhatsApp number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="082 123 4567" /></div>
+        <div class="field"><label for="f-phone">Phone <span class="opt-l">optional, include country code</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+1 555 123 4567" /></div>
         <div class="field"><label for="f-web">Website or Instagram</label><input id="f-web" name="web" placeholder="yourbusiness.com or @yourbusiness" /></div>
         <div class="field">
           <label for="f-package">Package you’re interested in (optional)</label>
           <select id="f-package" name="package">
             <option value="">Choose a package</option>
             {takeoverPackages.map((offer) => <option value={offer.id}>{offer.name}</option>)}
+            <option value="website">One-off website build</option>
           </select>
         </div>
         <fieldset class="field">
@@ -41,9 +42,13 @@ const audit = ['Tell me about your business and what you need', 'We have a quick
         </fieldset>
         <div class="field"><label for="f-msg">Anything else? (optional)</label><textarea id="f-msg" name="message" rows="5" placeholder="What does your business do, and what would you like this to help with?"></textarea></div>
         <input name="company_url" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
-        <p class="err" id="f-err" hidden>Add your name so I know who I'm talking to.</p>
-        <button class="btn btn-primary" type="submit"><WaIcon /> Send on WhatsApp</button>
-        <p class="hint">Prefer email? <a id="f-mail" href={`mailto:${contact.email}`}>Send it by email instead</a>.</p>
+        <p class="err" id="f-err" hidden></p>
+        <button class="btn btn-primary" type="submit" id="f-send">Send enquiry</button>
+        <p class="hint">Prefer to chat? <a id="f-wa" href={wa()} target="_blank" rel="noopener">Message us on WhatsApp</a>.</p>
+        <div class="sent" id="f-sent" hidden>
+          <h2>Thanks, it's with us.</h2>
+          <p>We'll email you within one business day with next steps and a time for a short call.</p>
+        </div>
       </form>
     </div>
   </section>
@@ -51,47 +56,55 @@ const audit = ['Tell me about your business and what you need', 'We have a quick
 <script define:vars={{ number: contact.whatsappNumber, email: contact.email, CRM_INTAKE }}>
   const form = document.getElementById('enquiry');
   const err = document.getElementById('f-err');
+  const send = document.getElementById('f-send');
   const packageField = document.getElementById('f-package');
   const packageId = new URLSearchParams(location.search).get('package');
   if ([...packageField.options].some((option) => option.value === packageId)) packageField.value = packageId;
 
+  const val = (k) => String(new FormData(form).get(k) || '').trim();
   const selectedPackage = () => packageField.value ? packageField.selectedOptions[0].text : '';
   const build = () => {
     const d = new FormData(form);
     const needs = d.getAll('need').join(', ') || 'Not sure yet';
-    return `Hi Matt, I'm ${d.get('name')}.` +
-      (d.get('business') ? `\nBusiness: ${d.get('business')}` : '') +
-      (d.get('phone') ? `\nWhatsApp: ${d.get('phone')}` : '') +
-      (d.get('web') ? `\nWebsite or Instagram: ${d.get('web')}` : '') +
+    return `Hi, I'm ${val('name')}.` +
+      (val('business') ? `\nBusiness: ${val('business')}` : '') +
+      (val('email') ? `\nEmail: ${val('email')}` : '') +
+      (val('phone') ? `\nPhone: ${val('phone')}` : '') +
+      (val('web') ? `\nWebsite or Instagram: ${val('web')}` : '') +
       (selectedPackage() ? `\nPackage: ${selectedPackage()}` : '') +
       `\nI need: ${needs}` +
-      (d.get('message') ? `\n\n${d.get('message')}` : '');
+      (val('message') ? `\n\n${val('message')}` : '');
   };
-  // Every enquiry also lands in the CRM as a lead (fire and forget).
-  const toCrm = () => {
-    try {
-      const d = new FormData(form);
-      const qs = new URLSearchParams(location.search);
-      const out = new FormData();
-      for (const k of ['name', 'business', 'phone', 'message', 'company_url']) out.append(k, String(d.get(k) || ''));
-      out.append('website', String(d.get('web') || ''));
-      out.append('needs', [selectedPackage(), ...d.getAll('need')].filter(Boolean).join(', '));
-      out.append('source', (qs.get('utm_source') || '').toLowerCase() === 'whatsapp' ? 'WhatsApp ad' : 'Website');
-      out.append('campaign', qs.get('utm_campaign') || '');
-      fetch(CRM_INTAKE, { method: 'POST', body: out, keepalive: true }).catch(() => {});
-    } catch (x) { /* never block WhatsApp */ }
-  };
-  form.addEventListener('submit', (e) => {
+  const fail = (msg, id) => { err.textContent = msg; err.hidden = false; if (id) form.querySelector(id).focus(); };
+
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!String(new FormData(form).get('name') || '').trim()) { err.hidden = false; form.querySelector('#f-name').focus(); return; }
+    if (!val('name')) return fail("Add your name so we know who we're talking to.", '#f-name');
+    if (!/^\S+@\S+\.\S+$/.test(val('email'))) return fail('Add an email address we can reply to.', '#f-email');
     err.hidden = true;
-    toCrm();
-    window.open(`https://wa.me/${number}?text=${encodeURIComponent(build())}`, '_blank', 'noopener');
+    const qs = new URLSearchParams(location.search);
+    const out = new FormData();
+    for (const k of ['name', 'business', 'email', 'phone', 'message', 'company_url']) out.append(k, val(k));
+    out.append('website', val('web'));
+    out.append('needs', [selectedPackage(), ...new FormData(form).getAll('need')].filter(Boolean).join(', '));
+    out.append('source', (qs.get('utm_source') || '').toLowerCase() === 'whatsapp' ? 'WhatsApp ad' : 'Website');
+    out.append('campaign', qs.get('utm_campaign') || '');
+    send.disabled = true; send.textContent = 'Sending...';
+    try {
+      // Same request the site has always sent; no-cors so a missing CORS header can't block it.
+      await fetch(CRM_INTAKE, { method: 'POST', body: out, mode: 'no-cors', keepalive: true });
+      [...form.children].forEach((el) => { if (el.id !== 'f-sent') el.hidden = true; });
+      document.getElementById('f-sent').hidden = false;
+    } catch (x) {
+      // If the CRM can't be reached, fall back to the visitor's email app so the enquiry is never lost.
+      location.href = `mailto:${email}?subject=${encodeURIComponent('New project enquiry')}&body=${encodeURIComponent(build())}`;
+      send.disabled = false; send.textContent = 'Send enquiry';
+    }
   });
-  document.getElementById('f-mail').addEventListener('click', (e) => {
-    if (!String(new FormData(form).get('name') || '').trim()) return;
+  document.getElementById('f-wa').addEventListener('click', (e) => {
+    if (!val('name')) return;
     e.preventDefault();
-    location.href = `mailto:${email}?subject=${encodeURIComponent('New project enquiry')}&body=${encodeURIComponent(build())}`;
+    window.open(`https://wa.me/${number}?text=${encodeURIComponent(build())}`, '_blank', 'noopener');
   });
 </script>
 <style>
@@ -121,4 +134,10 @@ const audit = ['Tell me about your business and what you need', 'We have a quick
   .btn { justify-self: start; border: 0; cursor: pointer; }
   .err { color: #ff8a7a; font-weight: 600; }
   .hint { color: var(--muted); font-size: .92rem; }
+  .opt-l { font-weight: 400; color: var(--muted); font-size: .85rem; }
+  .form [hidden] { display: none !important; }
+  .sent { display: grid; gap: 8px; }
+  .sent h2 { font-size: var(--step-2); }
+  .sent p { color: var(--muted); }
+  .btn:disabled { opacity: .6; cursor: wait; }
 </style>

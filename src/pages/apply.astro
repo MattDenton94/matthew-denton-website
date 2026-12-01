@@ -14,10 +14,10 @@ const needs = ['Website', 'Booking system', 'Online store', 'CRM', 'Logo and bra
 const faqs = [
   { q: 'What do I get for R5,000?', a: 'A custom website built for your business, plus your Meta ads set up and run for you: ad account, pixel, ad copy and your first campaign. After that you only pay 20% commission on the sales the ads bring in.' },
   { q: 'Is the ad budget included?', a: 'No. Your ad budget is paid straight to Meta from your own card, so you stay in control of it. We agree the amount together, from R100 a day (about R3,000 a month).' },
-  { q: 'How long does it take?', a: 'Most websites are live in 2 to 4 weeks once I have your content. You get a timeline in writing before anything starts.' },
-  { q: 'Do I own the website?', a: 'Yes. It is yours. No monthly retainer to keep it online with me.' },
-  { q: 'How do you track the 20%?', a: 'Sales are tracked through your website, booking system or store, and we agree how they are counted in writing before we start. You see the same numbers I do.' },
-  { q: 'Why do you need to qualify me?', a: 'The offer works when a business already has customers and a little budget for ads. If you are not there yet, I will tell you honestly and point you to what makes sense instead.' },
+  { q: 'How long does it take?', a: 'Most websites are live in 2 to 4 weeks once we have your content. You get a timeline in writing before anything starts.' },
+  { q: 'Do I own the website?', a: 'Yes. It is yours. No monthly retainer to keep it online.' },
+  { q: 'How do you track the 20%?', a: 'Sales are tracked through your website, booking system or store, and we agree how they are counted in writing before we start. You see the same numbers we do.' },
+  { q: 'Why do you need to qualify me?', a: 'The offer works when a business already has customers and a little budget for ads. If you are not there yet, we will tell you honestly and point you to what makes sense instead.' },
 ];
 ---
 <Base title="Website + Ads for R5,000 | In Motion Digital" description="A custom website and Meta ads set up and run for South African businesses. R5,000 once, then 20% only on sales the ads bring in.">
@@ -30,12 +30,12 @@ const faqs = [
         <ul class="ticks">
           <li><b>Custom website, built for you.</b> Designed around your business and how your customers buy or book.</li>
           <li><b>Meta ads set up and run.</b> Ad account, pixel, copy and your first campaign, handled.</li>
-          <li><b>R5,000 once, then 20% on sales.</b> I only earn more when your ads make you money.</li>
+          <li><b>R5,000 once, then 20% on sales.</b> We only earn more when your ads make you money.</li>
           <li><b>No retainer, no hidden fees.</b> You own your website. You deal with me directly.</li>
         </ul>
         <div class="proof">
           <div class="faces">{proof.map((c) => <span style={`background:${c.bg}`}><img src={c.logo} alt={c.name} width="44" height="44" loading="eager" /></span>)}</div>
-          <p><b>R57,300 in client sales</b><br /><span>generated for businesses I work with</span></p>
+          <p><b>R57,300 in client sales</b><br /><span>generated for businesses we work with</span></p>
         </div>
         <div class="criteria">
           <p class="tag">Minimum criteria</p>
@@ -80,7 +80,7 @@ const faqs = [
             <div class="opts" data-name="when">{['This month', 'Next month', 'Just looking'].map((t) => <button type="button" class="opt" data-value={t}>{t}</button>)}</div>
           </div>
           <div class="step" data-step="4" hidden>
-            <p class="good">✓ Good news, you look like a fit. Where should I send your plan?</p>
+            <p class="good">✓ Good news, you look like a fit. Where should we send your plan?</p>
             <label class="q" for="a-name">Your name</label>
             <input id="a-name" name="name" autocomplete="name" />
             <label class="q" for="a-phone">WhatsApp number</label>
@@ -92,12 +92,12 @@ const faqs = [
           <div class="step done" data-step="no" hidden>
             <h3>Not quite yet</h3>
             <p>This offer works best for registered businesses that have been trading for 6+ months with at least R100 a day (about R3,000 a month) for ads. You are not far off.</p>
-            <p>Message me anyway and I will tell you honestly what makes sense for where you are right now.</p>
+            <p>Message us anyway and we will tell you honestly what makes sense for where you are right now.</p>
             <a class="btn btn-ghost" id="no-wa" href="#" target="_blank" rel="noopener"><WaIcon /> Message Matt</a>
           </div>
           <div class="step done" data-step="yes" hidden>
             <h3>Application ready ✓</h3>
-            <p>WhatsApp has opened with your details filled in. <b>Press send</b> and I will reply personally, usually the same day.</p>
+            <p>WhatsApp has opened with your details filled in. <b>Press send</b> and we will reply personally, usually the same day.</p>
             <p class="small">Didn't open? <a id="yes-wa" href="#" target="_blank" rel="noopener">Tap here to send it</a> or WhatsApp {contact.whatsappDisplay}.</p>
           </div>
           <p class="err" id="err" hidden></p>
@@ -181,9 +181,9 @@ const faqs = [
     <div class="wrap">
       <h2 class="h2 center">How it works</h2>
       <ol class="steps">
-        <li><b>Apply</b><span>2 minutes. I check you are a fit and reply personally.</span></li>
-        <li><b>Plan and build</b><span>A quick call, a fixed scope in writing, then I build your site in 2 to 4 weeks.</span></li>
-        <li><b>Launch the ads</b><span>Your campaign goes live and I run it. You pay 20% only on the sales it brings in.</span></li>
+        <li><b>Apply</b><span>2 minutes. We check you are a fit and reply personally.</span></li>
+        <li><b>Plan and build</b><span>A quick call, a fixed scope in writing, then we build your site in 2 to 4 weeks.</span></li>
+        <li><b>Launch the ads</b><span>Your campaign goes live and we run it. You pay 20% only on the sales it brings in.</span></li>
       </ol>
     </div>
   </section>
@@ -199,7 +199,7 @@ const faqs = [
   <section class="final">
     <div class="wrap center">
       <h2 class="h2">Ready for a website that <mark>pays for itself?</mark></h2>
-      <p class="sub">I only take on a few new builds each month, so every client gets my full attention.</p>
+      <p class="sub">We only take on a few new builds each month, so every client gets our full attention.</p>
       <a class="btn btn-primary" href="#apply">Check if I qualify →</a>
     </div>
   </section>
@@ -293,7 +293,7 @@ const faqs = [
     }
     if (cur === 4) {
       if (!val('a-name')) return fail('Add your name.');
-      if (val('a-phone').replace(/\D/g, '').length < 9) return fail('Add a WhatsApp number I can reach you on.');
+      if (val('a-phone').replace(/\D/g, '').length < 9) return fail('Add a WhatsApp number we can reach you on.');
       const link = wa(summary());
       document.getElementById('yes-wa').href = link;
       track('Lead', { content_name: 'website_ads_offer', value: 5000, currency: 'ZAR' });

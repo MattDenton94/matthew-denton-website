@@ -6,21 +6,22 @@ import ProjectCard from '../components/ProjectCard.astro';
 import DigitalTakeover from '../components/DigitalTakeover.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
-import { services, process, clients, stats, projects, faqs } from '../data/site';
+import { services, extraServices, process, clients, stats, projects, faqs } from '../data/site';
+const shownStats = stats.filter((s) => s.value > 0);
 
 const featured = projects.find((p) => p.slug === 'party-starters')!;
 const others = ['adamant-aesthetics', 'my-au-pairs', 'harlan', 'nafts', 'creative-pearls', 'tnt-fitness'].map((slug) => projects.find((p) => p.slug === slug)!).filter(Boolean);
 const path = [
-  { when: '2016 to 2020', what: 'Advanced Life Support paramedic', why: 'Four years in emergency care taught me to stay calm, think in systems and look after people properly.' },
+  { when: '2016 to 2020', what: 'Advanced Life Support paramedic', why: 'Four years in emergency care. Stay calm under pressure, think in systems, and look after people properly.' },
   { when: 'Then', what: 'Team lead in AI operations', why: 'Led data and quality teams at Invisible Technologies and FyxerAI. Process, automation and getting the details right.' },
-  { when: 'Along the way', what: 'Café owner', why: 'I have run a business and worked in it on the same day, so I build tools for how small businesses really work.' },
-  { when: 'Now', what: 'Building for businesses', why: 'Websites, systems, brands and ads for clients across five industries, plus my own brand, Harlan.' },
+  { when: 'Along the way', what: 'Café owner', why: 'Ran a business and worked in it on the same day, so we build tools for how small businesses really work.' },
+  { when: 'Now', what: 'Founder, In Motion Digital', why: 'Websites, systems and ads for clients across five industries, plus our in-house brand, Harlan.' },
 ];
 const values = [
-  { t: 'You deal with me', d: 'No account managers or handovers. The person who builds it is the person who answers your WhatsApp.' },
+  { t: 'Founder-led', d: 'No layers of account managers. You get a direct line to the people building your system.' },
   { t: 'Built, not templated', d: 'Every site and system is coded around your business, so it looks like you and works the way you work.' },
   { t: 'Measured on results', d: 'Enquiries, bookings and sales. Not likes, not reach.' },
-  { t: 'Tested on my own money', d: 'I run my own brands, so the ads and offers I recommend have been tried with my own budget first.' },
+  { t: 'Tested on our own money', d: 'We run our own brand, so every ad and offer we recommend has been tried with our own budget first.' },
 ];
 ---
 <Base title="In Motion Digital | From first click to booked client">
@@ -28,34 +29,34 @@ const values = [
   <section class="hero">
     <canvas class="hero-art" aria-hidden="true"></canvas>
     <div class="wrap hero-inner">
-      <p class="avail"><span class="pulse" aria-hidden="true"></span>Taking on new projects</p>
+      <p class="avail"><span class="pulse" aria-hidden="true"></span>Now taking on new clients</p>
       <h1 class="h-title">From first click<br /> to <em>booked client.</em></h1>
-      <p class="lede">I build your website, booking system, and CRM, and manage your Meta ads and social media. One person handles the work from first conversation to launch and beyond.</p>
+      <p class="lede">We build your website, booking system and CRM, then run your Meta ads and social media. One team and one system, turning clicks into booked clients.</p>
       <div class="btn-row">
         <a class="btn btn-primary btn-big" href="#packages">Explore packages</a>
-        <a class="btn btn-ghost btn-big" href="/work">See my work</a>
+        <a class="btn btn-ghost btn-big" href="/work">See our work</a>
       </div>
     </div>
     <button class="motion-control" type="button" hidden>Pause motion</button>
   </section>
 
   <!-- STATS -->
-  <section class="stats-sec" aria-label="Numbers">
+  {shownStats.length > 0 && <section class="stats-sec" aria-label="Numbers">
     <div class="wrap">
-      <dl class="stats">
-        {stats.map((s) => (
+      <dl class={`stats n${shownStats.length}`} style={`--n:${shownStats.length}`}>
+        {shownStats.map((s) => (
           <div class="stat">
             <dt>{s.label}</dt>
             <dd class="num">
-              <span class="stat-readable">{s.prefix}{s.value.toLocaleString('en-GB')}{s.suffix}</span>
-              <span aria-hidden="true">{s.prefix}<span class="count" data-to={s.value}>{s.value.toLocaleString('en-GB')}</span>{s.suffix}</span>
+              <span class="stat-readable">{s.prefix}{s.value.toFixed(s.decimals ?? 0)}{s.suffix}</span>
+              <span aria-hidden="true">{s.prefix}<span class="count" data-to={s.value} data-dec={s.decimals ?? 0}>{s.value.toFixed(s.decimals ?? 0)}</span>{s.suffix}</span>
             </dd>
             {s.note && <dd class="stat-note">{s.note}</dd>}
           </div>
         ))}
       </dl>
     </div>
-  </section>
+  </section>}
 
   <DigitalTakeover />
 
@@ -65,9 +66,9 @@ const values = [
       <div class="head head-row">
         <div>
           <p class="eyebrow">Clients</p>
-          <h2 id="clients-h">Trusted by businesses across five industries.</h2>
+          <h2 id="clients-h">Trusted by growing businesses.</h2>
         </div>
-        <p class="lede sm">Fitness, events, childcare, jewellery and skin care. Different customers, same goal: look the part and get more bookings.</p>
+        <p class="lede sm">Clinics, event companies, agencies, studios and retail brands. Different customers, same goal: look the part and win more bookings.</p>
       </div>
       <ul class="logo-wall">
         {clients.map((c) => (
@@ -106,9 +107,9 @@ const values = [
   <section class="section" id="services" aria-labelledby="svc-h">
     <div class="wrap">
       <div class="head">
-        <p class="eyebrow">What I build</p>
-        <h2 id="svc-h">Everything your business needs to look good and run smoothly.</h2>
-        <p class="lede">See what I build and how it works. If you need a back office, online store, branding, or ad creative, ask me about that too.</p>
+        <p class="eyebrow">What we build</p>
+        <h2 id="svc-h">Five services. One system that brings customers in.</h2>
+        <p class="lede">Each one works on its own. Together, a click on your ad becomes an enquiry, a booking and a customer you follow up with, without anything slipping through the cracks.</p>
       </div>
       <ul class="svc-grid">
         {services.map((s, i) => (
@@ -120,6 +121,12 @@ const values = [
             <ul class="svc-items">{s.items.map((it) => <li>{it}</li>)}</ul>
           </li>
         ))}
+        <li class="svc svc-more">
+          <span class="svc-n num">+</span>
+          <h3>Also on request</h3>
+          <p>Need something beyond the core five? We build these too, on their own or alongside a package.</p>
+          <ul class="svc-items">{extraServices.map((it) => <li>{it}</li>)}</ul>
+        </li>
       </ul>
     </div>
   </section>
@@ -130,10 +137,10 @@ const values = [
       <div class="sys-copy">
         <p class="eyebrow">Systems</p>
         <h2>Stop running your business from WhatsApp and spreadsheets.</h2>
-        <p class="lede">I build booking systems, CRMs and back offices around the way you already work. Enquiries get answered, bookings land in the diary, and nothing falls through the cracks.</p>
+        <p class="lede">We build booking systems, CRMs and back offices around the way you already work. Enquiries get answered, bookings land in the calendar, and nothing falls through the cracks.</p>
         <ul class="ticks">
           <li>Every enquiry from your website, Instagram, Facebook and WhatsApp in one place</li>
-          <li>Instant replies and reminders that run on their own</li>
+          <li>Automatic confirmations and follow-up reminders</li>
           <li>Your services, staff, prices and rules, not someone else's template</li>
         </ul>
       </div>
@@ -144,7 +151,7 @@ const values = [
           <div class="toast-body">
             <span class="toast-tag">Example</span>
             <span class="toast-t">New enquiry: website quote</span>
-            <span class="toast-s">Replied in 38 s, call booked Thu 10:00</span>
+            <span class="toast-s">Logged and assigned, call booked Thu 10:00</span>
           </div>
         </div>
       </div>
@@ -173,11 +180,11 @@ const values = [
             <li>Photo uploads and Google reviews on autopilot</li>
           </ul>
           <div class="feature-links">
-            <a class="btn btn-primary" href={`/work/${featured.slug}`}>How I built it <Icon name="arrow" /></a>
+            <a class="btn btn-primary" href={`/work/${featured.slug}`}>How we built it <Icon name="arrow" /></a>
             <a class="btn btn-ghost" href={featured.url} target="_blank" rel="noopener">Visit {featured.urlLabel} <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <a class="feature-shots" href={`/work/${featured.slug}`} aria-label={`How I built ${featured.name}`}>
+        <a class="feature-shots" href={`/work/${featured.slug}`} aria-label={`How we built ${featured.name}`}>
           {featured.shots.slice(0, 2).map((sh, i) => <Phone src={sh.src} alt={sh.alt} crop class={`fs fs${i}`} />)}
         </a>
       </div>
@@ -192,7 +199,7 @@ const values = [
     <div class="wrap">
       <div class="head">
         <p class="eyebrow">How it works</p>
-        <h2>From first message to live, without the headaches.</h2>
+        <h2>From first call to launch, without the headaches.</h2>
       </div>
       <ol class="proc">
         {process.map((s, i) => (
@@ -207,14 +214,14 @@ const values = [
     <div class="wrap about-grid">
       <div class="about-photo" data-r>
         <img src="/matt.webp" alt="Matthew Denton" width="720" height="960" loading="lazy" />
-        <span class="ph-tag">Matthew Denton<br /><small>Cape Town, South Africa</small></span>
+        <span class="ph-tag">Matthew Denton<br /><small>Founder, In Motion Digital</small></span>
       </div>
       <div class="about-copy">
-        <p class="eyebrow">About me</p>
+        <p class="eyebrow">About</p>
         <h2 id="about-h">Hi, I'm Matt, founder of In Motion Digital.</h2>
-        <p class="lede">I’m a digital expert based in Cape Town, working across digital strategy, branding, web development, automation, and marketing. I bring those disciplines together so customers can find you, book with you, and hear from you afterward.</p>
-        <p>My path here wasn't typical. I spent four years as an Advanced Life Support paramedic, led data and quality teams in AI operations, and owned a café. Each of those taught me something I bring to every project: stay calm, think in systems, and never forget there is a real person on the other side of the screen.</p>
-        <p>Today I work with fitness studios, party hire companies, childcare agencies, jewellery brands and skin clinics, and I run my own brand, <a href="/work/harlan">Harlan</a>, where I test everything with my own money first.</p>
+        <p class="lede">I started In Motion Digital because most small businesses are sold a pretty website, then left on their own to work out the bookings, the follow-ups and the ads. We build the whole thing as one system, and we stay to run it.</p>
+        <p>My path here wasn't typical. I spent four years as an Advanced Life Support paramedic, led data and quality teams in AI operations, and owned a café. Each taught me something we bring to every project: stay calm, think in systems, and never forget there is a real person on the other side of the screen.</p>
+        <p>Today we work with clinics, event companies, agencies, studios and retail brands, and we run our own brand, <a href="/work/harlan">Harlan</a>, where every tactic gets tested with our own money first.</p>
         <ol class="path">
           {path.map((p) => (<li><span class="when">{p.when}</span><b>{p.what}</b><span class="why">{p.why}</span></li>))}
         </ol>
@@ -260,10 +267,11 @@ const values = [
         const el = e.target as HTMLElement;
         io.unobserve(el);
         const to = Number(el.dataset.to || 0);
+        const dec = Number(el.dataset.dec || 0);
         const t0 = performance.now();
         const tick = (t: number) => {
           const p = Math.min(1, (t - t0) / 1700);
-          el.textContent = numberFormat.format(Math.round(to * (1 - Math.pow(1 - p, 3))));
+          el.textContent = (to * (1 - Math.pow(1 - p, 3))).toFixed(dec);
           if (p < 1) requestAnimationFrame(tick);
         };
         requestAnimationFrame(tick);
@@ -284,10 +292,10 @@ const values = [
   // Live enquiry toast on the systems board.
   const toast = document.querySelector<HTMLElement>('.toast');
   const msgs = [
-    ['New enquiry: website quote', 'Replied in 38 s, call booked Thu 10:00'],
-    ['Instagram DM: jumping castle for Saturday?', 'Answered in 41 s, deposit paid'],
-    ['Booking reminder sent', 'Client confirmed Tue 14:30'],
-    ['Missed call at 19:12', 'Text-back sent, booked Sat 09:30'],
+    ['New enquiry: website quote', 'Logged and assigned, call booked Thu 10:00'],
+    ['Online booking: consultation', 'Confirmation sent, Tue 14:30'],
+    ['Booking reminder sent', 'Client confirmed Wed 11:00'],
+    ['Follow-up due: quote sent Monday', 'Reminder sent to your team'],
   ];
   if (toast) {
     const t = toast.querySelector('.toast-t')!;
@@ -370,13 +378,14 @@ const values = [
   .stats-sec { padding-block: clamp(18px, 3vw, 32px); background: #101b16; border-bottom: 1px solid var(--line); }
   .stat-readable { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .stat .stat-note { color: var(--muted); font: 500 .9rem var(--f-body); letter-spacing: normal; }
-  .stats { margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .stats { margin: 0; display: grid; grid-template-columns: repeat(var(--n, 4), 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
   .stat { background: var(--bg-2); padding: clamp(22px, 3vw, 36px); display: flex; flex-direction: column-reverse; gap: 8px; }
   .stat dd { margin: 0; font-family: var(--f-display); font-weight: 750; font-size: clamp(2.6rem, 1.4rem + 3.6vw, 4.4rem); line-height: 1; letter-spacing: -0.045em; background: linear-gradient(180deg, #fff, var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .stat dt { color: var(--muted); font-weight: 550; }
-  @media (max-width: 860px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 860px) { .stats { grid-template-columns: 1fr; } .stats.n4, .stats.n2 { grid-template-columns: repeat(2, 1fr); } }
 
   /* Services */
+  .svc-more { border-style: dashed; }
   .svc-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 18px); }
   .svc { position: relative; display: grid; gap: 12px; align-content: start; padding: clamp(22px, 2.4vw, 30px); border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); overflow: hidden; transition: transform .4s cubic-bezier(.2,.8,.2,1), border-color .3s; isolation: isolate; }
   .svc::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(79,209,184,.14), transparent 60%); opacity: 0; transition: opacity .3s; }
