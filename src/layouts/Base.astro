@@ -72,7 +72,7 @@ const year = new Date().getFullYear();
           {links.map((l) => (
             <li><a href={l.href} aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a></li>
           ))}
-          <li><a class="btn btn-primary" href="/contact">Start a project</a></li>
+          <li><a class="btn btn-primary" href="/book">Book a call</a></li>
         </ul>
       </div>
     </header>
@@ -93,6 +93,7 @@ const year = new Date().getFullYear();
             <li><a href="/#services">Services</a></li>
             <li><a href="/work">Work</a></li>
             <li><a href="/#about">About</a></li>
+            <li><a href="/book">Book a call</a></li>
             <li><a href="/contact">Contact</a></li>
           </ul>
           <ul style="font-size:.92rem">

@@ -9,6 +9,8 @@ export const contact = {
 
 /* Form submissions also land in the CRM as leads (Supabase function "lead-intake"). */
 export const CRM_INTAKE = 'https://qnabommmawrfnpiekcqz.supabase.co/functions/v1/lead-intake';
+/* Discovery call bookings on /book: free times, booking, cancelling (Supabase function "booking"). */
+export const BOOKING_API = 'https://qnabommmawrfnpiekcqz.supabase.co/functions/v1/booking';
 
 export const wa = (text = "Hi In Motion Digital, I'd like to chat about a project for my business.") =>
   `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(text)}`;

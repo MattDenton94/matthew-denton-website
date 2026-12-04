@@ -11,6 +11,7 @@ const audit = ['Tell us about your business and what you need', 'We book a short
         <p class="eyebrow">Start a project</p>
         <h1>Tell us what you want to build.</h1>
         <p class="lede">Takes about a minute. We reply by email within one business day with next steps and a time for a call.</p>
+        <a class="book-now" href="/book"><b>Rather talk now?</b> Book a free 30-minute call and pick a time that suits you →</a>
         <ol class="audit">{audit.map((a) => <li>{a}</li>)}</ol>
         <dl class="ways">
           <div><dt>Email</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>
@@ -112,6 +113,8 @@ const audit = ['Tell us about your business and what you need', 'We book a short
   @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
   .left { display: grid; gap: 22px; }
   h1 { font-size: var(--step-3); }
+  .book-now { display: block; border: 1.5px solid var(--accent); background: var(--accent-soft); border-radius: 14px; padding: 14px 18px; text-decoration: none; }
+  .book-now b { color: var(--accent); }
   .ways { display: grid; gap: 14px; margin: 8px 0 0; }
   .ways div { border-top: 1px solid var(--line); padding-top: 12px; }
   .ways dt { font-size: .85rem; font-weight: 600; color: var(--muted); }

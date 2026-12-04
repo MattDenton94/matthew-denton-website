@@ -14,11 +14,11 @@ import { takeoverPackages, takeoverServices, takeoverTerms, ownershipTerms, oneO
           <h3>{offer.name}</h3>
           <p class="price">{offer.price}<span> / month</span></p>
           <p>{offer.description}</p>
-          <a class:list={['btn', index === 0 ? 'btn-primary' : 'btn-ghost']} href={'/contact?package=' + offer.id}>Ask about {offer.shortName}</a>
+          <a class:list={['btn', index === 0 ? 'btn-primary' : 'btn-ghost']} href={'/book?package=' + offer.id}>Book a call about {offer.shortName}</a>
         </article>
       ))}
     </div>
-    <div class="terms"><p><b>Terms.</b> {takeoverTerms}</p><p><b>Ownership.</b> {ownershipTerms}</p><p class="oneoff">{oneOffNote} <a href="/contact?package=website">Ask for a quote</a></p></div>
+    <div class="terms"><p><b>Terms.</b> {takeoverTerms}</p><p><b>Ownership.</b> {ownershipTerms}</p><p class="oneoff">{oneOffNote} <a href="/book?package=website">Book a call</a></p></div>
     <div class="offer-services">
       <h3>The five services</h3>
       <dl>
