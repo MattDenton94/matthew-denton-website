@@ -9,6 +9,6 @@ export default defineConfig({
   integrations: [
     sitemap({ filter: (page) => !/\/404\/?$/.test(page) }),
   ],
-  redirects: { '/gyms': '/', '/work/nectra': '/work', '/services': '/#services', '/about': '/#about',
+  redirects: { '/gyms': '/', '/work/nectra': '/work', '/about': '/#about',
     '/work/babyboo': '/work', '/apply-us': '/book' },
 });

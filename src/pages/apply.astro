@@ -3,10 +3,10 @@
 // Built to replace Facebook instant forms with a qualifying application.
 import Base from '../layouts/Base.astro';
 import WaIcon from '../components/WaIcon.astro';
-import { contact, clients, stats, CRM_INTAKE } from '../data/site';
+import { contact, clients, stats, CRM_INTAKE, META_PIXEL_ID } from '../data/site';
 
 // Paste your Meta Pixel ID here (Events Manager > Data sources). Leave empty to skip tracking.
-const PIXEL_ID = '1028847063594072';
+const PIXEL_ID = META_PIXEL_ID;
 
 const proof = clients.slice(0, 7);
 const types = ['Salon or beauty', 'Clinic', 'Gym or fitness', 'Food or café', 'Online store', 'Events', 'Trades or services', 'Other'];
@@ -209,7 +209,7 @@ const faqs = [
 
 <script is:inline define:vars={{ number: contact.whatsappNumber, PIXEL_ID, CRM_INTAKE }}>
   // Meta Pixel (only loads when PIXEL_ID is set)
-  if (PIXEL_ID) {
+  if (PIXEL_ID && !window.fbq) {
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', PIXEL_ID); fbq('track', 'PageView');
   }

@@ -16,13 +16,13 @@ export const contact = {
    GA_ID: Google Analytics 4 measurement ID, e.g. 'G-XXXXXXXXXX'.
    META_PIXEL_ID: the number from Meta Events Manager, e.g. '123456789012345'. */
 export const GA_ID = '';
-export const META_PIXEL_ID = '';
+export const META_PIXEL_ID = '1028847063594072';
 
 /* ---------- Social profiles ----------
    Add full profile URLs. They show in the footer and tell Google these accounts are yours. */
 export const socials: { label: string; url: string }[] = [
-  // { label: 'Instagram', url: 'https://www.instagram.com/...' },
-  // { label: 'Facebook', url: 'https://www.facebook.com/...' },
+  { label: 'Instagram', url: 'https://www.instagram.com/in_motion_digital/' },
+  { label: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61595615517635' },
   // { label: 'LinkedIn', url: 'https://www.linkedin.com/company/...' },
 ];
 

@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { servicePages } from '../data/services';
 import { agencyName, contact, services, extraServices, projects, faqs, takeoverPackages, oneOffNote } from '../data/site';
 
 /* /llms.txt: a plain summary of the site for AI search engines. Built from site.ts, so it stays current. */
@@ -10,7 +11,7 @@ export const GET: APIRoute = ({ site }) => {
 
 ## Services
 
-${services.map((s) => `- ${s.title}: ${s.line}`).join('\n')}
+${servicePages.map((s) => `- [${s.name}](${url('/services/' + s.slug)}): ${s.lede}`).join('\n')}
 - Also: ${extraServices.join(', ')}.
 
 ## Packages

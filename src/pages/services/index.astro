@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import { servicePages } from '../../data/services';
+import { extraServices } from '../../data/site';
+---
+<Base title="Services: Web Design, Booking Systems, CRMs and Meta Ads | In Motion Digital" description="Custom websites, online booking systems, CRMs, Meta ads management and social media management for growing businesses. Each works on its own or together as one system.">
+  <section class="section">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Services</p>
+        <h1>Web design, booking systems, CRMs and Meta ads.</h1>
+        <p class="lede">Five services that each work on their own. Together, a click on your ad becomes an enquiry, a booking and a customer you follow up with.</p>
+      </div>
+      <ul class="svl">
+        {servicePages.map((s, i) => (
+          <li>
+            <a href={`/services/${s.slug}`} class="svl-card">
+              <span class="svl-top"><span class="num">{String(i + 1).padStart(2, '0')}</span><span class="svl-ic"><Icon name={s.icon} /></span></span>
+              <h2>{s.name}</h2>
+              <p>{s.lede}</p>
+              <span class="svl-go">Learn more <Icon name="arrow" /></span>
+            </a>
+          </li>
+        ))}
+        <li class="svl-card svl-more">
+          <span class="svl-top"><span class="num">+</span></span>
+          <h2>Also on request</h2>
+          <p>{extraServices.join(', ')}.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+<style>
+  h1 { font-size: var(--step-4); max-width: 18ch; line-height: 1.02; letter-spacing: -0.04em; }
+  .svl { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 1.6vw, 18px); }
+  .svl-card { height: 100%; display: grid; gap: 12px; align-content: start; padding: clamp(22px, 2.6vw, 30px); border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: inherit; transition: border-color .25s, transform .35s cubic-bezier(.2,.8,.2,1); }
+  a.svl-card:hover { border-color: rgba(79,209,184,.4); transform: translateY(-4px); }
+  .svl-top { display: flex; justify-content: space-between; align-items: center; color: var(--accent); font-weight: 700; font-size: .85rem; }
+  .svl-ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); }
+  .svl-ic :global(svg) { width: 22px; height: 22px; }
+  .svl-card h2 { font-size: var(--step-1); letter-spacing: -0.02em; }
+  .svl-card p { color: var(--muted); font-size: .97rem; }
+  .svl-go { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-weight: 600; font-size: .95rem; margin-top: 4px; }
+  .svl-go :global(svg) { width: 16px; height: 16px; }
+  @media (max-width: 900px) { .svl { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .svl { grid-template-columns: 1fr; } }
+</style>
