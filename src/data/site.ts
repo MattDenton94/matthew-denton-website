@@ -136,6 +136,25 @@ export const videoReviews: VideoReview[] = [
   },
 ];
 
+/* Written reviews, cleaned of filler words only. Never change what the client meant. */
+export type TextReview = { name: string; role: string; business: string; projectSlug?: string; initials: string; paragraphs: string[] };
+
+export const textReviews: TextReview[] = [
+  {
+    name: 'Riana Smith',
+    role: 'Owner',
+    business: 'Creative Pearls',
+    projectSlug: 'creative-pearls',
+    initials: 'RS',
+    paragraphs: [
+      'I can really recommend Matt. He is excellent at what he does and takes pride in his work.',
+      'Since he took over my website, things have really changed, and I get a lot of compliments from my old and existing clients.',
+      "I'm not tech savvy, so anything I ask him, he can sort out. Matt spends time on your website. He is in constant contact with you, suggesting things to change and try. And my sales have increased since he took over.",
+      "He's very nice to work with. I hope you make use of him.",
+    ],
+  },
+];
+
 export type Project = {
   slug: string;
   name: string;

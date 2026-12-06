@@ -10,7 +10,8 @@ import { services, extraServices, process, clients, stats, projects, faqs } from
 import { dims } from '../lib/img';
 import { servicePageByKey } from '../data/services';
 import VideoReview from '../components/VideoReview.astro';
-import { videoReviews } from '../data/site';
+import { videoReviews, textReviews } from '../data/site';
+import TextReview from '../components/TextReview.astro';
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 const shownStats = stats.filter((s) => s.value > 0);
 
@@ -109,6 +110,7 @@ const values = [
   </section>
 
   {videoReviews[0] && <VideoReview r={videoReviews[0]} eyebrow="Client review" heading="Don't take our word for it." />}
+  {textReviews.length > 0 && <section class="section-tight" aria-label="More client reviews"><div class="wrap tr-list">{textReviews.map((r) => <TextReview r={r} />)}</div></section>}
 
   <!-- SERVICES -->
   <section class="section" id="services" aria-labelledby="svc-h">

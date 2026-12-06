@@ -3,7 +3,8 @@ import Base from '../../layouts/Base.astro';
 import Phone from '../../components/Phone.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import VideoReview from '../../components/VideoReview.astro';
-import { projects, videoReviews } from '../../data/site';
+import TextReview from '../../components/TextReview.astro';
+import { projects, videoReviews, textReviews } from '../../data/site';
 
 export function getStaticPaths() {
   return projects.map((p) => ({ params: { slug: p.slug }, props: { p } }));
@@ -12,6 +13,7 @@ const { p } = Astro.props;
 const i = projects.findIndex((x) => x.slug === p.slug);
 const next = projects[(i + 1) % projects.length];
 const review = videoReviews.find((r) => r.projectSlug === p.slug);
+const textReview = textReviews.find((r) => r.projectSlug === p.slug);
 const external = p.url?.startsWith('http');
 const lead = p.shots.slice(0, 2);
 ---
@@ -64,6 +66,7 @@ const lead = p.shots.slice(0, 2);
       </div>
     </section>
 
+    {textReview && <section class="section-tight"><div class="wrap"><p class="eyebrow tr-ey">Client review</p><TextReview r={textReview} linkProject={false} /></div></section>}
     {review && <VideoReview r={review} linkProject={false} eyebrow="Client review" heading={`What ${review.name} says.`} />}
 
     {p.shots.length > 2 && (
@@ -136,4 +139,5 @@ const lead = p.shots.slice(0, 2);
   .next a { display: grid; gap: 6px; text-decoration: none; border-top: 2px solid var(--accent); padding-top: 18px; }
   .next strong { font-family: var(--f-display); font-size: var(--step-3); letter-spacing: -0.03em; }
   .next a:hover strong { color: var(--accent); }
+  .tr-ey { margin-bottom: 16px; }
 </style>
