@@ -5,7 +5,26 @@ export const contact = {
   email: 'matt@inmotiondigital.agency',
   whatsappDisplay: '+27 60 802 6755',
   whatsappNumber: '27608026755',
+  city: 'Cape Town',
+  region: 'Western Cape',
+  country: 'ZA',
+  countryName: 'South Africa',
 };
+
+/* ---------- Tracking ----------
+   Paste the IDs in and redeploy. Each tag only loads once its ID is filled in.
+   GA_ID: Google Analytics 4 measurement ID, e.g. 'G-XXXXXXXXXX'.
+   META_PIXEL_ID: the number from Meta Events Manager, e.g. '123456789012345'. */
+export const GA_ID = '';
+export const META_PIXEL_ID = '';
+
+/* ---------- Social profiles ----------
+   Add full profile URLs. They show in the footer and tell Google these accounts are yours. */
+export const socials: { label: string; url: string }[] = [
+  // { label: 'Instagram', url: 'https://www.instagram.com/...' },
+  // { label: 'Facebook', url: 'https://www.facebook.com/...' },
+  // { label: 'LinkedIn', url: 'https://www.linkedin.com/company/...' },
+];
 
 /* Form submissions also land in the CRM as leads (Supabase function "lead-intake"). */
 export const CRM_INTAKE = 'https://qnabommmawrfnpiekcqz.supabase.co/functions/v1/lead-intake';
