@@ -13,9 +13,10 @@ export const contact = {
 
 /* ---------- Tracking ----------
    Paste the IDs in and redeploy. Each tag only loads once its ID is filled in.
-   GA_ID: Google Analytics 4 measurement ID, e.g. 'G-XXXXXXXXXX'.
+   GA_ID: the Google tag ID from Google Analytics (Admin > Data streams > View tag instructions),
+   either a 'GTM-' container tag or a 'G-' measurement ID.
    META_PIXEL_ID: the number from Meta Events Manager, e.g. '123456789012345'. */
-export const GA_ID = '';
+export const GA_ID = 'GTM-M8Z9Q44C';
 export const META_PIXEL_ID = '1028847063594072';
 
 /* ---------- Social profiles ----------
