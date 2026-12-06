@@ -19,7 +19,7 @@ const {
   title,
   noWhatsApp = false,
   schema = [],
-  description = 'In Motion Digital builds custom websites, booking systems and CRMs, and runs Meta ads and social media for businesses in the US, UK and beyond.',
+  description = 'In Motion Digital builds custom websites, booking systems and CRMs, and runs Meta ads and social media for growing businesses.',
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -138,6 +138,7 @@ const siteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', name:
       .foot-links { display: grid; gap: 10px; }
       .foot-contact, .foot-services { font-size: .92rem; }
       .foot-copy, .foot-loc { font-size: .85rem; }
+      @media (max-width: 760px) { .footer ul { gap: 4px 22px; } .footer ul a { display: inline-flex; align-items: center; min-height: 44px; } }
       .wa-float { position: fixed; right: clamp(16px, 3vw, 28px); bottom: clamp(16px, 3vw, 28px); z-index: 60; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: #25d366; color: #fff; box-shadow: 0 14px 30px -10px rgba(0,0,0,.6); transition: transform .2s ease; }
       .wa-float svg { width: 30px; height: 30px; }
       .wa-float:hover { transform: scale(1.06); }

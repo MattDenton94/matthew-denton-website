@@ -28,7 +28,7 @@ export const servicePages: ServicePage[] = [
     name: 'Web design',
     metaTitle: 'Custom Web Design and Development | In Motion Digital',
     metaDescription:
-      'Custom-coded websites for service businesses, clinics, studios and brands. Fast on every phone, built around your brand and designed to turn visitors into enquiries.',
+      'Custom-coded websites for service businesses, clinics and brands. Fast on every phone and built to turn visitors into enquiries.',
     h1: 'Custom web design that turns visitors into enquiries.',
     lede: 'Hand-coded websites built around your brand and your customers, fast on every phone, with a clear next step on every page.',
     intro: [
@@ -75,7 +75,7 @@ export const servicePages: ServicePage[] = [
     name: 'Booking systems',
     metaTitle: 'Custom Online Booking Systems for Businesses | In Motion Digital',
     metaDescription:
-      'Online booking built into your own website. Customers choose a service and a time, you get confirmations and reminders, and no booking gets lost in WhatsApp.',
+      'Online booking built into your own website. Customers pick a service and a time, and confirmations go out automatically.',
     h1: 'Online booking systems built around how your business works.',
     lede: 'Customers pick a service and a time on your own website, day or night, without a phone call or a back-and-forth.',
     intro: [
@@ -122,7 +122,7 @@ export const servicePages: ServicePage[] = [
     name: 'CRM development',
     metaTitle: 'Custom CRM and Back Office Development | In Motion Digital',
     metaDescription:
-      'A custom CRM that puts every lead, customer and conversation in one place, with follow-up reminders and logins for your team. Built around how your business works.',
+      'A custom CRM with every lead, customer and conversation in one place, plus follow-up reminders and logins for your team.',
     h1: 'A custom CRM so no enquiry goes cold.',
     lede: 'Every lead, customer and conversation in one place, with follow-up reminders so nothing slips through the cracks.',
     intro: [
@@ -168,7 +168,7 @@ export const servicePages: ServicePage[] = [
     name: 'Meta ads management',
     metaTitle: 'Facebook and Instagram Ads Management | In Motion Digital',
     metaDescription:
-      'Meta ads management for small businesses. Facebook and Instagram campaigns set up, tracked and run for enquiries, bookings and sales, with a monthly results report.',
+      'Facebook and Instagram ads set up, tracked and run for enquiries, bookings and sales, with a clear monthly results report.',
     h1: 'Facebook and Instagram ads judged on bookings, not likes.',
     lede: 'Meta ad campaigns planned, set up and run for you, measured on enquiries, bookings and sales.',
     intro: [
@@ -215,7 +215,7 @@ export const servicePages: ServicePage[] = [
     name: 'Social media management',
     metaTitle: 'Social Media Management for Small Businesses | In Motion Digital',
     metaDescription:
-      'Social media management for small businesses. Monthly content plans, posts and captions written for you, scheduled and published so your Instagram and Facebook stay active.',
+      'Social media management for small businesses. Posts planned, written and published so your Instagram and Facebook stay active.',
     h1: 'Social media management that keeps your brand showing up.',
     lede: 'Content planned, written and published for you, so your Instagram and Facebook stay active and on-brand every week.',
     intro: [
