@@ -98,6 +98,44 @@ export const stats: { value: number; decimals?: number; prefix: string; suffix: 
 export type Shot = { src: string; alt: string; kind: 'phone' | 'post' | 'desktop'; caption: string };
 export type Result = { value: string; label: string };
 
+/* A client's own review. Only add real reviews, in the client's words; trim, never reword. */
+export type VideoReview = {
+  name: string;
+  role: string;
+  business: string;
+  projectSlug?: string;
+  video: string;
+  poster: string;
+  captions: string;
+  width: number;
+  height: number;
+  /** ISO date the client recorded or sent it. */
+  date: string;
+  duration: string; // ISO 8601, e.g. PT1M55S
+  quote: string;
+  transcript: string;
+};
+
+export const videoReviews: VideoReview[] = [
+  {
+    name: 'Kerry-Ann',
+    role: 'Owner',
+    business: 'Adamant Aesthetics',
+    projectSlug: 'adamant-aesthetics',
+    video: '/reviews/adamant-review.mp4',
+    poster: '/reviews/adamant-review-poster.jpg',
+    captions: '/reviews/adamant-review.vtt',
+    width: 478,
+    height: 850,
+    date: '2026-12-06',
+    duration: 'PT1M55S',
+    quote:
+      'Matt just blew me away because he was so kind and on it and consistent. It was a breath of fresh air to deal with a service provider who is genuine. He was accommodating. He was professional. I can highly, highly recommend him.',
+    transcript:
+      'OK, just a quick shout out between clients. So Matt Denton from In Motion Digital redid my business\'s website and integrated an online booking system. So basically, I just wanted to give my website and the business a facelift, if you want to call it that, and make it easier for clients to get onto the booking site, find exactly what it is they need, what they\'re looking for, and just make it seamless for them in terms of booking. And Matt just blew me away because he was so kind and on it and consistent. And yeah, he was just very human. And this year, I\'ve been through, like I have been scammed in business, like it\'s been a rough year. And it was so nice and refreshing. It was a breath of fresh air to deal with someone in a service industry or deal with a service provider who is genuine, genuine kind. He was accommodating. He was professional. So I can highly, highly recommend him. And I\'m loving my new website, my booking system. So yeah, if you guys need a referral for a web developer, then let me know. I\'m happy to vouch for Matt. And I\'ll share his details as well, along with this reel because also times are tough. We\'re, you know, the economy is, we\'re struggling here. So if we can support some small businesses, like that\'s changing our lives, you know, as opposed to supporting the big corporations. And yes, maybe AI can do some of the stuff, but it all ends up looking the same, doesn\'t it? So, okay, that\'s a really long shout out. Hey Matt, good job. Five stars.',
+  },
+];
+
 export type Project = {
   slug: string;
   name: string;

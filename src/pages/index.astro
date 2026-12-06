@@ -9,6 +9,8 @@ import Icon from '../components/Icon.astro';
 import { services, extraServices, process, clients, stats, projects, faqs } from '../data/site';
 import { dims } from '../lib/img';
 import { servicePageByKey } from '../data/services';
+import VideoReview from '../components/VideoReview.astro';
+import { videoReviews } from '../data/site';
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 const shownStats = stats.filter((s) => s.value > 0);
 
@@ -105,6 +107,8 @@ const values = [
       </ul>
     </div>
   </section>
+
+  {videoReviews[0] && <VideoReview r={videoReviews[0]} eyebrow="Client review" heading="Don't take our word for it." />}
 
   <!-- SERVICES -->
   <section class="section" id="services" aria-labelledby="svc-h">
