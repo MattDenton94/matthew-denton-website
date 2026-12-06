@@ -53,6 +53,7 @@ const videoSchema = {
         <summary>Read the full transcript</summary>
         <p>{r.transcript}</p>
       </details>
+      <slot />
     </div>
   </div>
   <script type="application/ld+json" set:html={JSON.stringify(videoSchema)} />
@@ -60,7 +61,8 @@ const videoSchema = {
 <style>
   .vr-grid { display: grid; grid-template-columns: minmax(0, 340px) 1fr; gap: clamp(28px, 6vw, 80px); align-items: center; }
   .vr-media video { display: block; width: 100%; height: auto; aspect-ratio: 478 / 850; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); object-fit: cover; }
-  .vr-copy { display: grid; gap: 16px; align-content: start; }
+  .vr-copy { display: grid; gap: 16px; align-content: center; }
+  .vr-copy > :global(.tr) { margin-top: 12px; }
   .vr-copy h2 { font-size: var(--step-3); line-height: 1.05; letter-spacing: -0.03em; }
   .vr-stars { color: var(--accent); letter-spacing: 3px; font-size: 1.1rem; margin: 0; }
   blockquote { margin: 0; }

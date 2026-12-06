@@ -46,6 +46,9 @@ const values = [
     <button class="motion-control" type="button" hidden>Pause motion</button>
   </section>
 
+  <!-- REVIEWS -->
+  {videoReviews[0] && <VideoReview r={videoReviews[0]} eyebrow="Client reviews" heading="Don't take our word for it.">{textReviews.map((r) => <TextReview r={r} />)}</VideoReview>}
+
   <!-- STATS -->
   {shownStats.length > 0 && <section class="stats-sec" aria-label="Numbers">
     <div class="wrap">
@@ -109,8 +112,6 @@ const values = [
     </div>
   </section>
 
-  {videoReviews[0] && <VideoReview r={videoReviews[0]} eyebrow="Client review" heading="Don't take our word for it." />}
-  {textReviews.length > 0 && <section class="section-tight" aria-label="More client reviews"><div class="wrap tr-list">{textReviews.map((r) => <TextReview r={r} />)}</div></section>}
 
   <!-- SERVICES -->
   <section class="section" id="services" aria-labelledby="svc-h">
