@@ -15,6 +15,19 @@ import TextReview from '../components/TextReview.astro';
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 const shownStats = stats.filter((s) => s.value > 0);
 
+/* Proof of results: e-commerce jewellery client (kept anonymous). Figures from their Shopify analytics, 8 Dec 2026. */
+const resultStats = [
+  { value: '+490%', label: 'Monthly sales, November vs August' },
+  { value: 'R33,030', label: 'Sales in November (goal: R30k a month)' },
+  { value: 'R27,637', label: 'Sales in the first 8 days of December' },
+  { value: '8x', label: 'Orders, 1 to 8 Dec vs 1 to 8 Sep' },
+];
+const resultShots = [
+  { src: '/results/six-month-trend.webp', tag: 'Jun to Dec', caption: 'Monthly sales, flat until we started in late September, then climbing every month.', alt: 'Shopify total sales chart from June to December 2026: around R4k to R7k a month until September, then R15k in October, R33k in November and R27.6k by 8 December.' },
+  { src: '/results/nov-vs-aug.webp', tag: 'Nov vs Aug', caption: 'November against August, the last full month before we started: +490% sales.', alt: 'Shopify analytics for November 2026 compared with August 2026: total sales R33,030, up 490%, with 19 orders, up 375%.' },
+  { src: '/results/dec-vs-sep.webp', tag: '1 to 8 Dec', caption: 'The first 8 days of December against the same days in September: +959%.', alt: 'Shopify analytics for 1 to 8 December 2026 compared with 1 to 8 September 2026: total sales R27,637.50, up 959%, with 16 orders, up 700%.' },
+];
+
 const featured = projects.find((p) => p.slug === 'party-starters')!;
 const others = ['adamant-aesthetics', 'my-au-pairs', 'harlan', 'nafts', 'creative-pearls', 'tnt-fitness'].map((slug) => projects.find((p) => p.slug === slug)!).filter(Boolean);
 const path = [
@@ -66,6 +79,32 @@ const values = [
       </dl>
     </div>
   </section>}
+
+  <!-- PROOF OF RESULTS -->
+  <section class="section results" id="results" aria-labelledby="res-h">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Proof of results</p>
+        <h2 id="res-h">From R5.6k a month to <em>R33k a month.</em></h2>
+        <p class="lede sm res-lede">An e-commerce jewellery brand brought us in on 23 September. We rebuilt their store, made their ad creative and took over their Meta ads. These are screenshots straight from their Shopify analytics. Client name kept private.</p>
+      </div>
+      <dl class="res-stats">
+        {resultStats.map((s) => (
+          <div class="res-stat"><dt>{s.label}</dt><dd>{s.value}</dd></div>
+        ))}
+      </dl>
+      <div class="res-shots">
+        {resultShots.map((s, i) => (
+          <figure class={`res-shot${i === 0 ? ' res-wide' : ''}`}>
+            <a href={s.src} target="_blank" rel="noopener" aria-label={`Open full size: ${s.caption}`}>
+              <img src={s.src} alt={s.alt} width="1192" height="578" loading="lazy" decoding="async" />
+            </a>
+            <figcaption><span class="res-tag">{s.tag}</span>{s.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
 
   <DigitalTakeover />
 
@@ -395,6 +434,23 @@ const values = [
   .stat dd { margin: 0; font-family: var(--f-display); font-weight: 750; font-size: clamp(2.6rem, 1.4rem + 3.6vw, 4.4rem); line-height: 1; letter-spacing: -0.045em; background: linear-gradient(180deg, #fff, var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .stat dt { color: var(--muted); font-weight: 550; }
   @media (max-width: 860px) { .stats { grid-template-columns: 1fr; } .stats.n4, .stats.n2 { grid-template-columns: repeat(2, 1fr); } }
+
+  /* Proof of results */
+  .results h2 em { font-style: normal; color: var(--accent); }
+  .res-lede { max-width: 62ch; }
+  .res-stats { margin: 0 0 clamp(24px, 4vw, 40px); display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .res-stat { background: var(--bg-2); padding: clamp(18px, 2.4vw, 28px); display: flex; flex-direction: column-reverse; gap: 6px; }
+  .res-stat dd { margin: 0; font-family: var(--f-display); font-weight: 750; font-size: clamp(1.9rem, 1.2rem + 2vw, 2.9rem); line-height: 1; letter-spacing: -0.04em; color: var(--accent); }
+  .res-stat dt { color: var(--muted); font-weight: 550; font-size: .95rem; }
+  .res-shots { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2vw, 24px); }
+  .res-shot { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .res-shot.res-wide { grid-column: 1 / -1; }
+  .res-shot a { display: block; background: #fff; }
+  .res-shot img { width: 100%; height: auto; transition: transform .4s ease; }
+  .res-shot a:hover img { transform: scale(1.015); }
+  .res-shot figcaption { padding: 14px 18px 16px; color: var(--muted); font-size: .95rem; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+  .res-tag { font: 700 .72rem var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 4px 8px; border-radius: 999px; }
+  @media (max-width: 860px) { .res-stats { grid-template-columns: repeat(2, 1fr); } .res-shots { grid-template-columns: 1fr; } }
 
   /* Services */
   .svc-more { border-style: dashed; }
