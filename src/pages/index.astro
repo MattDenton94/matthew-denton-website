@@ -5,6 +5,7 @@ import Phone from '../components/Phone.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import DigitalTakeover from '../components/DigitalTakeover.astro';
 import CtaBand from '../components/CtaBand.astro';
+import ClientShowcase from '../components/ClientShowcase.astro';
 import Icon from '../components/Icon.astro';
 import { services, extraServices, process, clients, stats, projects, faqs } from '../data/site';
 import { dims } from '../lib/img';
@@ -116,38 +117,9 @@ const values = [
           <p class="eyebrow">Clients</p>
           <h2 id="clients-h">Trusted by growing businesses.</h2>
         </div>
-        <p class="lede sm">Clinics, event companies, agencies, studios and retail brands. Different customers, same goal: look the part and win more bookings.</p>
+        <p class="lede sm">Clinics, event companies, agencies, studios and retail brands. Take a quick tour of the sites we built for them.</p>
       </div>
-      <ul class="logo-wall">
-        {clients.map((c) => (
-          <li class={`logo-tile ${c.wide ? 'wide' : ''}`} style={`--tile:${c.bg}`}>
-            {c.url ? (
-              <a class="lt-link" href={c.url} target="_blank" rel="noopener" aria-label={`Visit the ${c.name} website (opens in a new tab)`}>
-                <div class="lt-inner" data-name={c.name}>
-                  <img src={c.logo} alt={`${c.name} logo`} {...dims(c.logo)} loading="lazy" decoding="async" referrerpolicy="no-referrer" />
-                  {c.mark && <span class="lt-mark">{c.mark}</span>}
-                </div>
-                <span class="lt-cap"><b>{c.name} <span class="lt-go" aria-hidden="true">↗</span></b><span>{c.industry}</span></span>
-              </a>
-            ) : (
-              <>
-                <div class="lt-inner" data-name={c.name}>
-                  <img src={c.logo} alt={`${c.name} logo`} {...dims(c.logo)} loading="lazy" decoding="async" referrerpolicy="no-referrer" />
-                  {c.mark && <span class="lt-mark">{c.mark}</span>}
-                </div>
-                <span class="lt-cap"><b>{c.name}</b>{c.industry}</span>
-              </>
-            )}
-          </li>
-        ))}
-        <li class="logo-tile wide next-tile">
-          <a href="/contact" class="nt-inner">
-            <span class="nt-plus" aria-hidden="true">+</span>
-            <span class="nt-t">Your business next?</span>
-            <span class="nt-s">Let's build something you're proud to show off.</span>
-          </a>
-        </li>
-      </ul>
+      <ClientShowcase />
     </div>
   </section>
 
@@ -394,36 +366,6 @@ const values = [
 
   /* Clients */
   .clients { padding-bottom: clamp(40px, 6vw, 72px); }
-  .logo-wall { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 1.6vw, 18px); }
-  .logo-tile { position: relative; display: grid; grid-template-rows: 1fr auto; border-radius: var(--radius); overflow: hidden; background: var(--surface); border: 1px solid var(--line); transition: transform .4s cubic-bezier(.2,.8,.2,1), border-color .3s; }
-  .logo-tile.wide { grid-column: span 2; }
-  .logo-tile:hover { transform: translateY(-6px); border-color: rgba(79,209,184,.35); }
-  .lt-inner { background: var(--tile); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: clamp(150px, 15vw, 200px); padding: clamp(18px, 3vw, 32px); position: relative; overflow: hidden; }
-  .lt-inner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,.22) 50%, transparent 70%); transform: translateX(-120%); transition: transform .9s ease; pointer-events: none; }
-  .logo-tile:hover .lt-inner::after { transform: translateX(120%); }
-  .lt-inner img { max-width: min(82%, 340px); max-height: 120px; width: auto; height: auto; object-fit: contain; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
-  .logo-tile:hover .lt-inner img { transform: scale(1.05); }
-  .lt-mark { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 1.35rem; color: #1e4e6e; letter-spacing: -0.01em; }
-  .logo-tile:not(.wide) .lt-inner img { max-height: 130px; }
-  .logo-tile[style*='#ffffff'] .lt-inner img, .logo-tile[style*='#fbf7f2'] .lt-inner img { max-height: 110px; }
-  .lt-cap { display: flex; justify-content: space-between; gap: 10px; padding: 12px 16px; font-size: .85rem; color: var(--muted); border-top: 1px solid var(--line); }
-  .lt-cap b { color: var(--ink); font-weight: 650; }
-  .lt-link { display: grid; grid-template-rows: 1fr auto; text-decoration: none; color: inherit; height: 100%; }
-  .lt-go { color: var(--accent); font-weight: 700; display: inline-block; transition: transform .3s; }
-  .logo-tile:hover .lt-go { transform: translate(3px, -3px); }
-  .no-img .lt-inner img { display: none; }
-  .no-img .lt-inner::before { content: attr(data-name); font-family: var(--f-display); font-weight: 750; font-size: 1.6rem; color: #fff; letter-spacing: -0.02em; }
-  .next-tile { border-style: dashed; border-color: rgba(79,209,184,.35); background: transparent; }
-  .nt-inner { display: grid; place-content: center; justify-items: center; gap: 8px; text-align: center; min-height: 100%; padding: clamp(24px, 3vw, 36px); text-decoration: none; color: var(--ink); grid-row: 1 / -1; }
-  .nt-plus { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; font-size: 1.8rem; color: var(--accent-ink); background: var(--accent); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
-  .next-tile:hover .nt-plus { transform: rotate(90deg) scale(1.08); }
-  .nt-t { font-family: var(--f-display); font-weight: 750; font-size: var(--step-2); letter-spacing: -0.03em; }
-  .nt-s { color: var(--muted); font-size: .9rem; }
-  .next-tile .nt-t { font-size: 1.35rem; }
-  .next-tile .nt-plus { width: 44px; height: 44px; font-size: 1.5rem; }
-  .logo-tile:not(.wide) .lt-cap { flex-direction: column; gap: 2px; }
-  @media (max-width: 900px) { .logo-wall { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 520px) { .lt-inner { min-height: 120px; padding: 16px; } .lt-inner img { max-height: 80px !important; } .lt-cap { flex-direction: column; gap: 2px; padding: 10px 12px; font-size: .8rem; } .lt-mark { font-size: 1rem; } }
 
   /* Stats */
   .stats-sec { padding-block: clamp(18px, 3vw, 32px); background: #101b16; border-bottom: 1px solid var(--line); }

@@ -1,0 +1,298 @@
+---
+/* Clients: a moving logo strip, then an interactive tour of each client's live site.
+   The tour auto-advances, scrolls each site inside a phone, and pauses on hover, focus or when off-screen.
+   With reduced motion it stays still and only changes when someone picks a client. */
+import { clients, projects } from '../data/site';
+import { dims } from '../lib/img';
+
+const TONES: Record<string, { bg: string; ink: string }> = {
+  party: { bg: '#f9d3e1', ink: '#3b1a28' },
+  adamant: { bg: '#ead9cf', ink: '#2f2420' },
+  aupairs: { bg: '#dfe8f0', ink: '#16324a' },
+  pearls: { bg: '#ece2d6', ink: '#3a2c20' },
+  nafts: { bg: '#17233a', ink: '#e8eef8' },
+  tnt: { bg: '#2f1915', ink: '#f6e6e1' },
+  harlan: { bg: '#f4ece6', ink: '#2e2521' },
+};
+/* Which logo belongs to which project. */
+const LOGO_FOR: Record<string, string> = {
+  'party-starters': 'Party Starters',
+  'adamant-aesthetics': 'Adamant Aesthetics',
+  'my-au-pairs': 'My Au Pairs',
+  'creative-pearls': 'Creative Pearls',
+  nafts: 'Nautical Aerial & Fitness',
+  'tnt-fitness': 'TNT Fitness',
+  harlan: 'Harlan',
+};
+const order = ['party-starters', 'adamant-aesthetics', 'my-au-pairs', 'creative-pearls', 'nafts', 'tnt-fitness', 'harlan'];
+const tour = order
+  .map((slug) => projects.find((p) => p.slug === slug))
+  .filter((p): p is NonNullable<typeof p> => !!p)
+  .map((p) => {
+    const client = clients.find((c) => c.name === LOGO_FOR[p.slug]);
+    const phones = p.shots.filter((s) => s.kind === 'phone');
+    return {
+      p,
+      client,
+      tone: TONES[p.tone],
+      front: phones[0],
+      back: phones[1] ?? phones[0],
+      industry: client?.industry ?? p.kind,
+    };
+  })
+  .filter((t) => t.front);
+const strip = [...clients, ...clients];
+---
+<div class="cs">
+  <!-- Logo strip: moves on its own, pauses on hover. -->
+  <div class="marquee" aria-label="Some of our clients">
+    <ul class="mq-track">
+      {strip.map((c, i) => (
+        <li class="mq-chip" style={`--chip:${c.bg}`} aria-hidden={i >= clients.length ? 'true' : undefined}>
+          {c.mark ? (
+            <span class="mq-mark"><img src={c.logo} alt="" {...dims(c.logo)} loading="lazy" decoding="async" /> {c.mark}</span>
+          ) : (
+            <img src={c.logo} alt={i >= clients.length ? '' : c.name} {...dims(c.logo)} loading="lazy" decoding="async" />
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <!-- Live tour -->
+  <div class="tour" data-tour>
+    <div class="t-list" role="tablist" aria-label="Choose a client to see their website" aria-orientation="vertical">
+      {tour.map((t, i) => (
+        <button class="t-tab" role="tab" id={`t-tab-${i}`} aria-controls={`t-panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-i={i}>
+          <span class="t-n num">{String(i + 1).padStart(2, '0')}</span>
+          <span class="t-chip" style={`--chip:${t.client?.bg ?? '#fff'}`}>
+            {t.client && <img src={t.client.logo} alt="" {...dims(t.client.logo)} loading="lazy" decoding="async" />}
+          </span>
+          <span class="t-txt"><b>{t.p.name}</b><span>{t.industry}</span></span>
+          <span class="t-bar" aria-hidden="true"><span></span></span>
+        </button>
+      ))}
+    </div>
+
+    <div class="t-stage">
+      {tour.map((t, i) => (
+        <div class={`t-panel ${i === 0 ? 'on' : ''}`} role="tabpanel" id={`t-panel-${i}`} aria-labelledby={`t-tab-${i}`} hidden={i !== 0} style={`--tone:${t.tone.bg};--tone-ink:${t.tone.ink}`}>
+          <div class="t-bg" aria-hidden="true">
+            <span class="t-word">{t.p.name}</span>
+          </div>
+          <div class="t-phones">
+            <figure class="t-phone t-back">
+              <img src={t.back.src} alt="" {...dims(t.back.src)} loading="lazy" decoding="async" />
+            </figure>
+            <figure class="t-phone t-front">
+              <div class="t-screen">
+                <img src={t.front.src} alt={t.front.alt} {...dims(t.front.src)} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+              </div>
+            </figure>
+          </div>
+          <div class="t-card">
+            <p class="t-kind">{t.p.kind}</p>
+            <p class="t-lesson">{t.p.lesson}</p>
+            <div class="t-links">
+              <a href={`/work/${t.p.slug}`}>How we built it</a>
+              {t.p.url && <a class="visit" href={t.p.url} target="_blank" rel="noopener">Visit the site <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>}
+            </div>
+          </div>
+        </div>
+      ))}
+      <button class="t-pause" type="button" aria-pressed="false" hidden>Pause tour</button>
+    </div>
+  </div>
+
+  <a href="/contact" class="next">
+    <span class="next-plus" aria-hidden="true">+</span>
+    <span><b>Your business next?</b> Let's build something you're proud to show off.</span>
+    <span class="next-go" aria-hidden="true">→</span>
+  </a>
+</div>
+
+<style>
+  .cs { display: grid; gap: clamp(28px, 4vw, 48px); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* Marquee */
+  .marquee { overflow: hidden; margin-inline: calc(var(--gutter) * -1); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .mq-track { list-style: none; margin: 0; padding: 4px 0; display: flex; gap: 14px; width: max-content; animation: mq 38s linear infinite; }
+  .marquee:hover .mq-track { animation-play-state: paused; }
+  .mq-chip { flex: none; height: 84px; padding: 0 30px; display: grid; place-items: center; border-radius: 16px; background: var(--chip); border: 1px solid var(--line); }
+  .mq-chip img { height: 44px; width: auto; max-width: 190px; object-fit: contain; }
+  .mq-mark { display: flex; align-items: center; gap: 10px; font: 700 1.1rem Georgia, 'Times New Roman', serif; color: #1e4e6e; }
+  .mq-mark img { height: 40px; width: 40px; }
+  @keyframes mq { to { transform: translateX(calc(-50% - 7px)); } }
+
+  /* Tour layout */
+  .tour { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: clamp(16px, 2.4vw, 28px); align-items: stretch; }
+  .t-list { display: grid; gap: 8px; align-content: start; }
+  .t-tab { position: relative; display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--muted); font: inherit; text-align: left; cursor: pointer; overflow: hidden; transition: background .3s, border-color .3s, color .3s, transform .4s cubic-bezier(.2,.8,.2,1); }
+  .t-tab:hover { border-color: rgba(79,209,184,.35); color: var(--ink); }
+  .t-tab[aria-selected='true'] { background: var(--surface-2); border-color: rgba(79,209,184,.45); color: var(--ink); transform: translateX(6px); }
+  .t-n { font-size: .78rem; font-weight: 650; color: var(--muted); }
+  .t-tab[aria-selected='true'] .t-n { color: var(--accent); }
+  .t-chip { width: 54px; height: 38px; border-radius: 9px; background: var(--chip); display: grid; place-items: center; padding: 5px; }
+  .t-chip img { height: 28px; width: auto; max-width: 44px; object-fit: contain; }
+  .t-txt { display: grid; line-height: 1.25; min-width: 0; }
+  .t-txt b { color: inherit; font-weight: 650; font-size: .98rem; }
+  .t-txt span { font-size: .8rem; color: var(--muted); }
+  .t-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: transparent; }
+  .t-bar span { display: block; height: 100%; width: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+  .t-tab[aria-selected='true'] .t-bar span { transform: scaleX(1); }
+
+  /* Stage */
+  .t-stage { position: relative; min-height: clamp(460px, 46vw, 600px); border-radius: calc(var(--radius) + 6px); overflow: hidden; background: var(--surface); border: 1px solid var(--line); isolation: isolate; }
+  .t-panel { position: absolute; inset: 0; background: var(--tone); color: var(--tone-ink); display: grid; }
+  .t-panel[hidden] { display: none; }
+  .t-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .t-word { position: absolute; left: 4%; top: 6%; max-width: 46%; font-family: var(--f-display); font-weight: 800; font-size: clamp(2.6rem, 5.4vw, 4.6rem); line-height: .92; letter-spacing: -.05em; color: var(--tone-ink); opacity: .12; }
+  .t-phones { position: absolute; inset: 0; }
+  .t-phone { margin: 0; position: absolute; background: #0c0d10; padding: 7px; border-radius: 30px; box-shadow: 0 0 0 1px rgba(255,255,255,.07) inset, 0 40px 70px -30px rgba(0,0,0,.6); }
+  .t-front { width: clamp(190px, 21vw, 260px); left: 60%; top: 7%; translate: -50% 0; z-index: 2; }
+  .t-back { width: clamp(150px, 16vw, 200px); left: 60%; top: 16%; translate: 40% 0; rotate: 7deg; opacity: .95; }
+  .t-back img { width: 100%; height: auto; aspect-ratio: 9 / 17; object-fit: cover; object-position: top; border-radius: 23px; }
+  .t-screen { aspect-ratio: 9 / 17; overflow: hidden; border-radius: 23px; background: #fff; }
+  .t-screen img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
+  .t-card { position: absolute; left: clamp(14px, 2vw, 24px); bottom: clamp(14px, 2vw, 24px); z-index: 3; max-width: min(300px, calc(100% - 28px)); display: grid; gap: 8px; padding: 16px 18px; border-radius: 16px; background: rgba(9,11,10,.78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--ink); border: 1px solid rgba(255,255,255,.08); }
+  .t-kind { font-size: .78rem; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .t-lesson { font-size: .98rem; line-height: 1.45; }
+  .t-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .t-links a { min-height: 40px; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); text-decoration: none; font-size: .86rem; font-weight: 600; color: var(--ink); transition: border-color .2s, background .2s; }
+  .t-links a:hover { border-color: var(--accent); }
+  .t-links .visit { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .t-links .visit:hover { background: #7fe0cd; }
+  .t-pause { position: absolute; right: 14px; top: 14px; z-index: 4; min-height: 36px; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); background: rgba(9,11,10,.7); color: var(--ink); font: inherit; font-size: .82rem; cursor: pointer; }
+  .t-pause:hover { border-color: var(--accent); }
+
+  /* Next */
+  .next { display: flex; align-items: center; gap: 16px; padding: 18px 22px; border: 1px dashed rgba(79,209,184,.4); border-radius: var(--radius); text-decoration: none; color: var(--muted); transition: border-color .3s, background .3s; }
+  .next b { color: var(--ink); font-family: var(--f-display); font-size: 1.15rem; margin-right: 6px; }
+  .next:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .next-plus { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); font-size: 1.4rem; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .next:hover .next-plus { transform: rotate(90deg); }
+  .next-go { margin-left: auto; color: var(--accent); font-size: 1.3rem; transition: transform .3s; }
+  .next:hover .next-go { transform: translateX(4px); }
+
+  /* Motion (only when the visitor hasn't asked for less) */
+  @media (prefers-reduced-motion: no-preference) {
+    .tour.moving .t-tab[aria-selected='true'] .t-bar span { transform: scaleX(0); animation: fill var(--dur, 7s) linear forwards; }
+    .tour.paused .t-bar span { animation-play-state: paused !important; }
+    .t-panel.on .t-front { animation: rise .8s cubic-bezier(.2,.8,.2,1) both; }
+    .t-panel.on .t-back { animation: slide 1s .12s cubic-bezier(.2,.8,.2,1) both; }
+    .t-panel.on .t-card { animation: up .7s .25s cubic-bezier(.2,.8,.2,1) both; }
+    .t-panel.on .t-word { animation: drift 9s ease-out both; }
+    .tour.moving .t-panel.on .t-screen img { animation: scrollsite var(--dur, 7s) ease-in-out both; }
+    .tour.paused .t-panel.on * { animation-play-state: paused; }
+    .t-panel.on { animation: fadein .5s ease both; }
+  }
+  @keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(60px) rotate(-3deg); } to { opacity: 1; transform: none; } }
+  @keyframes slide { from { opacity: 0; transform: translate(60px, 30px) rotate(6deg); } to { opacity: .95; transform: none; } }
+  @keyframes up { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+  @keyframes drift { from { transform: translateX(8%); } to { transform: translateX(0); } }
+  @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes scrollsite { 0%, 14% { object-position: 50% 0%; } 86%, 100% { object-position: 50% 100%; } }
+  @media (prefers-reduced-motion: reduce) { .mq-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; } .mq-chip[aria-hidden='true'] { display: none; } .marquee { mask-image: none; -webkit-mask-image: none; margin-inline: 0; } }
+
+  /* Phones and tablets */
+  @media (max-width: 900px) {
+    .t-word { max-width: 90%; font-size: 2.4rem; top: auto; bottom: 34%; opacity: .1; }
+    .tour { grid-template-columns: 1fr; }
+    .t-list { grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; scrollbar-width: none; }
+    .t-list::-webkit-scrollbar { display: none; }
+    .t-tab { scroll-snap-align: start; }
+    .t-tab[aria-selected='true'] { transform: none; }
+    .t-stage { min-height: 540px; }
+    .t-front { width: 200px; top: 5%; left: 50%; translate: -62% 0; }
+    .t-back { width: 160px; top: 12%; left: 50%; translate: 22% 0; }
+    .t-card { right: clamp(14px, 2vw, 24px); max-width: none; }
+  }
+  @media (max-width: 520px) {
+    .mq-chip { height: 64px; padding: 0 20px; } .mq-chip img { height: 32px; max-width: 140px; }
+    .t-stage { min-height: 560px; }
+    .t-front { width: 172px; translate: -70% 0; } .t-back { width: 138px; translate: 10% 0; }
+    .next { flex-wrap: wrap; } .next-go { display: none; }
+  }
+</style>
+
+<script>
+  const tour = document.querySelector<HTMLElement>('[data-tour]');
+  if (tour) {
+    const tabs = Array.from(tour.querySelectorAll<HTMLButtonElement>('.t-tab'));
+    const panels = Array.from(tour.querySelectorAll<HTMLElement>('.t-panel'));
+    const pauseBtn = tour.querySelector<HTMLButtonElement>('.t-pause')!;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const DUR = 7000;
+    tour.style.setProperty('--dur', `${DUR}ms`);
+    let current = 0;
+    let userPaused = false;
+    let hovering = false;
+    let visible = false;
+
+    const restart = (el: Element | null) => {
+      if (!el) return;
+      el.querySelectorAll<HTMLElement>('*').forEach((n) => { n.style.animation = 'none'; void n.offsetWidth; n.style.animation = ''; });
+    };
+
+    const show = (i: number, focus = false) => {
+      current = (i + tabs.length) % tabs.length;
+      tabs.forEach((t, j) => {
+        const on = j === current;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+      });
+      panels.forEach((p, j) => {
+        const on = j === current;
+        p.hidden = !on;
+        p.classList.toggle('on', on);
+      });
+      restart(panels[current]);
+      restart(tabs[current]);
+      if (focus) tabs[current].focus();
+      // Keep the active chip in view on phones.
+      const list = tabs[current].parentElement!;
+      if (list.scrollWidth > list.clientWidth) {
+        list.scrollTo({ left: tabs[current].offsetLeft - list.offsetLeft, behavior: reduce.matches ? 'auto' : 'smooth' });
+      }
+    };
+
+    const sync = () => {
+      const canMove = !reduce.matches;
+      pauseBtn.hidden = !canMove;
+      tour.classList.toggle('moving', canMove);
+      tour.classList.toggle('paused', !canMove || userPaused || hovering || !visible || document.hidden);
+    };
+
+    // When the progress bar on the active tab fills, move to the next client.
+    tabs.forEach((t) => t.querySelector('.t-bar span')!.addEventListener('animationend', () => { if (tour.classList.contains('moving') && !tour.classList.contains('paused')) show(current + 1); }));
+
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(i));
+      t.addEventListener('keydown', (e) => {
+        const keys: Record<string, number> = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+        if (e.key in keys) { e.preventDefault(); show(current + keys[e.key], true); }
+        if (e.key === 'Home') { e.preventDefault(); show(0, true); }
+        if (e.key === 'End') { e.preventDefault(); show(tabs.length - 1, true); }
+      });
+    });
+
+    pauseBtn.addEventListener('click', () => {
+      userPaused = !userPaused;
+      pauseBtn.setAttribute('aria-pressed', String(userPaused));
+      pauseBtn.textContent = userPaused ? 'Play tour' : 'Pause tour';
+      sync();
+    });
+    tour.addEventListener('pointerenter', () => { hovering = true; sync(); });
+    tour.addEventListener('pointerleave', () => { hovering = false; sync(); });
+    tour.addEventListener('focusin', () => { hovering = true; sync(); });
+    tour.addEventListener('focusout', (e) => { if (!tour.contains(e.relatedTarget as Node)) { hovering = false; sync(); } });
+    document.addEventListener('visibilitychange', sync);
+    reduce.addEventListener('change', sync);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }, { threshold: 0.35 }).observe(tour);
+    } else { visible = true; }
+    sync();
+  }
+</script>
