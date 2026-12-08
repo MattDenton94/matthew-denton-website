@@ -12,7 +12,7 @@ const TONES: Record<string, { bg: string; ink: string }> = {
   pearls: { bg: '#ece2d6', ink: '#3a2c20' },
   nafts: { bg: '#17233a', ink: '#e8eef8' },
   tnt: { bg: '#2f1915', ink: '#f6e6e1' },
-  harlan: { bg: '#f4ece6', ink: '#2e2521' },
+  harlan: { bg: '#121110', ink: '#c9a96a' },
 };
 /* Which logo belongs to which project. */
 const LOGO_FOR: Record<string, string> = {
@@ -184,7 +184,7 @@ const strip = [...clients, ...clients];
     .t-panel.on .t-card { animation: up .7s .25s cubic-bezier(.2,.8,.2,1) both; }
     .t-panel.on .t-word { animation: drift 9s ease-out both; }
     .tour.moving .t-panel.on .t-screen img { animation: scrollsite var(--dur, 7s) ease-in-out both; }
-    .tour.paused .t-panel.on * { animation-play-state: paused; }
+    .tour.paused .t-panel.on .t-screen img { animation-play-state: paused; }
     .t-panel.on { animation: fadein .5s ease both; }
   }
   @keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }

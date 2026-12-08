@@ -80,7 +80,7 @@ export const clients: Client[] = [
   { name: 'Party Starters', industry: 'Events and party hire', logo: '/clients/party-starters.webp', bg: '#ffffff', url: 'https://www.partystarters.co.za' },
   { name: 'Nautical Aerial & Fitness', industry: 'Fitness', logo: '/clients/nautical.webp', bg: '#2a4560', url: 'https://www.nafts.co.za' },
   { name: 'Adamant Aesthetics', industry: 'Skin and laser clinic', logo: '/clients/adamant.webp', bg: '#faf6f2', wide: true, url: 'https://www.adamantaesthetics.co.za' },
-  { name: 'Harlan', industry: 'Jewellery', logo: '/clients/harlan.webp', bg: '#fbf7f2', wide: true, url: 'https://harlan.co.za' },
+  { name: 'Harlan', industry: 'Jewellery', logo: '/clients/harlan.webp', bg: '#fbf7f2', wide: true },
   { name: 'My Au Pairs', industry: 'Childcare agency', logo: '/clients/my-au-pairs.svg', bg: '#eef3f7', mark: 'My Au Pairs' },
   { name: 'Creative Pearls', industry: 'Handmade jewellery', logo: '/clients/creative-pearls.webp', bg: '#ffffff', url: 'https://creativepearls.co.za' },
 ];
@@ -188,13 +188,10 @@ export const projects: Project[] = [
       'Our in-house brand. A guided build-your-box experience where the customer picks three pieces, a box, a note and a delivery date. We run the site, the offer and the Meta ads with our own budget.',
     lesson: 'Every ad tactic we recommend has been tested on our own budget first.',
     services: ['Shopify', 'Guided booking flow', 'Meta ads', 'Creative'],
-    url: 'https://harlan.co.za',
-    urlLabel: 'harlan.co.za',
     tone: 'harlan',
     shots: [
-      { src: '/work/harlan-home.webp', alt: 'Harlan homepage on a phone: "The gift she\'ll never take off." with a Build Her Box button', kind: 'phone', caption: 'One promise, one button. The visitor knows exactly what to do next.' },
-      { src: '/work/harlan-builder.webp', alt: 'Harlan gift builder step one: Choose her 3 pieces, with filters and product cards', kind: 'phone', caption: 'A guided, step-by-step flow. The same thinking makes any booking feel easy.' },
-      { src: '/work/harlan-occasions.webp', alt: 'Harlan Shop by Occasion section with cards for her birthday, anniversary, for Mom and more', kind: 'phone', caption: 'Shop by occasion. People see their own reason for buying before they see a product.' },
+      { src: '/work/harlan-shop.webp', alt: 'Harlan shop on a phone: product cards for the Layered Necklace Set, Triple Knot Bracelet and resin necklaces, each with its price and an Add to Cart button', kind: 'phone', caption: 'Large photos, clear prices and one button per piece, so buying takes a single tap.' },
+      { src: '/work/harlan-reviews.webp', alt: 'Harlan reviews section on a phone: "Loved across South Africa", rated 4.9 from 24 reviews, with verified buyer reviews', kind: 'phone', caption: 'Verified reviews up front. A 4.9 rating does the convincing before the customer has to ask.' },
     ],
     results: [],
     brief:
