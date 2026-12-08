@@ -325,8 +325,9 @@ export const projects: Project[] = [
     urlLabel: 'creativepearls.co.za',
     tone: 'pearls',
     shots: [
-      { src: '/work/pearls-home.webp', alt: 'Creative Pearls homepage on a phone: "20 Years. One Pair of Hands."', kind: 'phone', caption: 'Twenty years of craft in one line, then straight into the shop.' },
-      { src: '/work/pearls-about.webp', alt: 'Creative Pearls story section with a quote from the founder', kind: 'phone', caption: 'The maker\'s story in her own words, without needing her on camera.' },
+      { src: '/work/pearls-hero.webp', alt: 'Creative Pearls homepage on a phone: a baroque pearl necklace and the headline "Freshwater pearls. Made to be noticed."', kind: 'phone', caption: 'One striking piece and one line. The pearls do the selling from the first screen.' },
+      { src: '/work/pearls-newin.webp', alt: 'Creative Pearls "Just landed" section on a phone with pearl earrings and necklaces, prices and sold-out labels', kind: 'phone', caption: 'New pieces up front, with prices and stock on every card so shoppers know what is left.' },
+      { src: '/work/pearls-maker.webp', alt: 'Creative Pearls "Meet the maker" section on a phone: Riana at her pearl stand, with "20 years. One pair of hands."', kind: 'phone', caption: 'The maker front and centre. Twenty years of craft, and the person who answers your WhatsApp.' },
     ],
     results: [],
     brief:
