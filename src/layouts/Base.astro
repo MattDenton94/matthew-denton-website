@@ -4,7 +4,6 @@ import '@fontsource-variable/figtree/index.css';
 import '../styles/global.css';
 import { agencyName, contact, wa, socials, GA_ID, META_PIXEL_ID } from '../data/site';
 import WaIcon from '../components/WaIcon.astro';
-import { servicePages } from '../data/services';
 
 interface Props {
   title: string;
@@ -21,17 +20,15 @@ const {
   noWhatsApp = false,
   minimal = false,
   schema = [],
-  description = 'In Motion Digital builds custom websites, booking systems and CRMs, and runs Meta ads and social media for growing businesses.',
+  description = 'In Motion Digital builds custom websites, booking systems and CRMs, and helps growing businesses get found through SEO, Meta ads and social media.',
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const links = [
-  { href: '/#packages', label: 'Packages' },
   { href: '/services', label: 'Services' },
   { href: '/work', label: 'Work' },
-  { href: '/#about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/#packages', label: 'Pricing' },
 ];
 const isActive = (href: string) => path === href || path.startsWith(href + '/');
 const year = new Date().getFullYear();
@@ -50,7 +47,7 @@ const orgSchema = {
   founder: { '@type': 'Person', name: contact.name },
   address: { '@type': 'PostalAddress', addressLocality: contact.city, addressRegion: contact.region, addressCountry: contact.country },
   areaServed: ['South Africa', 'United States', 'United Kingdom'],
-  knowsAbout: ['Web design', 'Website development', 'Booking systems', 'CRM development', 'Meta ads', 'Facebook advertising', 'Instagram advertising', 'Social media management'],
+  knowsAbout: ['Web design', 'Website development', 'Booking systems', 'CRM development', 'Search engine optimisation', 'Meta ads', 'Facebook advertising', 'Instagram advertising', 'Social media management'],
   description,
   ...(socials.length ? { sameAs: socials.map((s) => s.url) } : {}),
 };
@@ -84,7 +81,6 @@ const siteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', name:
     {META_PIXEL_ID && <script is:inline define:vars={{ META_PIXEL_ID }}>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init', META_PIXEL_ID);fbq('track', 'PageView');</script>}
   </head>
   <body>
-    <div class="loader" id="loader" aria-hidden="true"><img class="ld-mark" src="/in-motion-wordmark.webp" alt="In Motion Digital" width="960" height="98" /><span class="ld-n num" id="ld-n">0%</span><span class="ld-bar"><i id="ld-bar"></i></span></div>
     <div class="glow" id="glow" aria-hidden="true"></div>
     <a href="#main" class="skip">Skip to content</a>
     <header class="nav" id="nav">
@@ -112,20 +108,17 @@ const siteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', name:
       <div class="wrap footer-grid">
         <div class="foot-about">
           <a href="/" class="brand brand-foot"><img class="wordmark" src="/in-motion-wordmark.webp" alt={agencyName + ", home"} width="960" height="98" /></a>
-          <p>Custom websites, booking systems, CRMs, Meta ads and social media management for growing businesses in the US, UK and beyond.</p>
+          <p>Websites, booking systems and marketing for growing businesses.</p>
           <p class="foot-loc">Based in {contact.city}, {contact.countryName}. Working with clients worldwide.</p>
         </div>
         <div class="foot-links">
           <ul>
-            <li><a href="/#packages">Packages</a></li>
+            <li><a href="/#packages">Pricing</a></li>
             <li><a href="/services">Services</a></li>
             <li><a href="/work">Work</a></li>
             <li><a href="/#about">About</a></li>
             <li><a href="/book">Book a call</a></li>
             <li><a href="/contact">Contact</a></li>
-          </ul>
-          <ul class="foot-services">
-            {servicePages.map((s) => <li><a href={`/services/${s.slug}`}>{s.name}</a></li>)}
           </ul>
           <ul class="foot-contact">
             <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
@@ -143,7 +136,7 @@ const siteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', name:
       .minimal-footer { padding-block: 18px; font-size: .9rem; }
       .foot-about { display: grid; gap: 8px; max-width: 38ch; }
       .foot-links { display: grid; gap: 10px; }
-      .foot-contact, .foot-services { font-size: .92rem; }
+      .foot-contact { font-size: .92rem; }
       .foot-copy, .foot-loc { font-size: .85rem; }
       @media (max-width: 760px) { .footer ul { gap: 4px 22px; } .footer ul a { display: inline-flex; align-items: center; min-height: 44px; } }
       .wa-float { position: fixed; right: clamp(16px, 3vw, 28px); bottom: clamp(16px, 3vw, 28px); z-index: 60; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: #25d366; color: #fff; box-shadow: 0 14px 30px -10px rgba(0,0,0,.6); transition: transform .2s ease; }
@@ -153,52 +146,13 @@ const siteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', name:
       @keyframes wa-pulse { 0% { opacity: .7; transform: scale(1); } 100% { opacity: 0; transform: scale(1.55); } }
       html.reveal-on [data-reveal] { opacity: 0; translate: 0 22px; transition: opacity .7s ease, translate .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
       html.reveal-on [data-reveal].in { opacity: 1; translate: 0 0; }
-      .loader { position: fixed; inset: 0; z-index: 200; background: var(--bg); display: none; place-items: center; align-content: center; gap: 14px; transition: opacity .5s ease, visibility .5s; }
-      html.loading .loader { display: grid; }
-      .loader.done { opacity: 0; visibility: hidden; }
-      .ld-mark { display: block; width: min(300px, 70vw); color: var(--ink); justify-self: center; }
-      .ld-mark { height: auto; mix-blend-mode: lighten; }
-      .ld-n { font: 600 .95rem var(--f-body); color: var(--muted); text-align: center; letter-spacing: .1em; }
-      .ld-bar { width: 140px; height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; justify-self: center; }
-      .ld-bar i { display: block; height: 100%; width: 0; background: var(--accent); }
       .glow { position: fixed; left: 0; top: 0; width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%; pointer-events: none; z-index: 0; background: radial-gradient(circle, rgba(79,209,184,.09), transparent 62%); opacity: 0; transition: opacity .4s ease; will-change: transform; }
       .glow.on { opacity: 1; }
       main, .footer { position: relative; z-index: 1; }
       .skip { position: absolute; left: -9999px; top: 8px; z-index: 100; background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 8px; }
       .skip:focus { left: 8px; }
     </style>
-    <script is:inline>
-      (function () {
-        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var seen = false; try { seen = sessionStorage.getItem('md-loaded') === '1'; } catch (e) {}
-        if (!reduce && !seen && location.pathname === '/') document.documentElement.classList.add('loading');
-      })();
-    </script>
     <script>
-      // Intro loader: counts to 100% once per visit, on the home page only.
-      if (document.documentElement.classList.contains('loading')) {
-        const n = document.getElementById('ld-n');
-        const bar = document.getElementById('ld-bar');
-        const loader = document.getElementById('loader');
-        const t0 = performance.now();
-        const dur = 1100;
-        const step = (t: number) => {
-          const p = Math.min(1, (t - t0) / dur);
-          const v = Math.round((1 - Math.pow(1 - p, 2)) * 100);
-          if (n) n.textContent = v + '%';
-          if (bar) bar.style.width = v + '%';
-          if (p < 1) requestAnimationFrame(step);
-          else {
-            loader?.classList.add('done');
-            setTimeout(() => document.documentElement.classList.remove('loading'), 500);
-            try { sessionStorage.setItem('md-loaded', '1'); } catch (e) {}
-            window.dispatchEvent(new Event('md:ready'));
-          }
-        };
-        requestAnimationFrame(step);
-      } else {
-        requestAnimationFrame(() => window.dispatchEvent(new Event('md:ready')));
-      }
       // Soft glow that follows the cursor on desktop.
       const glow = document.getElementById('glow');
       if (glow && window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

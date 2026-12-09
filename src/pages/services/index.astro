@@ -5,31 +5,26 @@ import Icon from '../../components/Icon.astro';
 import { servicePages } from '../../data/services';
 import { extraServices } from '../../data/site';
 ---
-<Base title="Services: Web Design, Ads &amp; Social Media | In Motion Digital" description="Custom websites, booking systems, CRMs, Meta ads and social media management for growing businesses. Use one or all five.">
+<Base title="Services: Web Design, SEO & Digital Marketing | In Motion Digital" description="Explore web design, booking systems, CRMs, SEO, Meta ads and social media management from In Motion Digital.">
   <section class="section">
     <div class="wrap">
       <div class="head">
-        <p class="eyebrow">Services</p>
-        <h1>Web design, booking systems, CRMs, Meta ads and social media.</h1>
-        <p class="lede">Five services that each work on their own. Together, a click on your ad becomes an enquiry, a booking and a customer you follow up with.</p>
+        <h1>Services that bring customers in.</h1>
+        <p class="lede">Get found, make it easy to book, and follow up in one place.</p>
       </div>
       <ul class="svl">
-        {servicePages.map((s, i) => (
+        {servicePages.map((s) => (
           <li>
             <a href={`/services/${s.slug}`} class="svl-card">
-              <span class="svl-top"><span class="num">{String(i + 1).padStart(2, '0')}</span><span class="svl-ic"><Icon name={s.icon} /></span></span>
+              <span class="svl-ic"><Icon name={s.icon} /></span>
               <h2>{s.name}</h2>
               <p>{s.lede}</p>
               <span class="svl-go">Learn more <Icon name="arrow" /></span>
             </a>
           </li>
         ))}
-        <li class="svl-card svl-more">
-          <span class="svl-top"><span class="num">+</span></span>
-          <h2>Also on request</h2>
-          <p>{extraServices.join(', ')}.</p>
-        </li>
       </ul>
+      <p class="additional">Also available on request: {extraServices.join(', ').toLowerCase()}.</p>
     </div>
   </section>
   <CtaBand />
@@ -39,7 +34,7 @@ import { extraServices } from '../../data/site';
   .svl { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 1.6vw, 18px); }
   .svl-card { height: 100%; display: grid; gap: 12px; align-content: start; padding: clamp(22px, 2.6vw, 30px); border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: inherit; transition: border-color .25s, transform .35s cubic-bezier(.2,.8,.2,1); }
   a.svl-card:hover { border-color: rgba(79,209,184,.4); transform: translateY(-4px); }
-  .svl-top { display: flex; justify-content: space-between; align-items: center; color: var(--accent); font-weight: 700; font-size: .85rem; }
+  .additional { color: var(--muted); margin-top: 16px; }
   .svl-ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); }
   .svl-ic :global(svg) { width: 22px; height: 22px; }
   .svl-card h2 { font-size: var(--step-1); letter-spacing: -0.02em; }

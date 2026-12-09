@@ -11,7 +11,6 @@ export type ServicePage = {
   metaDescription: string;
   h1: string;
   lede: string;
-  intro: string[];
   included: { title: string; body: string }[];
   forWho: string[];
   steps: { t: string; d: string }[];
@@ -31,10 +30,6 @@ export const servicePages: ServicePage[] = [
       'Custom-coded websites for service businesses, clinics and brands. Fast on every phone and built to turn visitors into enquiries.',
     h1: 'Custom web design that turns visitors into enquiries.',
     lede: 'Hand-coded websites built around your brand and your customers, fast on every phone, with a clear next step on every page.',
-    intro: [
-      'Most small business websites look fine and do nothing. They load slowly on a phone, bury the contact details and leave visitors guessing what to do next. A website should be your hardest-working salesperson, not a digital business card.',
-      'We design and code every site from scratch. No page builders and no recycled templates, so your site looks like your business, loads fast and does exactly what you need it to do. Then we make sure people can find it, with the search engine basics done properly from day one.',
-    ],
     included: [
       { title: 'Design around your brand', body: 'Layouts, colours and type chosen for your business and your customers, not picked from a theme library.' },
       { title: 'Built for phones first', body: 'Most of your visitors arrive on a phone. Every page is designed and tested on small screens before anything else.' },
@@ -58,7 +53,7 @@ export const servicePages: ServicePage[] = [
     related: ['party-starters', 'adamant-aesthetics', 'tnt-fitness', 'nafts'],
     price: {
       headline: 'One-off website builds start from $1,500.',
-      body: 'The exact price depends on the number of pages and features, and you get a fixed quote in writing first. A website is also included in both Digital Takeover packages.',
+      body: 'The exact price depends on the number of pages and features, and you get a fixed quote in writing first. A website is included in the Full Digital Takeover and can be one of your three services in the Custom Digital Takeover.',
     },
     faqs: [
       { q: 'How long does a website take?', a: 'Most websites go live two to four weeks after we have your content. Larger builds with booking systems or back offices take longer, and the timeline is in your proposal.' },
@@ -78,10 +73,6 @@ export const servicePages: ServicePage[] = [
       'Online booking built into your own website. Customers pick a service and a time, and confirmations go out automatically.',
     h1: 'Online booking systems built around how your business works.',
     lede: 'Customers pick a service and a time on your own website, day or night, without a phone call or a back-and-forth.',
-    intro: [
-      'If every booking starts with "Do you have anything on Thursday?" in your WhatsApp, you are losing hours each week and losing customers who do not want to wait for a reply. People book where booking is easy.',
-      'We build booking systems directly into your website, set up around your services, prices, staff and rules. Customers book in a few taps, you see every appointment in one place, and confirmations go out automatically. No monthly fees to a booking platform and no sending customers off to someone else’s page.',
-    ],
     included: [
       { title: 'Your services and prices', body: 'Every treatment, class or session listed with its own duration, price and description.' },
       { title: 'Live availability', body: 'Customers only see times that are actually free, based on your hours, your staff and the bookings already made.' },
@@ -125,10 +116,6 @@ export const servicePages: ServicePage[] = [
       'A custom CRM with every lead, customer and conversation in one place, plus follow-up reminders and logins for your team.',
     h1: 'A custom CRM so no enquiry goes cold.',
     lede: 'Every lead, customer and conversation in one place, with follow-up reminders so nothing slips through the cracks.',
-    intro: [
-      'Leads come in from your website, Instagram, Facebook, WhatsApp and phone calls. When they live in five different places, some never get a reply and most never get a follow-up. That is money already paid for in ads and effort, walking away.',
-      'We build CRMs and back offices around the way your business already works. Enquiries land in one pipeline, your team can see who needs a call today, and you can finally answer simple questions like where your best customers come from. Off-the-shelf CRMs are built for everyone. Yours is built for you.',
-    ],
     included: [
       { title: 'One place for every lead', body: 'Website forms, ad leads and manual entries flow into a single pipeline, so nothing sits unanswered in an inbox.' },
       { title: 'Drag-and-drop pipeline', body: 'Move each lead from new to booked to won, with the stages your business actually uses.' },
@@ -162,6 +149,41 @@ export const servicePages: ServicePage[] = [
     ],
   },
   {
+    slug: 'seo',
+    key: 'seo',
+    icon: 'search',
+    name: 'SEO',
+    metaTitle: 'SEO for Growing Businesses | In Motion Digital',
+    metaDescription: 'Technical SEO, service page optimisation and local search. Included in the Full Digital Takeover and available as one of three services in Custom.',
+    h1: 'Help customers find you on Google.',
+    lede: 'We fix technical issues, improve the pages that matter and help local customers find you in Google Search and Maps.',
+    included: [
+      { title: 'Technical audit and fixes', body: 'Review crawlability, indexing, redirects and site performance, then prioritise what needs fixing.' },
+      { title: 'Service page optimisation', body: 'Use keyword research to improve service pages, titles, headings and internal links.' },
+      { title: 'Local search', body: 'For local businesses, review your Google Business Profile and make your services, locations and contact information clear.' },
+      { title: 'Progress reporting', body: 'Track search visibility and which organic visits lead to enquiries, where tracking is available.' },
+    ],
+    forWho: [
+      'Businesses whose customers look for their services on Google',
+      'Local businesses that want customers to find them in search and on Maps',
+      'Businesses rebuilding a site that already gets traffic from search',
+    ],
+    steps: [
+      { t: 'Audit', d: 'Review your site, current visibility and the services you want to grow.' },
+      { t: 'Prioritise', d: 'Agree on the fixes and pages to work on first.' },
+      { t: 'Improve and measure', d: 'Make the agreed changes and review their performance over time.' },
+    ],
+    related: ['party-starters'],
+    price: {
+      headline: 'SEO is included in the $1,500 monthly package.',
+      body: 'With the $750 Custom Digital Takeover, you can choose SEO as one of your three services.',
+    },
+    faqs: [
+      { q: 'What’s the difference between web design and SEO?', a: 'Our websites launch with search-friendly foundations. Ongoing SEO builds on that with research, fixes, page improvements and reporting.' },
+      { q: 'Can you guarantee a first-page ranking?', a: 'No. We agree on the work we can control and report how visibility and enquiries change over time.' },
+    ],
+  },
+  {
     slug: 'meta-ads',
     key: 'ads',
     icon: 'target',
@@ -171,10 +193,6 @@ export const servicePages: ServicePage[] = [
       'Facebook and Instagram ads set up, tracked and run for enquiries, bookings and sales, with a clear monthly results report.',
     h1: 'Facebook and Instagram ads judged on bookings, not likes.',
     lede: 'Meta ad campaigns planned, set up and run for you, measured on enquiries, bookings and sales.',
-    intro: [
-      'Boosting posts and hoping for the best is the most expensive way to advertise. Without proper tracking you cannot tell which ads bring customers and which ones just collect likes, so the budget slowly disappears.',
-      'We set up your Meta ads properly from the start: the ad account, the Pixel, conversion tracking and campaigns aimed at real results. Then we run them, test new creative and cut what is not working. Every tactic we recommend has been tested on our own budget first, on brands we own and run ourselves.',
-    ],
     included: [
       { title: 'Strategy', body: 'Who to target, what to offer and where the ads should send people, planned around your goals and budget.' },
       { title: 'Account and Pixel setup', body: 'Business Manager, ad account, Meta Pixel and conversion tracking set up correctly, so results can be measured.' },
@@ -197,8 +215,8 @@ export const servicePages: ServicePage[] = [
     ],
     related: ['harlan', 'creative-pearls'],
     price: {
-      headline: 'Ad management is included in both Digital Takeover packages.',
-      body: 'Your ad budget is paid directly to Meta and is never included in our fee, so you always see exactly what is spent. Ad management can also be quoted on its own.',
+      headline: 'Meta ads management is included in the Full Digital Takeover.',
+      body: 'You can also choose Meta ads as one of your three services in the Custom Digital Takeover or request standalone management. Your ad budget is paid directly to Meta.',
     },
     faqs: [
       { q: 'How much should I spend on ads?', a: 'It depends on your business, your area and how much a customer is worth to you. We will recommend a starting budget on the discovery call, and you can scale up once the numbers make sense.' },
@@ -218,10 +236,6 @@ export const servicePages: ServicePage[] = [
       'Social media management for small businesses. Posts planned, written and published so your Instagram and Facebook stay active.',
     h1: 'Social media management that keeps your brand showing up.',
     lede: 'Content planned, written and published for you, so your Instagram and Facebook stay active and on-brand every week.',
-    intro: [
-      'Customers check your Instagram before they book. If the last post is from three months ago, they wonder if you are still open. But posting consistently while running a business is hard, and it is usually the first thing to slip.',
-      'We take it off your plate. Each month we plan your content, write the captions, design the posts and publish them on schedule. Your channels stay active, your brand stays consistent, and your social media works with your website and ads instead of on its own.',
-    ],
     included: [
       { title: 'Monthly content plan', body: 'A calendar of posts planned around your offers, seasons and what your customers care about.' },
       { title: 'Posts and captions', body: 'Designed posts and written captions in your brand’s look and voice.' },
@@ -244,7 +258,7 @@ export const servicePages: ServicePage[] = [
     ],
     related: [],
     price: {
-      headline: 'Included in both Digital Takeover packages.',
+      headline: 'Social media is included in the Full Digital Takeover.',
       body: 'Social media management is part of the Full Digital Takeover, and you can pick it as one of three services in the Custom Digital Takeover. It can also be quoted on its own.',
     },
     faqs: [

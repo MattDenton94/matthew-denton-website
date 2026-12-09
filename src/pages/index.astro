@@ -1,551 +1,199 @@
 ---
 import Base from '../layouts/Base.astro';
-import CrmBoard from '../components/CrmBoard.astro';
-import Phone from '../components/Phone.astro';
-import ProjectCard from '../components/ProjectCard.astro';
 import DigitalTakeover from '../components/DigitalTakeover.astro';
-import CtaBand from '../components/CtaBand.astro';
-import ClientShowcase from '../components/ClientShowcase.astro';
 import Icon from '../components/Icon.astro';
-import { services, extraServices, process, clients, stats, projects, faqs } from '../data/site';
+import { contact, faqs, process, projects } from '../data/site';
 import { dims } from '../lib/img';
-import { servicePageByKey } from '../data/services';
-import VideoReview from '../components/VideoReview.astro';
-import { videoReviews, textReviews } from '../data/site';
-import TextReview from '../components/TextReview.astro';
-const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
-const shownStats = stats.filter((s) => s.value > 0);
 
-/* Proof of results: e-commerce jewellery client (kept anonymous). Figures from their Shopify analytics, 8 Dec 2026. */
-const resultStats = [
-  { value: '+490%', label: 'Monthly sales, November vs August' },
-  { value: 'R33,030', label: 'Sales in November (goal: R30k a month)' },
-  { value: 'R27,637', label: 'Sales in the first 8 days of December' },
-  { value: '8x', label: 'Orders, 1 to 8 Dec vs 1 to 8 Sep' },
+const featured = projects.find((project) => project.slug === 'adamant-aesthetics')!;
+const selectedWork = ['party-starters', 'my-au-pairs'].map((slug) => projects.find((project) => project.slug === slug)!);
+const offerings = [
+  { title: 'Get found', copy: 'Reach people searching for what you offer, and get in front of new customers on Facebook and Instagram.', links: [
+    { label: 'SEO', slug: 'seo' }, { label: 'Meta ads', slug: 'meta-ads' }, { label: 'Social media', slug: 'social-media-management' },
+  ] },
+  { title: 'Turn interest into bookings', copy: 'Give people a clear reason to choose you and a simple way to enquire, request a quote or book online.', links: [
+    { label: 'Web design', slug: 'web-design' }, { label: 'Booking systems', slug: 'booking-systems' },
+  ] },
+  { title: 'Follow up with every lead', copy: 'See who enquired, who booked and who still needs a reply, all in one place your team can use.', links: [
+    { label: 'Custom CRM', slug: 'crm-development' },
+  ] },
 ];
-const resultShots = [
-  { src: '/results/six-month-trend.webp', tag: 'Jun to Dec', caption: 'Monthly sales, flat until we started in late September, then climbing every month.', alt: 'Shopify total sales chart from June to December 2026: around R4k to R7k a month until September, then R15k in October, R33k in November and R27.6k by 8 December.' },
-  { src: '/results/nov-vs-aug.webp', tag: 'Nov vs Aug', caption: 'November against August, the last full month before we started: +490% sales.', alt: 'Shopify analytics for November 2026 compared with August 2026: total sales R33,030, up 490%, with 19 orders, up 375%.' },
-  { src: '/results/dec-vs-sep.webp', tag: '1 to 8 Dec', caption: 'The first 8 days of December against the same days in September: +959%.', alt: 'Shopify analytics for 1 to 8 December 2026 compared with 1 to 8 September 2026: total sales R27,637.50, up 959%, with 16 orders, up 700%.' },
-];
-
-const featured = projects.find((p) => p.slug === 'party-starters')!;
-const others = ['adamant-aesthetics', 'my-au-pairs', 'harlan', 'nafts', 'creative-pearls', 'tnt-fitness'].map((slug) => projects.find((p) => p.slug === slug)!).filter(Boolean);
-const path = [
-  { when: '2016 to 2020', what: 'Advanced Life Support paramedic', why: 'Four years in emergency care. Stay calm under pressure, think in systems, and look after people properly.' },
-  { when: 'Then', what: 'Team lead in AI operations', why: 'Led data and quality teams at Invisible Technologies and FyxerAI. Process, automation and getting the details right.' },
-  { when: 'Along the way', what: 'Café owner', why: 'Ran a business and worked in it on the same day, so we build tools for how small businesses really work.' },
-  { when: 'Now', what: 'Founder, In Motion Digital', why: 'Websites, systems, ads and social media for clients across five industries, plus our in-house brand, Harlan.' },
-];
-const values = [
-  { t: 'Founder-led', d: 'No layers of account managers. You get a direct line to the people building your system.' },
-  { t: 'Built, not templated', d: 'Every site and system is coded around your business, so it looks like you and works the way you work.' },
-  { t: 'Measured on results', d: 'Enquiries, bookings and sales. Not likes, not reach.' },
-  { t: 'Tested on our own money', d: 'We run our own brand, so every ad and offer we recommend has been tried with our own budget first.' },
-];
+const questions = faqs.filter(({ q }) => ['Who owns the website?', 'How long does a project take?', 'Where is your team based?'].includes(q));
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: questions.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 ---
-<Base title="Web Design, Meta Ads & Social Media | In Motion Digital" schema={[faqSchema]}>
-  <!-- HERO -->
-  <section class="hero">
-    <canvas class="hero-art" aria-hidden="true"></canvas>
-    <div class="wrap hero-inner">
-      <p class="avail"><span class="pulse" aria-hidden="true"></span>Now taking on new clients</p>
-      <h1 class="h-title"><span class="h-kicker">Websites, ads and social media</span> From first click<br /> to <em>booked client.</em></h1>
-      <p class="lede">We build your website, booking system and CRM, then run your Meta ads and social media. One team and one system, turning clicks into booked clients.</p>
-      <div class="btn-row">
-        <a class="btn btn-primary btn-big" href="#packages">Explore packages</a>
-        <a class="btn btn-ghost btn-big" href="/book">Book a free call</a>
+<Base title="Web Design, SEO & Digital Marketing | In Motion Digital" description="Get found, get enquiries and make it easy for customers to book. Custom websites, booking systems, CRMs, SEO, Meta ads and social media." schema={[faqSchema]}>
+  <section class="home-hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1>Get found. <em>Get booked.</em></h1>
+        <p class="lede">We build websites, booking systems and CRMs for businesses that live on enquiries and appointments. We help more customers find you through SEO, Meta ads and social media.</p>
+        <div class="btn-row"><a class="btn btn-primary" href="/book">Book a free strategy call</a></div>
+        <p class="call-note">30 minutes with Matt to find out where you’re losing enquiries and what to fix first.</p>
       </div>
+      <a class="hero-work" href={`/work/${featured.slug}`} aria-label={`See the ${featured.name} case study`}>
+        <div class="screens">
+          {featured.shots.slice(0, 2).map((shot, index) => (
+            <img src={shot.src} alt={shot.alt} {...dims(shot.src)} decoding="async" fetchpriority={index === 0 ? 'high' : 'auto'} />
+          ))}
+        </div>
+        <div class="hero-caption"><span>{featured.name} <small>Website and online booking</small></span><Icon name="arrow" /></div>
+      </a>
     </div>
-    <button class="motion-control" type="button" hidden>Pause motion</button>
   </section>
 
-  <!-- REVIEWS -->
-  {videoReviews[0] && <VideoReview r={videoReviews[0]} eyebrow="Client reviews" heading="Don't take our word for it.">{textReviews.map((r) => <TextReview r={r} />)}</VideoReview>}
-
-  <!-- STATS -->
-  {shownStats.length > 0 && <section class="stats-sec" aria-label="Numbers">
+  <section class="home-section" id="services" aria-labelledby="services-h">
     <div class="wrap">
-      <dl class={`stats n${shownStats.length}`} style={`--n:${shownStats.length}`}>
-        {shownStats.map((s) => (
-          <div class="stat">
-            <dt>{s.label}</dt>
-            <dd class="num">
-              <span class="stat-readable">{s.prefix}{s.value.toFixed(s.decimals ?? 0)}{s.suffix}</span>
-              <span aria-hidden="true">{s.prefix}<span class="count" data-to={s.value} data-dec={s.decimals ?? 0}>{s.value.toFixed(s.decimals ?? 0)}</span>{s.suffix}</span>
-            </dd>
-            {s.note && <dd class="stat-note">{s.note}</dd>}
-          </div>
+      <h2 id="services-h">What do you need help with?</h2>
+      <ul class="offer-grid">
+        {offerings.map(({ title, copy, links }) => (
+          <li>
+            <h3>{title}</h3>
+            <p>{copy}</p>
+            <ul class="service-links">
+              {links.map(({ label, slug }) => <li><a href={`/services/${slug}`}>{label}</a></li>)}
+            </ul>
+          </li>
         ))}
-      </dl>
+      </ul>
     </div>
-  </section>}
+  </section>
 
-  <!-- PROOF OF RESULTS -->
-  <section class="section results" id="results" aria-labelledby="res-h">
+  <section class="home-section work-section" id="work" aria-labelledby="work-h">
     <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">Proof of results</p>
-        <h2 id="res-h">From R5.6k a month to <em>R33k a month.</em></h2>
-        <p class="lede sm res-lede">An e-commerce jewellery brand brought us in on 23 September. We rebuilt their store, made their ad creative and took over their Meta ads. These are screenshots straight from their Shopify analytics. Client name kept private.</p>
+      <div class="section-heading">
+        <h2 id="work-h">What this looks like in practice.</h2>
+        <a class="text-link" href="/work">See all work <Icon name="arrow" /></a>
       </div>
-      <dl class="res-stats">
-        {resultStats.map((s) => (
-          <div class="res-stat"><dt>{s.label}</dt><dd>{s.value}</dd></div>
-        ))}
-      </dl>
-      <div class="res-shots">
-        {resultShots.map((s, i) => (
-          <figure class={`res-shot${i === 0 ? ' res-wide' : ''}`}>
-            <a href={s.src} target="_blank" rel="noopener" aria-label={`Open full size: ${s.caption}`}>
-              <img src={s.src} alt={s.alt} width="1192" height="578" loading="lazy" decoding="async" />
+      <div class="proof-grid" id="results">
+        <article class="result">
+          <p class="eyebrow">Jewellery store · Website and Meta ads</p>
+          <h3>R5.6k to <em>R33k</em> in monthly sales.</h3>
+          <p>After we rebuilt the store and took over its Meta ads and creative, the client’s November 2026 Shopify sales were 490% higher than in August, the last full month before we started.</p>
+          <details>
+            <summary>See the Shopify figures</summary>
+            <a href="/results/nov-vs-aug.webp" target="_blank" rel="noopener">
+              <img src="/results/nov-vs-aug.webp" {...dims('/results/nov-vs-aug.webp')} alt="Shopify sales for November 2026 compared with August 2026, showing R33,030 in November sales and a 490% increase." loading="lazy" decoding="async" />
             </a>
-            <figcaption><span class="res-tag">{s.tag}</span>{s.caption}</figcaption>
-          </figure>
-        ))}
+            <p>Client name withheld. <a href="/results/six-month-trend.webp" target="_blank" rel="noopener">View the six-month trend</a>.</p>
+          </details>
+        </article>
+        <div class="case-list">
+          {selectedWork.map((project) => (
+            <a href={`/work/${project.slug}`} class="case-link">
+              <span><strong>{project.name}</strong><small>{project.lesson}</small></span><Icon name="arrow" />
+            </a>
+          ))}
+          <a href="/work/adamant-aesthetics" class="case-link">
+            <span><strong>Adamant Aesthetics</strong><small>“It was a breath of fresh air to deal with a service provider who is genuine.” — Kerry-Ann, owner</small></span><Icon name="arrow" />
+          </a>
+        </div>
       </div>
     </div>
   </section>
 
   <DigitalTakeover />
 
-  <!-- CLIENTS -->
-  <section class="section clients" aria-labelledby="clients-h">
+  <section class="home-section" aria-labelledby="process-h">
     <div class="wrap">
-      <div class="head head-row">
-        <div>
-          <p class="eyebrow">Clients</p>
-          <h2 id="clients-h">Trusted by growing businesses.</h2>
-        </div>
-        <p class="lede sm">Clinics, event companies, agencies, studios and retail brands. Take a quick tour of the sites we built for them.</p>
-      </div>
-      <ClientShowcase />
-    </div>
-  </section>
-
-
-  <!-- SERVICES -->
-  <section class="section" id="services" aria-labelledby="svc-h">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">What we build</p>
-        <h2 id="svc-h">Five services. One system that brings customers in.</h2>
-        <p class="lede">Each one works on its own. Together, a click on your ad becomes an enquiry, a booking and a customer you follow up with, without anything slipping through the cracks.</p>
-      </div>
-      <ul class="svc-grid">
-        {services.map((s, i) => (
-          <li class="svc">
-            <span class="svc-n num">{String(i + 1).padStart(2, '0')}</span>
-            <span class="svc-ic"><Icon name={s.icon} /></span>
-            <h3>{s.title}</h3>
-            <p>{s.line}</p>
-            <ul class="svc-items">{s.items.map((it) => <li>{it}</li>)}</ul>
-            {servicePageByKey(s.slug) && <a class="svc-link" href={`/services/${servicePageByKey(s.slug)!.slug}`}>More on {s.title.toLowerCase()} <Icon name="arrow" /></a>}
-          </li>
-        ))}
-        <li class="svc svc-more">
-          <span class="svc-n num">+</span>
-          <h3>Also on request</h3>
-          <p>Need something beyond the core five? We build these too, on their own or alongside a package.</p>
-          <ul class="svc-items">{extraServices.map((it) => <li>{it}</li>)}</ul>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- SYSTEMS SHOWCASE -->
-  <section class="section systems">
-    <div class="wrap sys-grid">
-      <div class="sys-copy">
-        <p class="eyebrow">Systems</p>
-        <h2>Stop running your business from WhatsApp and spreadsheets.</h2>
-        <p class="lede">We build booking systems, CRMs and back offices around the way you already work. Enquiries get answered, bookings land in the calendar, and nothing falls through the cracks.</p>
-        <ul class="ticks">
-          <li>Every enquiry from your website, Instagram, Facebook and WhatsApp in one place</li>
-          <li>Automatic confirmations and follow-up reminders</li>
-          <li>Your services, staff, prices and rules, not someone else's template</li>
-        </ul>
-      </div>
-      <div class="board-wrap" data-r>
-        <CrmBoard />
-        <div class="toast" aria-hidden="true">
-          <span class="toast-dot"></span>
-          <div class="toast-body">
-            <span class="toast-tag">Example</span>
-            <span class="toast-t">New enquiry: website quote</span>
-            <span class="toast-s">Logged and assigned, call booked Thu 10:00</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WORK -->
-  <section class="section work" id="work">
-    <div class="wrap">
-      <div class="head head-row">
-        <div>
-          <p class="eyebrow">Selected work</p>
-          <h2>Recent builds.</h2>
-        </div>
-        <a class="btn btn-ghost" href="/work">All work <Icon name="arrow" /></a>
-      </div>
-      <div class="feature">
-        <div class="feature-copy">
-          <span class="tag">Featured build</span>
-          <h3>{featured.name}</h3>
-          <p>{featured.summary}</p>
-          <ul class="bo-list">
-            <li>Quote requests by email and WhatsApp</li>
-            <li>Admin portal with its own login</li>
-            <li>Services, prices and packages edited in-house</li>
-            <li>Photo uploads and Google reviews on autopilot</li>
-          </ul>
-          <div class="feature-links">
-            <a class="btn btn-primary" href={`/work/${featured.slug}`}>How we built it <Icon name="arrow" /></a>
-            <a class="btn btn-ghost" href={featured.url} target="_blank" rel="noopener">Visit {featured.urlLabel} <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-        <a class="feature-shots" href={`/work/${featured.slug}`} aria-label={`How we built ${featured.name}`} data-cycle>
-          {[0, 1].map((col) => (
-            <figure class={`fphone fp${col}`}>
-              <div class="fp-scr">
-                {featured.shots.filter((sh) => sh.kind === 'phone').filter((_, j) => j % 2 === col).map((sh, j) => (
-                  <img class={j === 0 ? 'on' : ''} src={sh.src} alt={j === 0 ? sh.alt : ''} {...dims(sh.src)} loading="lazy" decoding="async" />
-                ))}
-              </div>
-            </figure>
-          ))}
-          <span class="live" aria-hidden="true"><span class="pulse"></span>Live site</span>
-        </a>
-      </div>
-      <div class="work-grid">
-        {others.map((p) => <ProjectCard p={p} />)}
-      </div>
-    </div>
-  </section>
-
-  <!-- PROCESS -->
-  <section class="section process">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">How it works</p>
-        <h2>From first call to launch, without the headaches.</h2>
-      </div>
-      <ol class="proc">
-        {process.map((s, i) => (
-          <li><span class="proc-n num">{String(i + 1).padStart(2, '0')}</span><h3>{s.t}</h3><p>{s.d}</p></li>
-        ))}
+      <h2 id="process-h">How we work together.</h2>
+      <ol class="steps">
+        {process.map(({ t, d }) => <li><h3>{t}</h3><p>{d}</p></li>)}
       </ol>
     </div>
   </section>
 
-  <!-- ABOUT -->
-  <section class="section about" id="about" aria-labelledby="about-h">
-    <div class="wrap about-grid">
-      <div class="about-photo" data-r>
-        <img src="/matt.webp" alt="Matthew Denton" width="720" height="960" loading="lazy" />
-        <span class="ph-tag">Matthew Denton<br /><small>Founder, In Motion Digital</small></span>
+  <section class="home-section last-section" id="about" aria-labelledby="about-h">
+    <div class="wrap closing-grid">
+      <div class="founder">
+        <img src="/matt.webp" alt="Matthew Denton" {...dims('/matt.webp')} loading="lazy" decoding="async" />
+        <div>
+          <h2 id="about-h">You’ll work directly with me.</h2>
+          <p>I’m Matt, founder of In Motion Digital. I’ve run a café and now run <a href="/work/harlan">Harlan</a>, our own online store. I build around how your business actually works, from the first enquiry to the follow-up.</p>
+        </div>
       </div>
-      <div class="about-copy">
-        <p class="eyebrow">About</p>
-        <h2 id="about-h">Hi, I'm Matt, founder of In Motion Digital.</h2>
-        <p class="lede">I started In Motion Digital because most small businesses are sold a pretty website, then left on their own to work out the bookings, the follow-ups and the ads. We build the whole thing as one system, and we stay to run it.</p>
-        <p>My path here wasn't typical. I spent four years as an Advanced Life Support paramedic, led data and quality teams in AI operations, and owned a café. Each taught me something we bring to every project: stay calm, think in systems, and never forget there is a real person on the other side of the screen.</p>
-        <p>Today we work with clinics, event companies, agencies, studios and retail brands, and we run our own brand, <a href="/work/harlan">Harlan</a>, where every tactic gets tested with our own money first.</p>
-        <ol class="path">
-          {path.map((p) => (<li><span class="when">{p.when}</span><b>{p.what}</b><span class="why">{p.why}</span></li>))}
-        </ol>
-      </div>
-    </div>
-    <div class="wrap">
-      <ul class="vals">
-        {values.map((v) => (<li><h3>{v.t}</h3><p>{v.d}</p></li>))}
-      </ul>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="section faq">
-    <div class="wrap faq-grid">
-      <div class="head">
-        <p class="eyebrow">Questions</p>
+      <div class="questions">
         <h2>Good to know</h2>
-      </div>
-      <div class="faq-list">
-        {faqs.map((f) => (
-          <details><summary>{f.q}</summary><p>{f.a}</p></details>
-        ))}
+        {questions.map(({ q, a }) => <details><summary>{q}</summary><p>{a}</p></details>)}
       </div>
     </div>
   </section>
 
-  <CtaBand />
+  <section class="home-cta" aria-labelledby="call-h">
+    <div class="wrap final-inner">
+      <div>
+        <h2 id="call-h">Find out what’s costing you customers.</h2>
+        <p>Bring your biggest question. Leave knowing what to fix first.</p>
+      </div>
+      <div><a class="btn" href="/book">Book a free strategy call</a><a class="write-link" href={`mailto:${contact.email}`}>Prefer to email?</a></div>
+    </div>
+  </section>
 </Base>
 
-<script>
-  import '../scripts/hero-motion.js';
-
-  // Featured build: each phone swaps between real screens of the site.
-  const cycle = document.querySelector<HTMLElement>('[data-cycle]');
-  if (cycle && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const screens = Array.from(cycle.querySelectorAll<HTMLElement>('.fp-scr')).filter((s) => s.children.length > 1);
-    let seen = false;
-    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(cycle);
-    let tick = 0;
-    setInterval(() => {
-      if (!seen || document.hidden) return;
-      const scr = screens[tick % screens.length];
-      tick++;
-      if (!scr) return;
-      const imgs = Array.from(scr.children) as HTMLElement[];
-      const i = imgs.findIndex((im) => im.classList.contains('on'));
-      imgs[i]?.classList.remove('on');
-      imgs[(i + 1) % imgs.length].classList.add('on');
-    }, 2200);
-  }
-
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Count-up numbers.
-  const counts = document.querySelectorAll<HTMLElement>('.count');
-  if (!reduce && 'IntersectionObserver' in window) {
-    const numberFormat = new Intl.NumberFormat('en-GB');
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        const el = e.target as HTMLElement;
-        io.unobserve(el);
-        const to = Number(el.dataset.to || 0);
-        const dec = Number(el.dataset.dec || 0);
-        const t0 = performance.now();
-        const tick = (t: number) => {
-          const p = Math.min(1, (t - t0) / 1700);
-          el.textContent = (to * (1 - Math.pow(1 - p, 3))).toFixed(dec);
-          if (p < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      });
-    }, { threshold: 0.6 });
-    counts.forEach((el) => io.observe(el));
-  }
-
-  // Spotlight that follows the pointer across service cards and logo tiles.
-  document.querySelectorAll<HTMLElement>('.svc, .logo-tile').forEach((card) => {
-    card.addEventListener('pointermove', (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      card.style.setProperty('--my', `${e.clientY - r.top}px`);
-    });
-  });
-
-  // Live enquiry toast on the systems board.
-  const toast = document.querySelector<HTMLElement>('.toast');
-  const msgs = [
-    ['New enquiry: website quote', 'Logged and assigned, call booked Thu 10:00'],
-    ['Online booking: consultation', 'Confirmation sent, Tue 14:30'],
-    ['Booking reminder sent', 'Client confirmed Wed 11:00'],
-    ['Follow-up due: quote sent Monday', 'Reminder sent to your team'],
-  ];
-  if (toast) {
-    const t = toast.querySelector('.toast-t')!;
-    const s = toast.querySelector('.toast-s')!;
-    let i = 0;
-    const show = () => { t.textContent = msgs[i][0]; s.textContent = msgs[i][1]; toast.classList.add('show'); i = (i + 1) % msgs.length; };
-    if (reduce) show();
-    else {
-      const io = new IntersectionObserver((en) => {
-        if (!en[0].isIntersecting) return;
-        io.disconnect();
-        setTimeout(show, 1200);
-        setInterval(() => { toast.classList.remove('show'); setTimeout(show, 600); }, 5200);
-      }, { threshold: 0.4 });
-      io.observe(toast.parentElement!);
-    }
-  }
-
-  // Logo fallback: if a remote logo fails, show the name instead.
-  document.querySelectorAll<HTMLImageElement>('.logo-tile img').forEach((img) => {
-    const fail = () => { img.closest('.logo-tile')?.classList.add('no-img'); };
-    if (img.complete && img.naturalWidth === 0) fail();
-    img.addEventListener('error', fail);
-  });
-</script>
-
 <style>
-  .hero { position: relative; isolation: isolate; overflow: hidden; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse at 84% 50%, #112922, var(--bg) 66%); }
-  .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--bg), #090b0ae6 30%, transparent 74%); pointer-events: none; }
-  .hero-art { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; }
-  .hero-inner { display: grid; gap: clamp(20px, 3vw, 34px); padding-block: clamp(74px, 11vw, 158px); }
-  .avail { display: inline-flex; align-items: center; gap: 10px; justify-self: start; font-size: .9rem; font-weight: 600; padding: 7px 13px; border: 1px solid var(--line); border-radius: 999px; }
-  .pulse { width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; }
-  .h-title { font-size: clamp(3rem, 9vw, 7.7rem); font-weight: 750; letter-spacing: -.07em; line-height: .98; text-wrap: initial; }
-  .h-title em { font-style: normal; color: var(--accent); }
-  .h-kicker { display: block; margin-bottom: 18px; font: 600 clamp(.95rem, 1.6vw, 1.1rem)/1.3 var(--f-body); letter-spacing: 0; color: var(--muted); }
-  .hero .lede { max-width: 45ch; }
-  .motion-control { position: absolute; right: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter))); bottom: 14px; padding: 5px 12px; border: 1px solid #51675f; border-radius: 999px; color: var(--ink); background: var(--bg); font: inherit; font-size: .875rem; cursor: pointer; }
-  .motion-control:hover { border-color: var(--accent); }
-  @media (max-width: 570px) { .hero::after { background: linear-gradient(105deg, #090b0af5, #090b0a40); } .h-title br { display: none; } }
-
-  /* Heads */
-  .head-row { display: flex; justify-content: space-between; align-items: end; gap: 16px 40px; max-width: none; flex-wrap: wrap; }
-  .head-row > div { display: grid; gap: 16px; max-width: 760px; }
-  .lede.sm { font-size: var(--step-0); max-width: 42ch; }
-
-  /* Clients */
-  .clients { padding-bottom: clamp(40px, 6vw, 72px); }
-
-  /* Stats */
-  .stats-sec { padding-block: clamp(18px, 3vw, 32px); background: #101b16; border-bottom: 1px solid var(--line); }
-  .stat-readable { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .stat .stat-note { color: var(--muted); font: 500 .9rem var(--f-body); letter-spacing: normal; }
-  .stats { margin: 0; display: grid; grid-template-columns: repeat(var(--n, 4), 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-  .stat { background: var(--bg-2); padding: clamp(22px, 3vw, 36px); display: flex; flex-direction: column-reverse; gap: 8px; }
-  .stat dd { margin: 0; font-family: var(--f-display); font-weight: 750; font-size: clamp(2.6rem, 1.4rem + 3.6vw, 4.4rem); line-height: 1; letter-spacing: -0.045em; background: linear-gradient(180deg, #fff, var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .stat dt { color: var(--muted); font-weight: 550; }
-  @media (max-width: 860px) { .stats { grid-template-columns: 1fr; } .stats.n4, .stats.n2 { grid-template-columns: repeat(2, 1fr); } }
-
-  /* Proof of results */
-  .results h2 em { font-style: normal; color: var(--accent); }
-  .res-lede { max-width: 62ch; }
-  .res-stats { margin: 0 0 clamp(24px, 4vw, 40px); display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-  .res-stat { background: var(--bg-2); padding: clamp(18px, 2.4vw, 28px); display: flex; flex-direction: column-reverse; gap: 6px; }
-  .res-stat dd { margin: 0; font-family: var(--f-display); font-weight: 750; font-size: clamp(1.9rem, 1.2rem + 2vw, 2.9rem); line-height: 1; letter-spacing: -0.04em; color: var(--accent); }
-  .res-stat dt { color: var(--muted); font-weight: 550; font-size: .95rem; }
-  .res-shots { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2vw, 24px); }
-  .res-shot { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-  .res-shot.res-wide { grid-column: 1 / -1; }
-  .res-shot a { display: block; background: #fff; }
-  .res-shot img { width: 100%; height: auto; transition: transform .4s ease; }
-  .res-shot a:hover img { transform: scale(1.015); }
-  .res-shot figcaption { padding: 14px 18px 16px; color: var(--muted); font-size: .95rem; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
-  .res-tag { font: 700 .72rem var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 4px 8px; border-radius: 999px; }
-  @media (max-width: 860px) { .res-stats { grid-template-columns: repeat(2, 1fr); } .res-shots { grid-template-columns: 1fr; } }
-
-  /* Services */
-  .svc-more { border-style: dashed; }
-  .svc-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 18px); }
-  .svc { position: relative; display: grid; gap: 12px; align-content: start; padding: clamp(22px, 2.4vw, 30px); border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); overflow: hidden; transition: transform .4s cubic-bezier(.2,.8,.2,1), border-color .3s; isolation: isolate; }
-  .svc::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(79,209,184,.14), transparent 60%); opacity: 0; transition: opacity .3s; }
-  .svc:hover { transform: translateY(-6px); border-color: rgba(79,209,184,.35); }
-  .svc:hover::before { opacity: 1; }
-  .svc-n { position: absolute; top: 18px; right: 20px; font-size: .8rem; color: var(--muted); font-weight: 600; }
-  .svc-ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); margin-bottom: 6px; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
-  .svc:hover .svc-ic { transform: rotate(-8deg) scale(1.08); }
-  .svc-ic :global(.icon) { width: 24px; height: 24px; }
-  .svc h3 { font-size: 1.3rem; letter-spacing: -0.02em; }
-  .svc p { color: var(--muted); font-size: .97rem; }
-  .svc-items { list-style: none; margin: 4px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line); display: grid; gap: 6px; font-size: .9rem; color: var(--ink); }
-  .svc-items li { padding-left: 16px; position: relative; }
-  .svc-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; color: var(--accent); font-weight: 600; font-size: .92rem; text-decoration: none; min-height: 44px; }
-  .svc-link :global(svg) { width: 16px; height: 16px; }
-  .svc-link:hover { text-decoration: underline; }
-  .svc-items li::before { content: ''; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-  @media (max-width: 1080px) { .svc-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 560px) { .svc-grid { grid-template-columns: 1fr; } }
-
-  /* Systems */
-  .systems { background: var(--bg-2); border-block: 1px solid var(--line); }
-  .sys-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(40px, 6vw, 88px); align-items: center; }
-  .sys-copy { display: grid; gap: 20px; }
-  .sys-copy h2 { font-size: var(--step-3); }
-  .ticks { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 12px; }
-  .ticks li { position: relative; padding-left: 32px; }
-  .ticks li::before { content: '✓'; position: absolute; left: 0; top: 1px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: .75rem; font-weight: 800; background: var(--accent-soft); color: var(--accent); }
-  @media (max-width: 960px) { .sys-grid { grid-template-columns: 1fr; } }
-  .board-wrap { position: relative; padding-bottom: 60px; }
-  .toast { position: absolute; left: clamp(-28px, -2vw, -12px); bottom: 0; z-index: 2; display: flex; gap: 12px; align-items: flex-start; background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px 12px 14px; box-shadow: 0 24px 48px -20px rgba(0,0,0,.8); max-width: 300px; opacity: 0; translate: 0 12px; transition: opacity .45s ease, translate .45s ease; pointer-events: none; }
-  .toast.show { opacity: 1; translate: 0 0; }
-  .toast-dot { flex: none; width: 10px; height: 10px; margin-top: 6px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 0 4px rgba(61,220,132,.18); }
-  .toast-body { display: grid; gap: 1px; line-height: 1.35; }
-  .toast-tag { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-  .toast-t { font-family: var(--f-display); font-weight: 700; font-size: .98rem; letter-spacing: -0.01em; }
-  .toast-s { font-size: .88rem; color: var(--accent); font-weight: 600; }
-  @media (max-width: 960px) { .toast { left: 12px; max-width: calc(100% - 24px); } }
-
-  /* Work */
-  .feature { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; text-decoration: none; background: linear-gradient(135deg, #2a1520, #120f10); border: 1px solid var(--line); color: var(--ink); border-radius: var(--radius); padding: clamp(24px, 4vw, 56px); margin-bottom: clamp(40px, 5vw, 64px); overflow: hidden; transition: border-color .3s; }
-  .feature:hover { border-color: rgba(79,209,184,.35); }
-  .feature-copy { display: grid; gap: 14px; justify-items: start; }
-  .feature h3 { font-size: var(--step-3); }
-  .feature p { color: var(--muted); max-width: 46ch; }
-  .tag { font-size: .82rem; font-weight: 650; padding: 4px 10px; border-radius: 999px; background: #a5676b; color: #fff; }
-  .link { display: inline-flex; align-items: center; gap: 8px; font-weight: 650; color: var(--accent); }
-  .link :global(.icon) { width: 18px; height: 18px; transition: transform .25s; }
-  .feature:hover .link :global(.icon) { transform: translateX(4px); }
-  .bo-list { list-style: none; margin: 4px 0 6px; padding: 0; display: grid; gap: 8px; }
-  .bo-list li { position: relative; padding-left: 26px; color: var(--ink); }
-  .bo-list li::before { content: ''; position: absolute; left: 4px; top: .5em; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
-  .feature-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
-  .feature-shots { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 2vw, 24px); align-items: start; padding-block: 12px; }
-  .fphone { margin: 0; background: #0c0d10; padding: 7px; border-radius: 30px; box-shadow: 0 0 0 1px rgba(255,255,255,.07) inset, 0 40px 70px -30px rgba(0,0,0,.7); transition: transform .7s cubic-bezier(.2,.8,.2,1); }
-  .fp1 { margin-top: 44px; }
-  .fp-scr { position: relative; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 23px; background: #fff; }
-  .fp-scr img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transform: scale(1.04); transition: opacity .9s ease, transform 1.2s cubic-bezier(.2,.8,.2,1); }
-  .fp-scr img.on { opacity: 1; transform: none; }
-  .live { position: absolute; left: 50%; bottom: -6px; translate: -50% 0; display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: rgba(9,11,10,.85); border: 1px solid var(--line); font-size: .8rem; font-weight: 650; color: var(--ink); }
-  .live .pulse { width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; }
-  .feature:hover .fp0 { transform: translateY(-10px) rotate(-2deg); }
-  .feature:hover .fp1 { transform: translateY(-4px) rotate(2deg); }
-  @media (prefers-reduced-motion: no-preference) {
-    .fp0 { animation: bob 6s ease-in-out infinite; }
-    .fp1 { animation: bob 6s ease-in-out -3s infinite; }
-    .live .pulse { animation: ping 1.8s ease-out infinite; }
+  .home-hero { padding-block: clamp(40px, 7vw, 100px) clamp(38px, 6vw, 80px); }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(30px, 6vw, 90px); align-items: center; }
+  .hero-copy { display: grid; justify-items: start; gap: 20px; }
+  h1 { font-size: clamp(3.3rem, 7vw, 6.6rem); line-height: .96; letter-spacing: -.07em; }
+  h1 em { display: block; }
+  em { color: var(--accent); font-style: normal; }
+  .hero-copy .lede { max-width: 40ch; }
+  .call-note { color: var(--muted); font-size: .92rem; max-width: 42ch; }
+  .hero-work { display: block; text-decoration: none; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+  .screens { height: clamp(230px, 30vw, 360px); display: flex; justify-content: center; gap: 14px; overflow: hidden; background: radial-gradient(ellipse at 50% 110%, #4d7566, #263c33 70%); padding: 22px 20px 0; }
+  .screens img { width: min(46%, 195px); height: auto; align-self: start; border: 5px solid #101513; border-radius: 17px; box-shadow: 0 15px 45px #0c1b1570; }
+  .screens img:nth-child(2) { margin-top: 28px; }
+  .hero-caption, .case-link, .text-link { display: flex; align-items: center; gap: 12px; }
+  .hero-caption, .case-link { justify-content: space-between; }
+  .hero-caption { padding: 15px 18px; font-weight: 650; }
+  .hero-caption span, .case-link span { display: grid; gap: 2px; }
+  .hero-caption small, .case-link small { color: var(--muted); font-size: .9rem; font-weight: 400; }
+  .hero-caption :global(svg), .case-link :global(svg), .text-link :global(svg) { width: 19px; height: 19px; flex: none; color: var(--accent); }
+  .home-section { padding-block: clamp(38px, 6vw, 82px); border-top: 1px solid var(--line); scroll-margin-top: 68px; }
+  h2 { font-size: var(--step-3); }
+  h3 { font-size: var(--step-1); }
+  .offer-grid, .steps { display: grid; list-style: none; padding: 0; margin: 24px 0 0; gap: 12px; }
+  .offer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .offer-grid > li { display: grid; align-content: start; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(17px, 2vw, 27px); }
+  .offer-grid p, .steps p, .founder p, .questions p, .result p:not(.eyebrow) { color: var(--muted); }
+  .service-links { display: flex; flex-wrap: wrap; gap: 2px 14px; list-style: none; padding: 0; margin: 0; }
+  .service-links a, .write-link { display: inline-flex; align-items: center; min-height: 44px; }
+  .service-links a, .text-link { color: var(--accent); font-weight: 600; }
+  .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px 28px; flex-wrap: wrap; }
+  .text-link { text-decoration: none; }
+  .proof-grid, .closing-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(22px, 4vw, 54px); }
+  .proof-grid { margin-top: 24px; align-items: start; scroll-margin-top: 80px; }
+  .result { display: grid; gap: 12px; border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(17px, 3vw, 32px); background: var(--bg-2); }
+  .result h3 { font-size: var(--step-2); }
+  summary { cursor: pointer; font-weight: 650; padding-block: 10px; }
+  .result details img { border-radius: 8px; width: 100%; height: auto; margin-bottom: 8px; }
+  .result details > p { font-size: .88rem; }
+  .case-link { padding: 14px 0; text-decoration: none; border-bottom: 1px solid var(--line); }
+  .case-link:first-child { border-top: 1px solid var(--line); }
+  .case-link:hover strong, .hero-work:hover .hero-caption { color: var(--accent); }
+  .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; counter-reset: step; }
+  .steps li { counter-increment: step; display: grid; align-content: start; gap: 8px; border-top: 1px solid var(--line); padding-top: 14px; }
+  .steps li::before { content: counter(step, decimal-leading-zero); color: var(--accent); font-weight: 700; }
+  .steps p { font-size: .95rem; }
+  .founder { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: start; }
+  .founder img { width: 100%; height: 110px; object-fit: cover; object-position: center 35%; border-radius: 12px; }
+  .founder h2, .questions h2 { font-size: var(--step-2); margin-bottom: 12px; }
+  .questions details { border-bottom: 1px solid var(--line); }
+  .questions details p { padding-bottom: 12px; }
+  .home-cta { background: var(--accent); color: var(--accent-ink); padding-block: clamp(38px, 5vw, 64px); }
+  .final-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px; }
+  .final-inner p { margin-top: 7px; }
+  .final-inner > div:last-child { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .home-cta .btn { background: var(--accent-ink); color: var(--ink); }
+  .write-link { font-size: .94rem; }
+  @media (max-width: 840px) {
+    .hero-grid, .proof-grid, .closing-grid { grid-template-columns: 1fr; }
+    .offer-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .screens { height: 235px; }
   }
-  @keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
-  @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(61,220,132,.6); } 100% { box-shadow: 0 0 0 10px rgba(61,220,132,0); } }
-  .work-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(24px, 3vw, 40px); }
-  @media (max-width: 860px) { .feature { grid-template-columns: 1fr; } }
-  @media (max-width: 960px) { .work-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 620px) { .work-grid { grid-template-columns: 1fr; } }
-
-  /* Process */
-  .process { padding-top: 0; }
-  .proc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(16px, 2vw, 24px); counter-reset: p; }
-  .proc li { position: relative; display: grid; gap: 10px; align-content: start; padding-top: 26px; border-top: 1px solid var(--line); }
-  .proc li::before { content: ''; position: absolute; left: 0; top: -1px; height: 2px; width: 0; background: var(--accent); transition: width 1s cubic-bezier(.2,.8,.2,1) var(--d, 0ms); }
-  .proc :global(li.in)::before, :global(html:not(.reveal-on)) .proc li::before { width: 100%; }
-  .proc-n { font-family: var(--f-display); font-weight: 750; font-size: 2.4rem; letter-spacing: -0.04em; color: var(--accent); line-height: 1; }
-  .proc h3 { font-size: var(--step-1); letter-spacing: -0.02em; }
-  .proc p { color: var(--muted); }
-  @media (max-width: 900px) { .proc { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 520px) { .proc { grid-template-columns: 1fr; } }
-
-  /* About */
-  .about { background: var(--bg-2); border-block: 1px solid var(--line); }
-  .about-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(36px, 6vw, 88px); align-items: start; }
-  .about-photo { position: sticky; top: 100px; border-radius: calc(var(--radius) + 6px); overflow: hidden; border: 1px solid var(--line); }
-  .about-photo img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; filter: grayscale(.15) contrast(1.05); transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
-  .about-photo:hover img { transform: scale(1.04); }
-  .ph-tag { position: absolute; left: 16px; bottom: 16px; background: rgba(9,11,10,.75); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--line); padding: 10px 14px; border-radius: 12px; font-family: var(--f-display); font-weight: 700; line-height: 1.25; }
-  .ph-tag small { font-family: var(--f-body); font-weight: 500; color: var(--muted); font-size: .82rem; }
-  .about-copy { display: grid; gap: 18px; }
-  .about-copy h2 { font-size: var(--step-3); }
-  .about-copy > p:not(.eyebrow):not(.lede) { color: var(--muted); }
-  .about-copy a { color: var(--accent); }
-  .path { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 0; border-left: 1px solid var(--line); }
-  .path li { position: relative; display: grid; gap: 2px; padding: 0 0 20px 22px; }
-  .path li::before { content: ''; position: absolute; left: -5px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--bg-2); border: 2px solid var(--accent); }
-  .path li:last-child::before { background: var(--accent); }
-  .when { font-size: .8rem; font-weight: 650; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
-  .path b { font-family: var(--f-display); font-size: 1.12rem; letter-spacing: -0.015em; }
-  .why { color: var(--muted); font-size: .95rem; }
-  .vals { list-style: none; margin: clamp(48px, 6vw, 80px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 1.6vw, 18px); }
-  .vals li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(20px, 2.4vw, 28px); display: grid; gap: 8px; align-content: start; }
-  .vals h3 { font-size: 1.15rem; letter-spacing: -0.015em; }
-  .vals p { color: var(--muted); font-size: .95rem; }
-  @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } .about-photo { position: relative; top: 0; max-width: 420px; } .vals { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 520px) { .vals { grid-template-columns: 1fr; } }
-
-  /* FAQ */
-  .faq-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(24px, 5vw, 72px); align-items: start; }
-  .faq-list { border-top: 1px solid var(--line); }
-  details { border-bottom: 1px solid var(--line); }
-  summary { cursor: pointer; list-style: none; padding: 22px 44px 22px 0; font-family: var(--f-display); font-weight: 650; font-size: var(--step-1); letter-spacing: -0.015em; position: relative; transition: color .2s; }
-  summary:hover { color: var(--accent); }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: '+'; position: absolute; right: 4px; top: 50%; translate: 0 -50%; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-size: 1.2rem; color: var(--accent); transition: rotate .25s ease, background .25s; }
-  details[open] summary::after { rotate: 45deg; background: var(--accent-soft); }
-  details p { color: var(--muted); padding-bottom: 22px; max-width: 62ch; }
-  @media (max-width: 860px) { .faq-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 400px) {
+    .hero-copy { gap: 15px; }
+    .founder { grid-template-columns: 72px minmax(0, 1fr); }
+    .founder img { height: 86px; }
+  }
 </style>
