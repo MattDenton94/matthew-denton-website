@@ -1,30 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
-import { contact, BOOKING_API, takeoverPackages, services, extraServices } from '../data/site';
-const needs = [...services.map((s) => s.title), ...extraServices, 'Not sure yet'];
-const onCall = [
-  'Where your business is today and what is holding it back',
-  'What a website, booking system, CRM or ads could change for you',
-  'A rough idea of price and timeline, with no hard sell',
-];
+import { contact, BOOKING_API, takeoverPackages } from '../data/site';
+const packageIds = [...takeoverPackages.map(({ id }) => id), 'website'];
 ---
-<Base title="Book a call | In Motion Digital" description="Book a free 30-minute discovery call with In Motion Digital. Pick a time that suits you and talk to Matt by video or phone.">
-  <section class="section">
+<Base title="Book a free strategy call | In Motion Digital" description="Find out what’s costing you customers in a free 30-minute strategy call with Matt, founder of In Motion Digital." minimal>
+  <section class="booking-section">
     <div class="wrap grid">
-      <div class="left">
-        <p class="eyebrow">Book a discovery call</p>
-        <h1>Pick a time. Let’s talk about your business.</h1>
-        <p class="lede">A free 30-minute call with Matt, founder of In Motion Digital. By video or phone, whichever suits you.</p>
-        <div class="oncall">
-          <p class="oc-h">On the call we’ll cover</p>
-          <ul>{onCall.map((x) => <li>{x}</li>)}</ul>
-        </div>
-        <ol class="steps-mini">
-          <li><b>Tell us about you</b><span>One minute, so the call is about your business.</span></li>
-          <li><b>Pick a time</b><span>Shown in your own time zone.</span></li>
-          <li><b>Get your invite</b><span>A calendar invite lands in your inbox straight away.</span></li>
-        </ol>
-        <p class="small muted">Rather write? Email <a href={`mailto:${contact.email}`}>{contact.email}</a> or use the <a href="/contact">contact form</a>.</p>
+      <div class="intro" id="booking-intro">
+        <p class="eyebrow">Free 30-minute strategy call with Matt</p>
+        <h1>Find out what’s costing you <em>customers.</em></h1>
+        <p class="lede">We’ll look at how people find you, get in touch and book. You’ll leave knowing where you’re losing enquiries and what to fix first.</p>
       </div>
 
       <div class="card" id="booker">
@@ -40,55 +25,25 @@ const onCall = [
           <p class="small muted" id="m-rebook" hidden>Want a different time? <a href="/book">Book a new time</a> and cancel this one.</p>
         </div>
 
-        <ol class="progress" aria-label="Booking steps" id="progress">
-          <li class="on" data-s="1">About you</li><li data-s="2">Pick a time</li><li data-s="3">Confirm</li>
-        </ol>
-
-        <!-- Step 1: the application -->
-        <form class="pane" id="p1" novalidate>
+        <form class="pane" id="p1">
+          <h2 id="details-heading" tabindex="-1">Book your free call</h2>
           <div class="two">
             <div class="field"><label for="b-name">Your name</label><input id="b-name" name="name" autocomplete="name" required /></div>
             <div class="field"><label for="b-biz">Business name</label><input id="b-biz" name="business" autocomplete="organization" required /></div>
           </div>
-          <div class="two">
-            <div class="field"><label for="b-email">Email</label><input id="b-email" name="email" type="email" autocomplete="email" required /></div>
-            <div class="field"><label for="b-phone">Phone <span class="opt-l">with country code</span></label><input id="b-phone" name="phone" type="tel" autocomplete="tel" placeholder="+1 555 123 4567" /></div>
+          <div class="field"><label for="b-email">Email</label><input id="b-email" name="email" type="email" autocomplete="email" required /></div>
+          <div class="field">
+            <label for="b-goal">What would you like to fix? <span class="opt-l">Optional</span></label>
+            <textarea id="b-goal" name="goal" rows="2"></textarea>
           </div>
-          <div class="two">
-            <div class="field"><label for="b-country">Where is your business?</label>
-              <select id="b-country" name="country">
-                <option value="US">United States</option><option value="UK">United Kingdom</option><option value="ZA">South Africa</option><option value="Other">Somewhere else</option>
-              </select>
-            </div>
-            <div class="field"><label for="b-web">Website or Instagram <span class="opt-l">optional</span></label><input id="b-web" name="website" placeholder="yourbusiness.com or @you" /></div>
-          </div>
-          <div class="field"><label for="b-industry">What does your business do?</label><input id="b-industry" name="industry" placeholder="e.g. HVAC company, skin clinic, coffee shop" /></div>
-          <fieldset class="field">
-            <legend>What are you looking for?</legend>
-            <div class="opts">{needs.map((n) => <label class="opt"><input type="checkbox" name="need" value={n} /><span>{n}</span></label>)}</div>
-          </fieldset>
-          <div class="two">
-            <div class="field"><label for="b-package">Package <span class="opt-l">optional</span></label>
-              <select id="b-package" name="package">
-                <option value="">Not sure yet</option>
-                {takeoverPackages.map((p) => <option value={p.id}>{p.name} ({p.price}/mo)</option>)}
-                <option value="website">One-off website build</option>
-              </select>
-            </div>
-            <div class="field"><label for="b-when">When do you want to start?</label>
-              <select id="b-when" name="timeline">
-                <option>As soon as possible</option><option>In the next month</option><option>In 1 to 3 months</option><option>Just exploring</option>
-              </select>
-            </div>
-          </div>
-          <div class="field"><label for="b-goal">What’s the one thing you want this to fix or grow?</label><textarea id="b-goal" name="goal" rows="3" placeholder="e.g. We get enquiries but lose them, people can't book online, our site looks dated"></textarea></div>
           <input name="company_url" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp" />
-          <p class="err" id="e1" hidden></p>
-          <button class="btn btn-primary" type="submit">Next: pick a time</button>
+          <p class="err" id="e1" role="alert" hidden></p>
+          <button class="btn btn-primary book-action" id="to-time" type="submit" disabled>Choose a time</button>
+          <noscript><p class="muted">Email <a href={`mailto:${contact.email}`}>{contact.email}</a> to arrange a call.</p></noscript>
         </form>
 
-        <!-- Step 2: call type and time -->
         <div class="pane" id="p2" hidden>
+          <h2 id="time-heading" tabindex="-1">Pick a time</h2>
           <fieldset class="field">
             <legend>How should we talk?</legend>
             <div class="seg">
@@ -98,23 +53,13 @@ const onCall = [
           </fieldset>
           <div class="field" id="phone-again" hidden><label for="b-phone2">Number to call <span class="opt-l">with country code</span></label><input id="b-phone2" type="tel" autocomplete="tel" placeholder="+1 555 123 4567" /></div>
           <div class="tz-row"><span class="muted small">Times in</span> <select id="tz" aria-label="Your time zone"></select></div>
-          <div class="days" id="days" role="listbox" aria-label="Pick a day"><p class="muted">Loading free times…</p></div>
-          <div class="times" id="times" aria-label="Pick a time"></div>
-          <p class="err" id="e2" hidden></p>
+          <div class="days" id="days" role="group" aria-label="Pick a day"><p class="muted">Loading free times…</p></div>
+          <div class="times" id="times" role="group" aria-label="Pick a time"></div>
+          <p class="err" id="e2" role="alert" hidden></p>
+          <p class="small selected-slot" id="selected-slot" aria-live="polite" hidden></p>
           <div class="btn-row">
-            <button class="btn btn-line" type="button" data-back="1">Back</button>
-            <button class="btn btn-primary" type="button" id="to3" disabled>Next: confirm</button>
-          </div>
-        </div>
-
-        <!-- Step 3: confirm -->
-        <div class="pane" id="p3" hidden>
-          <h2>Check and book</h2>
-          <dl class="review" id="review"></dl>
-          <p class="err" id="e3" hidden></p>
-          <div class="btn-row">
-            <button class="btn btn-line" type="button" data-back="2">Back</button>
-            <button class="btn btn-primary" type="button" id="book">Book my call</button>
+            <button class="btn btn-line" type="button" id="back">Back</button>
+            <button class="btn btn-primary" type="button" id="book" disabled>Book my call</button>
           </div>
           <p class="small muted">By booking you agree we can contact you about your enquiry. See our <a href="/privacy">privacy policy</a>.</p>
         </div>
@@ -122,7 +67,7 @@ const onCall = [
         <!-- Done -->
         <div class="pane done" id="p4" hidden>
           <p class="tick" aria-hidden="true">✓</p>
-          <h2>You’re booked in.</h2>
+          <h2 id="done-heading" tabindex="-1">You’re booked in.</h2>
           <p id="d-when" class="d-when"></p>
           <p id="d-how" class="muted"></p>
           <p class="muted">We’ve emailed your calendar invite. If it isn’t there in a few minutes, check your spam folder.</p>
@@ -136,42 +81,44 @@ const onCall = [
   </section>
 </Base>
 
-<script define:vars={{ API: BOOKING_API }}>
+<script define:vars={{ API: BOOKING_API, packageIds }}>
   const $ = (id) => document.getElementById(id);
   const qs = new URLSearchParams(location.search);
   const state = { slots: [], day: '', slot: '', tz: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC', duration: 30 };
-  const panes = ['p1', 'p2', 'p3', 'p4'];
-  const show = (n) => {
-    panes.forEach((p, i) => { $(p).hidden = i !== n - 1; });
-    document.querySelectorAll('#progress li').forEach((li) => { li.classList.toggle('on', +li.dataset.s <= n); });
-    $('progress').hidden = n === 4;
-    $('booker').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const panes = ['p1', 'p2', 'p4'];
+  const show = (pane, heading) => {
+    panes.forEach((id) => { $(id).hidden = id !== pane; });
+    $(heading).focus({ preventScroll: true });
+    $('booker').scrollIntoView({ block: 'start' });
   };
   const fail = (el, msg) => { $(el).textContent = msg; $(el).hidden = !msg; };
   const form = $('p1');
-  const val = (k) => String(new FormData(form).get(k) || '').trim();
-  const needs = () => new FormData(form).getAll('need');
-
-  /* Pre-fill from links like /book?package=full */
   const pkg = qs.get('package');
-  if (pkg && [...$('b-package').options].some((o) => o.value === pkg)) $('b-package').value = pkg;
-  // Guess the country from the visitor's time zone.
-  if (state.tz.startsWith('Africa/Johannesburg')) $('b-country').value = 'ZA';
-  else if (state.tz.startsWith('Europe/London')) $('b-country').value = 'UK';
-  else if (!state.tz.startsWith('America/')) $('b-country').value = 'Other';
+  const selectedPackage = packageIds.includes(pkg) ? pkg : '';
+  const country = state.tz === 'Africa/Johannesburg' ? ['ZA', 'South Africa']
+    : state.tz === 'Europe/London' ? ['UK', 'United Kingdom']
+    : /^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Detroit|Indiana\/Indianapolis|Anchorage)$/.test(state.tz) || state.tz === 'Pacific/Honolulu' ? ['US', 'United States']
+    : ['Other', 'Somewhere else'];
 
   /* ---------- Time helpers (all in the visitor's chosen time zone) ---------- */
   const fmt = (iso, o) => new Intl.DateTimeFormat('en-US', { timeZone: state.tz, ...o }).format(new Date(iso));
-  const dayOf = (iso) => new Intl.DateTimeFormat('en-CA', { timeZone: state.tz }).format(new Date(iso));
+  const dayOf = (iso) => new Intl.DateTimeFormat('sv-SE', { timeZone: state.tz }).format(new Date(iso));
   const timeText = (iso) => fmt(iso, { hour: 'numeric', minute: '2-digit' });
   const longText = (iso) => fmt(iso, { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
 
   const zones = [...new Set([state.tz, 'America/New_York', 'America/Chicago', 'America/Denver', 'America/Los_Angeles', 'Europe/London', 'Africa/Johannesburg', 'Australia/Sydney'])];
   $('tz').innerHTML = zones.map((z) => `<option value="${z}">${z.replace(/_/g, ' ')}</option>`).join('');
   $('tz').value = state.tz;
-  $('tz').addEventListener('change', (e) => { state.tz = e.target.value; state.day = ''; state.slot = ''; renderDays(); });
+  $('tz').addEventListener('change', (event) => {
+    state.tz = event.target.value;
+    state.day = '';
+    state.slot = '';
+    if (state.slots.length) renderDays();
+  });
 
   async function loadSlots() {
+    $('book').disabled = true;
+    $('selected-slot').hidden = true;
     $('days').innerHTML = '<p class="muted">Loading free times…</p>';
     $('times').innerHTML = '';
     try {
@@ -190,75 +137,89 @@ const onCall = [
     const byDay = {};
     for (const s of state.slots) (byDay[dayOf(s)] ||= []).push(s);
     const keys = Object.keys(byDay).sort();
-    if (!keys.length) { $('days').innerHTML = '<p class="muted">No free times in the next few weeks. Email us and we’ll make a time.</p>'; $('times').innerHTML = ''; return; }
+    if (!keys.length) { $('days').innerHTML = '<p class="muted">No times available right now. <a href="mailto:matt@inmotiondigital.agency">Email Matt</a> to arrange a call.</p>'; $('times').innerHTML = ''; return; }
     if (!state.day || !byDay[state.day]) state.day = keys[0];
     $('days').innerHTML = keys.map((k) => {
       const d = byDay[k][0];
-      return `<button type="button" role="option" class="day${k === state.day ? ' on' : ''}" data-day="${k}" aria-selected="${k === state.day}">
+      return `<button type="button" class="day${k === state.day ? ' on' : ''}" data-day="${k}" aria-pressed="${k === state.day}">
         <span>${fmt(d, { weekday: 'short' })}</span><b>${fmt(d, { day: 'numeric' })}</b><span>${fmt(d, { month: 'short' })}</span></button>`;
     }).join('');
-    $('times').innerHTML = byDay[state.day].map((s) => `<button type="button" class="time${s === state.slot ? ' on' : ''}" data-slot="${s}">${timeText(s)}</button>`).join('');
-    $('to3').disabled = !state.slot || dayOf(state.slot) !== state.day;
+    $('times').innerHTML = byDay[state.day].map((s) => `<button type="button" class="time${s === state.slot ? ' on' : ''}" data-slot="${s}" aria-pressed="${s === state.slot}">${timeText(s)}</button>`).join('');
+    const selected = byDay[state.day].includes(state.slot);
+    $('book').disabled = !selected;
+    $('selected-slot').hidden = !selected;
+    $('selected-slot').textContent = selected ? longText(state.slot) : '';
   }
-  $('days').addEventListener('click', (e) => { const b = e.target.closest('[data-day]'); if (!b) return; state.day = b.dataset.day; renderDays(); });
-  $('times').addEventListener('click', (e) => { const b = e.target.closest('[data-slot]'); if (!b) return; state.slot = b.dataset.slot; fail('e2', ''); renderDays(); });
+  $('days').addEventListener('click', (e) => { const b = e.target.closest('[data-day]'); if (!b) return; if (state.day !== b.dataset.day) state.slot = '';
+    state.day = b.dataset.day;
+    renderDays();
+    $('days').querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true }); });
+  $('times').addEventListener('click', (e) => { const b = e.target.closest('[data-slot]'); if (!b) return; state.slot = b.dataset.slot; fail('e2', ''); renderDays(); $('times').querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true }); });
 
   const callType = () => document.querySelector('input[name=call_type]:checked').value;
   document.querySelectorAll('input[name=call_type]').forEach((r) => r.addEventListener('change', () => {
     $('phone-again').hidden = callType() !== 'phone';
-    if (callType() === 'phone' && !$('b-phone2').value) $('b-phone2').value = val('phone');
   }));
 
-  /* ---------- Steps ---------- */
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (!val('name')) return fail('e1', 'Add your name.'), $('b-name').focus();
-    if (!val('business')) return fail('e1', 'Add your business name.'), $('b-biz').focus();
-    if (!/^\S+@\S+\.\S+$/.test(val('email'))) return fail('e1', 'Add an email address so we can send your invite.'), $('b-email').focus();
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const fields = new FormData(form);
+    if (!String(fields.get('name')).trim()) return fail('e1', 'Add your name.'), $('b-name').focus();
+    if (!String(fields.get('business')).trim()) return fail('e1', 'Add your business name.'), $('b-biz').focus();
     fail('e1', '');
-    show(2);
+    show('p2', 'time-heading');
     if (!state.slots.length) loadSlots();
+    else renderDays();
   });
-  document.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', () => show(+b.dataset.back)));
+  $('back').addEventListener('click', () => show('p1', 'details-heading'));
 
-  const phone = () => (callType() === 'phone' ? $('b-phone2').value.trim() : val('phone'));
-  $('to3').addEventListener('click', () => {
-    if (!state.slot) return fail('e2', 'Pick a time.');
-    if (callType() === 'phone' && phone().replace(/\D/g, '').length < 7) return fail('e2', 'Add the number Matt should call, with your country code.'), $('b-phone2').focus();
-    fail('e2', '');
-    const rows = [
-      ['When', longText(state.slot)],
-      ['How', callType() === 'video' ? 'Video call (link in your invite)' : `Matt calls you on ${phone()}`],
-      ['Name', `${val('name')}, ${val('business')}`],
-      ['Email', val('email')],
-      ['Looking for', needs().join(', ') || 'Not sure yet'],
-    ];
-    $('review').innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${String(v).replace(/[<>&]/g, '')}</dd></div>`).join('');
-    show(3);
-  });
-
+  const phone = () => callType() === 'phone' ? $('b-phone2').value.trim() : '';
   $('book').addEventListener('click', async () => {
+    if (!state.slot || !state.slots.includes(state.slot) || dayOf(state.slot) !== state.day) return;
+    if (callType() === 'phone' && phone().replace(/\D/g, '').length < 7) {
+      fail('e2', 'Add the number Matt should call, with your country code.');
+      $('b-phone2').focus();
+      return;
+    }
+
     const btn = $('book');
-    btn.disabled = true; btn.textContent = 'Booking…'; fail('e3', '');
+    const fields = new FormData(form);
+    const val = (key) => String(fields.get(key) || '').trim();
     const body = {
       action: 'book', name: val('name'), business: val('business'), email: val('email'), phone: phone(),
-      website: val('website'), country: val('country'), country_name: $('b-country').selectedOptions[0].text, industry: val('industry'),
-      needs: needs(), package: val('package'), timeline: val('timeline'), goal: val('goal'), company_url: val('company_url'),
+      website: '', country: country[0], country_name: country[1], industry: '',
+      needs: [], package: selectedPackage, timeline: '', goal: val('goal'), company_url: val('company_url'),
       call_type: callType(), starts_at: state.slot, timezone: state.tz,
       source: (qs.get('utm_source') || '').toLowerCase() === 'whatsapp' ? 'WhatsApp ad' : /facebook|instagram|meta|fb|ig/i.test(qs.get('utm_source') || '') ? 'Meta ad' : 'Website booking',
       campaign: qs.get('utm_campaign') || '',
     };
+
+    btn.disabled = true;
+    btn.textContent = 'Booking…';
+    const controls = $('p2').querySelectorAll('button, input, select');
+    controls.forEach((control) => { control.disabled = true; });
+    fail('e2', '');
     try {
       const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) {
-        if (j.taken) { state.slot = ''; await loadSlots(); show(2); fail('e2', j.error); return; }
+        if (j.taken) {
+          state.slot = '';
+          await loadSlots();
+          fail('e2', j.error || 'That time is no longer available. Pick another time.');
+          return;
+        }
         throw new Error(j.error || 'Something went wrong');
       }
       done(j.booking || { starts_at: state.slot, call_type: body.call_type, meeting_url: '' });
     } catch (x) {
-      fail('e3', `${x.message}. Please try again, or email matt@inmotiondigital.agency.`);
-    } finally { btn.disabled = false; btn.textContent = 'Book my call'; }
+      fail('e2', `${x.message} Please try again, or email matt@inmotiondigital.agency.`);
+    } finally {
+      controls.forEach((control) => { control.disabled = false; });
+      btn.disabled = !state.slot;
+      btn.textContent = 'Book my call';
+      if (!$('p2').hidden) (btn.disabled ? $('time-heading') : btn).focus();
+    }
   });
 
   function done(b) {
@@ -271,14 +232,15 @@ const onCall = [
     $('d-gcal').href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${z(start)}/${z(end)}&details=${encodeURIComponent(details)}&location=${encodeURIComponent(b.meeting_url || 'Phone')}`;
     const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//In Motion Digital//Booking//EN', 'BEGIN:VEVENT', `UID:${b.token || Date.now()}@inmotiondigital.agency`, `DTSTAMP:${z(new Date())}`, `DTSTART:${z(start)}`, `DTEND:${z(end)}`, `SUMMARY:${title}`, `DESCRIPTION:${details}`, `LOCATION:${b.meeting_url || 'Phone'}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     $('d-ics').href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
-    show(4);
+    $('booking-intro').hidden = true;
+    show('p4', 'done-heading');
   }
 
   /* ---------- Manage a booking: /book?manage=TOKEN ---------- */
   const token = qs.get('manage');
   if (token) {
     panes.forEach((p) => { $(p).hidden = true; });
-    $('progress').hidden = true;
+    $('booking-intro').hidden = true;
     $('p-manage').hidden = false;
     fetch(`${API}?action=booking&token=${encodeURIComponent(token)}`).then((r) => r.json()).then((j) => {
       if (!j.booking) { $('m-text').textContent = j.error || 'We could not find that booking.'; $('m-rebook').hidden = false; return; }
@@ -295,50 +257,44 @@ const onCall = [
       if (r.ok) { $('m-text').textContent = 'Cancelled. Thanks for letting us know.'; $('m-actions').hidden = true; }
       else fail('m-err', 'Could not cancel. Email matt@inmotiondigital.agency and we’ll sort it.');
     });
+  } else {
+    $('to-time').disabled = false;
   }
 </script>
 
 <style>
-  .grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
-  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
-  .left { display: grid; gap: 22px; position: sticky; top: 110px; }
-  @media (max-width: 900px) { .left { position: static; } }
-  h1 { font-size: var(--step-3); }
-  .oncall { border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; background: var(--surface); }
-  .oc-h { font-weight: 650; margin-bottom: 8px; }
-  .oncall ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; color: var(--muted); }
-  .oncall li::marker { color: var(--accent); }
-  .steps-mini { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: s; }
-  .steps-mini li { display: grid; grid-template-columns: 34px 1fr; column-gap: 12px; counter-increment: s; }
-  .steps-mini li::before { content: counter(s); grid-row: span 2; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: .9rem; }
-  .steps-mini span { color: var(--muted); font-size: .92rem; }
+  .booking-section { padding-block: clamp(38px, 8vw, 112px); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(30px, 6vw, 88px); align-items: start; }
+  .intro { display: grid; gap: 20px; padding-top: clamp(0px, 3vw, 34px); }
+  h1 { font-size: clamp(2.55rem, 5.6vw, 5.35rem); max-width: 12ch; }
+  h1 em { color: var(--accent); font-style: normal; }
+  .lede { max-width: 40ch; }
+  .intro[hidden] { display: none; }
+  .intro[hidden] + .card { grid-column: 1 / -1; width: min(100%, 600px); justify-self: center; }
+  @media (max-width: 800px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .intro { padding-top: 0; gap: 14px; }
+    h1 { max-width: 15ch; }
+  }
   .small { font-size: .9rem; }
   .muted { color: var(--muted); }
   .left a:not(.btn), .pane a:not(.btn) { color: var(--accent); }
 
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(20px, 3vw, 36px); display: grid; gap: 22px; scroll-margin-top: 100px; }
-  .progress { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0; padding: 0; counter-reset: p; }
-  .progress li { counter-increment: p; font-size: .85rem; font-weight: 600; color: var(--muted); border-top: 3px solid var(--line); padding-top: 8px; }
-  .progress li::before { content: counter(p) '. '; }
-  .progress li.on { color: var(--ink); border-color: var(--accent); }
   .pane { display: grid; gap: 18px; }
-  .pane h2 { font-size: var(--step-2); }
+  .pane h2 { font-size: var(--step-1); }
+  .book-action { width: 100%; }
+  .selected-slot { font-weight: 650; }
+  textarea { resize: vertical; }
   .card [hidden] { display: none !important; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  @media (max-width: 560px) { .two { grid-template-columns: 1fr; } }
+  @media (max-width: 460px) { .two { grid-template-columns: 1fr; } }
   .field { display: grid; gap: 8px; border: 0; padding: 0; margin: 0; min-width: 0; }
   label, legend { font-weight: 600; font-size: .95rem; padding: 0; }
   input:not([type=checkbox]):not([type=radio]), textarea, select { font: inherit; color: var(--ink); background: var(--bg); border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px; width: 100%; }
   input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
   .opt-l { font-weight: 400; color: var(--muted); font-size: .85rem; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-  .opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-  .opt { position: relative; }
-  .opt input { position: absolute; opacity: 0; }
-  .opt span { display: inline-block; border: 1.5px solid var(--line); border-radius: 999px; padding: 8px 14px; font-weight: 550; cursor: pointer; font-size: .92rem; transition: border-color .2s, background .2s; }
-  .opt span:hover { border-color: var(--accent); }
-  .opt input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-  .opt input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
 
   .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .seg label { position: relative; cursor: pointer; }
@@ -347,21 +303,20 @@ const onCall = [
   .seg small { color: var(--muted); font-weight: 400; }
   .seg input:checked + span { border-color: var(--accent); background: var(--accent-soft); }
   .seg input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
-  .tz-row { display: flex; align-items: center; gap: 10px; }
-  .tz-row select { width: auto; padding: 6px 10px; font-size: .9rem; }
+  .tz-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .tz-row select { width: auto; max-width: 100%; padding: 6px 10px; font-size: .9rem; }
   .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
   .btn { border: 0; cursor: pointer; }
   .btn:disabled { opacity: .5; cursor: not-allowed; }
   .btn-line { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
   .btn-line.danger { color: #ff8a7a; }
   .err { color: #ff8a7a; font-weight: 600; }
-  .review { display: grid; gap: 10px; margin: 0; }
   .done { justify-items: start; }
   .tick { width: 56px; height: 56px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-size: 1.6rem; font-weight: 800; }
   .d-when { font-size: var(--step-1); font-weight: 650; }
 </style>
 <style is:global>
-  /* Day, time and review rows are drawn by the script, so they need unscoped styles (kept inside #booker). */
+  /* Day and time buttons are created by the booking script. */
   #booker .days { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; }
   #booker .day { flex: 0 0 auto; scroll-snap-align: start; display: grid; justify-items: center; gap: 0; min-width: 64px; padding: 10px 8px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; font: inherit; }
   #booker .day span { font-size: .78rem; color: var(--muted); }
@@ -372,7 +327,4 @@ const onCall = [
   #booker .time { padding: 11px 8px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
   #booker .time:hover, #booker .day:hover { border-color: var(--accent); }
   #booker .time.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-  #booker .review div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
-  #booker .review dt { color: var(--muted); font-weight: 600; font-size: .9rem; }
-  #booker .review dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
 </style>
