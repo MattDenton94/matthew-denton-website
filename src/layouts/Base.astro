@@ -130,7 +130,7 @@ const siteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', name:
       </div>
     </footer>}
 
-    {!minimal && !noWhatsApp && <a class="wa-float" href={wa()} target="_blank" rel="noopener" aria-label={`Chat on WhatsApp, ${contact.whatsappDisplay}`}><WaIcon /></a>}
+    {!minimal && !noWhatsApp && path !== '/' && <a class="wa-float" href={wa()} target="_blank" rel="noopener" aria-label={`Chat on WhatsApp, ${contact.whatsappDisplay}`}><WaIcon /></a>}
 
     <style is:global>
       .minimal-footer { padding-block: 18px; font-size: .9rem; }
