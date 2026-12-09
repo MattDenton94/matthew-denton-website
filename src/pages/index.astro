@@ -1,11 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import DigitalTakeover from '../components/DigitalTakeover.astro';
+import ProjectSpotlight from '../components/ProjectSpotlight.astro';
+import ClientLogoStrip from '../components/ClientLogoStrip.astro';
 import Icon from '../components/Icon.astro';
 import { contact, faqs, process, projects } from '../data/site';
 import { dims } from '../lib/img';
 
-const featured = projects.find((project) => project.slug === 'adamant-aesthetics')!;
 const selectedWork = ['party-starters', 'my-au-pairs'].map((slug) => projects.find((project) => project.slug === slug)!);
 const offerings = [
   { title: 'Get found', copy: 'Reach people searching for what you offer, and get in front of new customers on Facebook and Instagram.', links: [
@@ -30,16 +31,11 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
         <div class="btn-row"><a class="btn btn-primary" href="/book">Book a free strategy call</a></div>
         <p class="call-note">30 minutes with Matt to find out where you’re losing enquiries and what to fix first.</p>
       </div>
-      <a class="hero-work" href={`/work/${featured.slug}`} aria-label={`See the ${featured.name} case study`}>
-        <div class="screens">
-          {featured.shots.slice(0, 2).map((shot, index) => (
-            <img src={shot.src} alt={shot.alt} {...dims(shot.src)} decoding="async" fetchpriority={index === 0 ? 'high' : 'auto'} />
-          ))}
-        </div>
-        <div class="hero-caption"><span>{featured.name} <small>Website and online booking</small></span><Icon name="arrow" /></div>
-      </a>
+      <ProjectSpotlight />
     </div>
   </section>
+
+  <ClientLogoStrip />
 
   <section class="home-section" id="services" aria-labelledby="services-h">
     <div class="wrap">
@@ -67,13 +63,14 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
       <div class="proof-grid" id="results">
         <article class="result">
           <p class="eyebrow">Jewellery store · Website and Meta ads</p>
-          <h3>R5.6k to <em>R33k</em> in monthly sales.</h3>
+          <h3>About $320 to <em>$1,900</em> in monthly sales.</h3>
           <p>After we rebuilt the store and took over its Meta ads and creative, the client’s November 2026 Shopify sales were 490% higher than in August, the last full month before we started.</p>
           <details>
             <summary>See the Shopify figures</summary>
             <a href="/results/nov-vs-aug.webp" target="_blank" rel="noopener">
               <img src="/results/nov-vs-aug.webp" {...dims('/results/nov-vs-aug.webp')} alt="Shopify sales for November 2026 compared with August 2026, showing R33,030 in November sales and a 490% increase." loading="lazy" decoding="async" />
             </a>
+            <p>Approximate USD equivalents use the <a href="https://www.poundsterlinglive.com/history/usd-zar-2026" target="_blank" rel="noopener">8 Dec 2026 USD/ZAR mid-rate</a> of 17.4079. Shopify reports the original amounts in ZAR.</p>
             <p>Client name withheld. <a href="/results/six-month-trend.webp" target="_blank" rel="noopener">View the six-month trend</a>.</p>
           </details>
         </article>
@@ -130,7 +127,7 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
 </Base>
 
 <style>
-  .home-hero { padding-block: clamp(40px, 7vw, 100px) clamp(38px, 6vw, 80px); }
+  .home-hero { padding-block: clamp(40px, 7vw, 100px) clamp(25px, 4vw, 50px); }
   .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(30px, 6vw, 90px); align-items: center; }
   .hero-copy { display: grid; justify-items: start; gap: 20px; }
   h1 { font-size: clamp(3.3rem, 7vw, 6.6rem); line-height: .96; letter-spacing: -.07em; }
@@ -138,16 +135,11 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
   em { color: var(--accent); font-style: normal; }
   .hero-copy .lede { max-width: 40ch; }
   .call-note { color: var(--muted); font-size: .92rem; max-width: 42ch; }
-  .hero-work { display: block; text-decoration: none; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
-  .screens { height: clamp(230px, 30vw, 360px); display: flex; justify-content: center; gap: 14px; overflow: hidden; background: radial-gradient(ellipse at 50% 110%, #4d7566, #263c33 70%); padding: 22px 20px 0; }
-  .screens img { width: min(46%, 195px); height: auto; align-self: start; border: 5px solid #101513; border-radius: 17px; box-shadow: 0 15px 45px #0c1b1570; }
-  .screens img:nth-child(2) { margin-top: 28px; }
-  .hero-caption, .case-link, .text-link { display: flex; align-items: center; gap: 12px; }
-  .hero-caption, .case-link { justify-content: space-between; }
-  .hero-caption { padding: 15px 18px; font-weight: 650; }
-  .hero-caption span, .case-link span { display: grid; gap: 2px; }
-  .hero-caption small, .case-link small { color: var(--muted); font-size: .9rem; font-weight: 400; }
-  .hero-caption :global(svg), .case-link :global(svg), .text-link :global(svg) { width: 19px; height: 19px; flex: none; color: var(--accent); }
+  .case-link, .text-link { display: flex; align-items: center; gap: 12px; }
+  .case-link { justify-content: space-between; }
+  .case-link span { display: grid; gap: 2px; }
+  .case-link small { color: var(--muted); font-size: .9rem; font-weight: 400; }
+  .case-link :global(svg), .text-link :global(svg) { width: 19px; height: 19px; flex: none; color: var(--accent); }
   .home-section { padding-block: clamp(38px, 6vw, 82px); border-top: 1px solid var(--line); scroll-margin-top: 68px; }
   h2 { font-size: var(--step-3); }
   h3 { font-size: var(--step-1); }
@@ -167,9 +159,10 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
   summary { cursor: pointer; font-weight: 650; padding-block: 10px; }
   .result details img { border-radius: 8px; width: 100%; height: auto; margin-bottom: 8px; }
   .result details > p { font-size: .88rem; }
+  .result details > p + p { margin-top: 6px; }
   .case-link { padding: 14px 0; text-decoration: none; border-bottom: 1px solid var(--line); }
   .case-link:first-child { border-top: 1px solid var(--line); }
-  .case-link:hover strong, .hero-work:hover .hero-caption { color: var(--accent); }
+  .case-link:hover strong { color: var(--accent); }
   .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; counter-reset: step; }
   .steps li { counter-increment: step; display: grid; align-content: start; gap: 8px; border-top: 1px solid var(--line); padding-top: 14px; }
   .steps li::before { content: counter(step, decimal-leading-zero); color: var(--accent); font-weight: 700; }
@@ -189,7 +182,6 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
     .hero-grid, .proof-grid, .closing-grid { grid-template-columns: 1fr; }
     .offer-grid { grid-template-columns: 1fr; }
     .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .screens { height: 235px; }
   }
   @media (max-width: 400px) {
     .hero-copy { gap: 15px; }
