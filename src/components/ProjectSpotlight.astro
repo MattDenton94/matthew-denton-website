@@ -1,0 +1,109 @@
+---
+import Icon from './Icon.astro';
+import { projects } from '../data/site';
+import { dims } from '../lib/img';
+
+const examples = [
+  { slug: 'adamant-aesthetics', service: 'Website and online booking', tone: '#4d7566', backdrop: '#263c33' },
+  { slug: 'party-starters', service: 'Quote builder and admin portal', tone: '#98657f', backdrop: '#543848' },
+  { slug: 'creative-pearls', service: 'Shopify and Meta ads', tone: '#9b7659', backdrop: '#57473e' },
+].map((example) => ({ ...example, project: projects.find(({ slug }) => slug === example.slug)! }));
+---
+<div class="spotlight" role="region" aria-label="Featured projects" data-spotlight>
+  {examples.map(({ project, service, tone, backdrop }, index) => (
+    <a class="slide" href={`/work/${project.slug}`} aria-label={`See the ${project.name} case study`} data-slide hidden={index !== 0}>
+      <div class="screens" style={`--tone: ${tone}; --backdrop: ${backdrop}`}>
+        {project.shots.filter(({ kind }) => kind === 'phone').slice(0, 2).map((shot, shotIndex) => (
+          <img src={shot.src} alt={shot.alt} {...dims(shot.src)} decoding="async" fetchpriority={index === 0 && shotIndex === 0 ? 'high' : 'low'} />
+        ))}
+      </div>
+      <div class="caption"><span><b>{project.name}</b><small>{service}</small></span><Icon name="arrow" /></div>
+    </a>
+  ))}
+  <div class="controls" data-controls hidden>
+    <button type="button" aria-label="Previous project" data-prev><span class="prev"><Icon name="arrow" /></span></button>
+    <button type="button" aria-label="Pause project rotation" data-pause>Pause</button>
+    <button type="button" aria-label="Next project" data-next><Icon name="arrow" /></button>
+  </div>
+  <span class="sr-only" data-announce aria-live="polite"></span>
+</div>
+
+<style>
+  .spotlight { min-width: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+  .slide { display: block; text-decoration: none; }
+  .slide[hidden], .controls[hidden], .controls button[hidden] { display: none; }
+  .slide:focus-visible { outline-offset: -4px; }
+  .screens { height: clamp(230px, 30vw, 360px); display: flex; justify-content: center; gap: 14px; overflow: hidden; background: radial-gradient(ellipse at 50% 110%, var(--tone), var(--backdrop) 70%); padding: 22px 20px 0; }
+  .screens img { width: min(46%, 195px); height: auto; align-self: start; border: 5px solid #101513; border-radius: 17px; box-shadow: 0 15px 45px #0c1b1570; }
+  .screens img:nth-child(2) { margin-top: 28px; }
+  .caption { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 18px; }
+  .caption span { display: grid; gap: 2px; }
+  .caption small { color: var(--muted); font-size: .9rem; }
+  .caption :global(svg), .controls :global(svg) { width: 18px; height: 18px; flex: none; color: var(--accent); }
+  .slide:hover .caption b { color: var(--accent); }
+  .controls { border-top: 1px solid var(--line); padding: 4px 12px; display: flex; justify-content: flex-end; gap: 2px; }
+  .controls button { background: transparent; color: var(--muted); border: 0; border-radius: 8px; min-height: 44px; min-width: 44px; padding: 0 8px; display: grid; place-items: center; font: inherit; font-size: .84rem; cursor: pointer; }
+  .controls button:hover { background: var(--accent-soft); color: var(--ink); }
+  .prev { rotate: 180deg; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (max-width: 840px) { .screens { height: 235px; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .slide.entering .screens img { animation: enter .55s cubic-bezier(.2,.7,.25,1) both; }
+    .slide.entering .screens img:nth-child(2) { animation-delay: .08s; }
+  }
+  @keyframes enter { from { opacity: .25; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+
+<script>
+  const spotlight = document.querySelector<HTMLElement>('[data-spotlight]');
+  if (spotlight) {
+    const slides = Array.from(spotlight.querySelectorAll<HTMLAnchorElement>('[data-slide]'));
+    const controls = spotlight.querySelector<HTMLElement>('[data-controls]')!;
+    const pause = spotlight.querySelector<HTMLButtonElement>('[data-pause]')!;
+    const announce = spotlight.querySelector<HTMLElement>('[data-announce]')!;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let active = 0;
+    let visible = !('IntersectionObserver' in window);
+    let hover = false;
+    let userPaused = false;
+    let timer: number | undefined;
+
+    function show(offset: number, manual = false) {
+      slides[active].hidden = true;
+      slides[active].classList.remove('entering');
+      active = (active + offset + slides.length) % slides.length;
+      slides[active].hidden = false;
+      slides[active].classList.add('entering');
+      if (manual) announce.textContent = slides[active].querySelector('.caption')?.textContent?.trim() ?? '';
+      schedule();
+    }
+
+    function schedule() {
+      window.clearTimeout(timer);
+      if (visible && !document.hidden && !reduced.matches && !userPaused && !hover && !spotlight!.contains(document.activeElement)) {
+        timer = window.setTimeout(() => show(1), 5500);
+      }
+    }
+
+    controls.hidden = false;
+    pause.hidden = reduced.matches;
+    spotlight.querySelector('[data-prev]')?.addEventListener('click', () => show(-1, true));
+    spotlight.querySelector('[data-next]')?.addEventListener('click', () => show(1, true));
+    pause.addEventListener('click', () => {
+      userPaused = !userPaused;
+      pause.textContent = userPaused ? 'Play' : 'Pause';
+      pause.setAttribute('aria-label', userPaused ? 'Play project rotation' : 'Pause project rotation');
+      schedule();
+    });
+    spotlight.addEventListener('pointerenter', (event) => { hover = event.pointerType === 'mouse'; schedule(); });
+    spotlight.addEventListener('pointerleave', () => { hover = false; schedule(); });
+    spotlight.addEventListener('focusin', schedule);
+    spotlight.addEventListener('focusout', () => window.setTimeout(schedule, 0));
+    document.addEventListener('visibilitychange', schedule);
+    reduced.addEventListener('change', () => { pause.hidden = reduced.matches; schedule(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }).observe(spotlight);
+    }
+    schedule();
+  }
+</script>

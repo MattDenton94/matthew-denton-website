@@ -45,21 +45,15 @@ export const services: Service[] = [
   { slug: 'websites', icon: 'browser', title: 'Custom websites', line: 'Hand-coded around your brand, fast on every phone, and built with one job: turning visitors into enquiries.', items: ['Designed around your brand', 'Fast on every device', 'Easy for you to update'] },
   { slug: 'booking', icon: 'calendar', title: 'Booking systems', line: 'Customers pick a service and a time on your own site, day or night, without a phone call or a back-and-forth.', items: ['Your services and prices', 'Live availability', 'Automatic confirmations'] },
   { slug: 'crm', icon: 'users', title: 'CRMs', line: 'Every lead, customer and conversation in one place, with follow-up reminders so no enquiry goes cold.', items: ['Drag-and-drop pipeline', 'Follow-up reminders', 'Logins for your team'] },
+  { slug: 'seo', icon: 'search', title: 'SEO', line: 'Help customers find your business in Google Search and Maps.', items: ['Technical audit and fixes', 'Service page optimisation', 'Local search and reporting'] },
   { slug: 'ads', icon: 'target', title: 'Meta ads', line: 'Facebook and Instagram campaigns judged on enquiries, bookings and sales. Never on likes.', items: ['Strategy and setup', 'Pixel and tracking', 'Monthly results report'] },
   { slug: 'social', icon: 'spark', title: 'Social media management', line: 'Content planned, written and published for you, so your channels stay active and on-brand every week.', items: ['Monthly content plan', 'Posts and captions', 'Scheduling and publishing'] },
 ];
 export const extraServices = ['Back offices and dashboards', 'Online stores', 'Logos and branding', 'Ad creative and UGC'];
 
 export const takeoverPackages = [
-  { id: 'full', name: 'Full Digital Takeover', shortName: 'Full Takeover', price: '$1,500', description: 'Your website, booking system, CRM, Meta ads and social media, built and run as one system.' },
-  { id: 'custom', name: 'Custom Digital Takeover', shortName: 'Custom Takeover', price: '$750', description: 'Pick the three services that will make the biggest difference to your business right now.' },
-];
-export const takeoverServices = [
-  { title: 'Custom website', description: 'A site built to turn visitors into enquiries, with a clear next step on every page.' },
-  { title: 'Custom booking system', description: 'Online booking designed around your services, staff and availability.' },
-  { title: 'Custom CRM', description: 'Every enquiry, customer and follow-up in one place your team can actually use.' },
-  { title: 'Meta ads', description: 'Facebook and Instagram campaigns that bring in enquiries, reported on monthly.' },
-  { title: 'Social media management', description: 'Consistent, on-brand content planned and published for you.' },
+  { id: 'full', name: 'Full Digital Takeover', shortName: 'Full Takeover', price: '$1,500', description: 'All six services, including SEO. We build and run them together.' },
+  { id: 'custom', name: 'Custom Digital Takeover', shortName: 'Custom Takeover', price: '$750', description: 'Choose any three of the six services. SEO can be one of your three.' },
 ];
 export const takeoverTerms = 'Three-month minimum, then month to month with 30 days\u2019 notice. Leaving before three months carries an early exit fee of one month\u2019s package fee. Your ad budget is paid directly to Meta and is not included in the package price.';
 export const ownershipTerms = 'Your domain, content, customer data and ad accounts are always in your name. After your first three months, the website and systems we built are yours outright, with no transfer fee.';
@@ -419,7 +413,7 @@ export const faqs = [
   },
   {
     q: 'What does it cost?',
-    a: 'Full Digital Takeover is $1,500 a month and Custom Digital Takeover is $750 a month. One-off website builds start from $1,500. You get a fixed price in writing before anything starts.',
+    a: 'Full Digital Takeover includes all six services for $1,500 a month. Custom Digital Takeover lets you choose three, including SEO if you want it, for $750 a month. One-off websites start from $1,500.',
   },
   {
     q: 'Is there a contract or minimum term?',
