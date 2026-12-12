@@ -10,7 +10,7 @@ import { projects } from '../../data/site';
       <div class="head">
         <p class="eyebrow">Work</p>
         <h1>Selected work.</h1>
-        <p class="lede">Client builds across events, skin care, childcare, fitness and retail, plus Harlan, our in-house brand. Different businesses, same job: look the part and turn visitors into customers.</p>
+        <p class="lede">Client builds across events, skin care, childcare, fitness and retail. Different businesses, same job: look the part and turn visitors into customers.</p>
       </div>
       <div class="grid">
         {[...projects].sort((a, b) => (a.slug === 'party-starters' ? -1 : b.slug === 'party-starters' ? 1 : 0)).map((p) => <ProjectCard p={p} />)}

@@ -10,5 +10,6 @@ export default defineConfig({
     sitemap({ filter: (page) => !/\/404\/?$/.test(page) }),
   ],
   redirects: { '/gyms': '/', '/work/nectra': '/work', '/about': '/#about',
-    '/work/babyboo': '/work', '/apply-us': '/book' },
+    '/work/babyboo': '/work', '/apply-us': '/book',
+    '/work/harlan': '/work', '/apply': '/book' },
 });

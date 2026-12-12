@@ -1,6 +1,5 @@
 ---
-import { contact, wa, projectMsg } from '../data/site';
-import WaIcon from './WaIcon.astro';
+import { contact } from '../data/site';
 interface Props { title?: string; text?: string }
 const {
   title = "Let's build something that pays for itself.",
@@ -15,9 +14,8 @@ const {
       <p>{text}</p>
       <div class="btn-row">
         <a class="btn btn-dark" href="/book">Book a free call</a>
-        <a class="btn btn-line" href={wa(projectMsg)} target="_blank" rel="noopener"><WaIcon /> WhatsApp us</a>
+        <a class="btn btn-line" href={`mailto:${contact.email}`}>Email us</a>
       </div>
-      <p class="small">Or email <a href={`mailto:${contact.email}`}>{contact.email}</a></p>
     </div>
   </div>
 </section>

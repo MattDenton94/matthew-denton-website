@@ -1,13 +1,13 @@
 import type { APIRoute } from 'astro';
 import { servicePages } from '../data/services';
-import { agencyName, contact, extraServices, projects, faqs, takeoverPackages, oneOffNote } from '../data/site';
+import { agencyName, contact, extraServices, projects, faqs, takeoverPackages, pipelineOffer, buildOffers } from '../data/site';
 
 /* /llms.txt: a plain summary of the site for AI search engines. Built from site.ts, so it stays current. */
 export const GET: APIRoute = ({ site }) => {
   const url = (p: string) => new URL(p, site).toString();
   const body = `# ${agencyName}
 
-> ${agencyName} builds custom websites, booking systems and CRMs, and helps businesses get found through SEO, Meta ads and social media. Founded by ${contact.name}, based in ${contact.city}, ${contact.countryName}, working with clients in South Africa, the US and the UK.
+> ${agencyName} builds the systems that bring businesses customers: Meta ads, lead generation for sales teams, custom websites, booking systems and CRMs. Founded by ${contact.name}. A remote team working with clients in the US, the UK and worldwide.
 
 ## Services
 
@@ -16,8 +16,9 @@ ${servicePages.map((s) => `- [${s.name}](${url('/services/' + s.slug)}): ${s.led
 
 ## Packages
 
-${takeoverPackages.map((p) => `- ${p.name} (${p.price} per month): ${p.description}`).join('\n')}
-- ${oneOffNote}
+${takeoverPackages.map((p) => `- ${p.name} (${p.price} ${p.per}): ${p.description}`).join('\n')}
+- [${pipelineOffer.name}](${url('/pipeline')}) for sales teams (${pipelineOffer.price} per month, ${pipelineOffer.setup}): ${pipelineOffer.description}
+${buildOffers.map((b) => `- ${b.name} (${b.price}): ${b.description}`).join('\n')}
 
 ## Work
 
@@ -26,6 +27,7 @@ ${projects.map((p) => `- [${p.name}](${url('/work/' + p.slug)}): ${p.kind}. ${p.
 ## Pages
 
 - [Home](${url('/')})
+- [Pipeline Engine for sales teams](${url('/pipeline')})
 - [Work](${url('/work')})
 - [Book a free discovery call](${url('/book')})
 - [Contact](${url('/contact')})
@@ -37,7 +39,6 @@ ${faqs.map((f) => `- ${f.q} ${f.a}`).join('\n')}
 ## Contact
 
 - Email: ${contact.email}
-- WhatsApp: ${contact.whatsappDisplay}
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

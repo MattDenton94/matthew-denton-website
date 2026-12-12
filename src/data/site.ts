@@ -3,12 +3,15 @@ export const agencyName = 'In Motion Digital';
 export const contact = {
   name: 'Matthew Denton',
   email: 'matt@inmotiondigital.agency',
-  whatsappDisplay: '+27 60 802 6755',
-  whatsappNumber: '27608026755',
-  city: 'Cape Town',
-  region: 'Western Cape',
-  country: 'ZA',
-  countryName: 'South Africa',
+};
+
+/* ---------- Founder intro video ----------
+   Drop the video in /public (e.g. /public/founder-intro.mp4), set src, and redeploy.
+   Optional: a captions file (.vtt) and a poster frame. Until src is set, the section shows the photo. */
+export const founderVideo = {
+  src: '',
+  poster: '/matt.webp',
+  captions: '',
 };
 
 /* ---------- Tracking ----------
@@ -32,11 +35,6 @@ export const CRM_INTAKE = 'https://qnabommmawrfnpiekcqz.supabase.co/functions/v1
 /* Discovery call bookings on /book: free times, booking, cancelling (Supabase function "booking"). */
 export const BOOKING_API = 'https://qnabommmawrfnpiekcqz.supabase.co/functions/v1/booking';
 
-export const wa = (text = "Hi In Motion Digital, I'd like to chat about a project for my business.") =>
-  `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(text)}`;
-
-export const projectMsg =
-  "Hi In Motion Digital, I'd like a quote.\n\nBusiness name:\nWhat I need:\nWebsite or Instagram:";
 
 /* ---------- What we build ---------- */
 export type Service = { slug: string; icon: string; title: string; line: string; items: string[] };
@@ -51,13 +49,56 @@ export const services: Service[] = [
 ];
 export const extraServices = ['Back offices and dashboards', 'Online stores', 'Logos and branding', 'Ad creative and UGC'];
 
-export const takeoverPackages = [
-  { id: 'full', name: 'Full Digital Takeover', shortName: 'Full Takeover', price: '$1,500', description: 'All six services, including SEO. We build and run them together.' },
-  { id: 'custom', name: 'Custom Digital Takeover', shortName: 'Custom Takeover', price: '$750', description: 'Choose any three of the six services. SEO can be one of your three.' },
+/* ---------- Growth retainers: lead generation, marketing and sales ---------- */
+export type Package = { id: string; name: string; shortName: string; price: string; per?: string; description: string; includes: string[] };
+
+export const takeoverPackages: Package[] = [
+  {
+    id: 'full', name: 'Full Digital Takeover', shortName: 'Full Takeover', price: '$4,000', per: '/ month',
+    description: 'Your whole growth engine, built and run by one team. More enquiries coming in, a website that turns them into bookings, and a system that follows up on every one.',
+    includes: ['All six services: web design, booking system, CRM, SEO, Meta ads and social media', 'Ad creative and campaign management', 'Monthly results report and strategy call', 'Direct line to the founder'],
+  },
+  {
+    id: 'select', name: 'Select Takeover', shortName: 'Select Takeover', price: '$2,500', per: '/ month',
+    description: 'Pick the three services that will move the needle most right now. Ideal when part of your engine already works and you want the gaps fixed.',
+    includes: ['Any three of the six services', 'Meta ads, SEO or a CRM can be one of your three', 'Monthly results report', 'Switch services at renewal'],
+  },
+  {
+    id: 'custom', name: 'Custom Takeover', shortName: 'Custom Takeover', price: 'Quoted', per: 'on request',
+    description: 'For businesses with multiple locations, bigger ad budgets or a mix of services that doesn\u2019t fit a box. We scope it around your goals.',
+    includes: ['Any mix of services, at any scale', 'Custom systems and back offices', 'Priority support', 'Scope and price agreed in writing'],
+  },
+];
+
+/* ---------- For sales teams ---------- */
+export const pipelineOffer = {
+  id: 'pipeline',
+  name: 'Pipeline Engine',
+  price: '$3,500',
+  per: '/ month',
+  setup: '$2,500 one-time setup',
+  tagline: 'A steady flow of qualified leads into your sales team\u2019s pipeline.',
+  description: 'We find the right buyers with our own lead-finding software and Meta ads, qualify them, and deliver them straight into your CRM. Already have one? We connect to it. Don\u2019t? We build you one.',
+  includes: [
+    'Ideal customer profile and target list built for you',
+    'Lead finding and AI scoring with our own software',
+    'Verified decision-maker contact details',
+    'Meta ads aimed at your ideal buyer',
+    'Leads delivered into HubSpot, Pipedrive, GoHighLevel or your current CRM',
+    'Weekly pipeline report',
+  ],
+  crmBuild: 'Need a CRM built from scratch? From $3,000 extra.',
+};
+
+/* ---------- One-off builds ---------- */
+export const buildOffers = [
+  { id: 'website', name: 'Launch Site', price: 'From $3,500', description: 'A custom-coded website built to turn visitors into enquiries.' },
+  { id: 'website-systems', name: 'Site + Systems', price: 'From $6,500', description: 'Website plus online booking or a custom CRM, working together.' },
+  { id: 'platform', name: 'Custom Platform', price: 'From $10,000', description: 'Back offices, client portals and web apps built around how you work.' },
 ];
 export const takeoverTerms = 'Three-month minimum, then month to month with 30 days\u2019 notice. Leaving before three months carries an early exit fee of one month\u2019s package fee. Your ad budget is paid directly to Meta and is not included in the package price.';
 export const ownershipTerms = 'Your domain, content, customer data and ad accounts are always in your name. After your first three months, the website and systems we built are yours outright, with no transfer fee.';
-export const oneOffNote = 'Just need a website? One-off builds start from $1,500.';
+export const oneOffNote = 'Just need a website or a system? One-off builds start from $3,500.';
 
 /* ---------- How a project runs ---------- */
 export const process = [
@@ -74,7 +115,6 @@ export const clients: Client[] = [
   { name: 'Party Starters', industry: 'Events and party hire', logo: '/clients/party-starters.webp', bg: '#ffffff', url: 'https://www.partystarters.co.za' },
   { name: 'Nautical Aerial & Fitness', industry: 'Fitness', logo: '/clients/nautical.webp', bg: '#2a4560', url: 'https://www.nafts.co.za' },
   { name: 'Adamant Aesthetics', industry: 'Skin and laser clinic', logo: '/clients/adamant.webp', bg: '#faf6f2', wide: true, url: 'https://www.adamantaesthetics.co.za' },
-  { name: 'Harlan', industry: 'Jewellery', logo: '/clients/harlan.webp', bg: '#fbf7f2', wide: true },
   { name: 'My Au Pairs', industry: 'Childcare agency', logo: '/clients/my-au-pairs.svg', bg: '#eef3f7', mark: 'My Au Pairs' },
   { name: 'Creative Pearls', industry: 'Handmade jewellery', logo: '/clients/creative-pearls.webp', bg: '#ffffff', url: 'https://creativepearls.co.za' },
 ];
@@ -155,7 +195,7 @@ export type Project = {
   slug: string;
   name: string;
   kind: string;
-  tag: 'Our own brand' | 'Client' | 'Ongoing client' | 'New client';
+  tag: 'Client' | 'Ongoing client' | 'New client';
   year: string;
   summary: string;
   lesson: string;
@@ -172,36 +212,6 @@ export type Project = {
 };
 
 export const projects: Project[] = [
-  {
-    slug: 'harlan',
-    name: 'Harlan',
-    kind: 'Jewellery gift brand',
-    tag: 'Our own brand',
-    year: '2026',
-    summary:
-      'Our in-house brand. A guided build-your-box experience where the customer picks three pieces, a box, a note and a delivery date. We run the site, the offer and the Meta ads with our own budget.',
-    lesson: 'Every ad tactic we recommend has been tested on our own budget first.',
-    services: ['Shopify', 'Guided booking flow', 'Meta ads', 'Creative'],
-    tone: 'harlan',
-    shots: [
-      { src: '/work/harlan-shop.webp', alt: 'Harlan shop on a phone: product cards for the Layered Necklace Set, Triple Knot Bracelet and resin necklaces, each with its price and an Add to Cart button', kind: 'phone', caption: 'Large photos, clear prices and one button per piece, so buying takes a single tap.' },
-      { src: '/work/harlan-reviews.webp', alt: 'Harlan reviews section on a phone: "Loved across South Africa", rated 4.9 from 24 reviews, with verified buyer reviews', kind: 'phone', caption: 'Verified reviews up front. A 4.9 rating does the convincing before the customer has to ask.' },
-    ],
-    results: [],
-    brief:
-      'A gift is a considered purchase from a brand the buyer has never heard of. Harlan had to feel personal and trustworthy from the first screen, and turn ad traffic into a finished gift box in a few taps.',
-    built: [
-      { title: 'A guided flow instead of a catalogue', body: 'Pick three pieces, choose the box, add a note, choose delivery speed and a date. Each step asks one question, so nobody gets stuck choosing.' },
-      { title: 'Organised around the customer\'s reason', body: 'Birthday, anniversary, for Mom, just because. Visitors start from their own situation, not a product list.' },
-      { title: 'Ads on our own budget', body: 'Meta campaigns, creative and offers tested with our own money and measured on purchases, not reach.' },
-    ],
-    facts: [
-      { label: 'Platform', value: 'Shopify' },
-      { label: 'Flow', value: '6 guided steps' },
-      { label: 'Traffic', value: 'Meta ads' },
-      { label: 'Run by', value: 'In Motion Digital' },
-    ],
-  },
   {
     slug: 'party-starters',
     name: 'Party Starters',
@@ -286,7 +296,7 @@ export const projects: Project[] = [
     shots: [
       { src: '/work/map-home.webp', alt: 'My Au Pairs and Nannies homepage on a phone: "Exceptional childcare starts with exceptional people."', kind: 'phone', caption: 'A clear promise for families, with separate paths for au pairs and nannies.' },
       { src: '/work/map-verified.webp', alt: 'Verified badge section listing ID verified, First Aid certificate, background cleared and references confirmed', kind: 'phone', caption: 'One Verified badge, with every check listed and dated on each profile.' },
-      { src: '/work/map-pricing.webp', alt: 'My Au Pairs pricing page: browse for free, Search Pass 30 days for R495 once-off', kind: 'phone', caption: 'Browse free, then pay once for a Search Pass to see contact details.' },
+      { src: '/work/map-pricing.webp', alt: 'My Au Pairs pricing page: browse for free, then buy a once-off 30-day Search Pass', kind: 'phone', caption: 'Browse free, then pay once for a Search Pass to see contact details.' },
       { src: '/work/map-search.webp', alt: 'Section for families with cards for finding an au pair or a nanny', kind: 'phone', caption: 'Families choose au pair or nanny and search with confidence.' },
     ],
     results: [],
@@ -413,7 +423,7 @@ export const faqs = [
   },
   {
     q: 'What does it cost?',
-    a: 'Full Digital Takeover includes all six services for $1,500 a month. Custom Digital Takeover lets you choose three, including SEO if you want it, for $750 a month. One-off websites start from $1,500.',
+    a: 'Full Digital Takeover includes all six services for $4,000 a month. Select Takeover lets you choose three for $2,500 a month. Custom Takeover is quoted on request. Pipeline Engine, our lead generation service for sales teams, is $3,500 a month plus a $2,500 setup. One-off builds start from $3,500. Ad spend is always paid directly to Meta.',
   },
   {
     q: 'Is there a contract or minimum term?',
@@ -429,6 +439,6 @@ export const faqs = [
   },
   {
     q: 'Where is your team based?',
-    a: 'We work remotely with businesses in the United States, the United Kingdom and South Africa. Calls are booked in your time zone, and you always have a direct line to the founder.',
+    a: 'We are a remote team working with businesses in the United States, the United Kingdom and beyond. Calls are booked in your time zone, and you always have a direct line to the founder.',
   },
 ];

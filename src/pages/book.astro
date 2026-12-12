@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import { contact, BOOKING_API, takeoverPackages } from '../data/site';
-const packageIds = [...takeoverPackages.map(({ id }) => id), 'website'];
+import { contact, BOOKING_API, takeoverPackages, pipelineOffer, buildOffers } from '../data/site';
+const packageIds = [...takeoverPackages.map(({ id }) => id), pipelineOffer.id, ...buildOffers.map(({ id }) => id)];
 ---
 <Base title="Book a free strategy call | In Motion Digital" description="Find out what’s costing you customers in a free 30-minute strategy call with Matt, founder of In Motion Digital." minimal>
   <section class="booking-section">

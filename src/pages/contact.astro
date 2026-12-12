@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { contact, wa, CRM_INTAKE, takeoverPackages } from '../data/site';
+import { contact, CRM_INTAKE, takeoverPackages, pipelineOffer } from '../data/site';
 const needs = ['Website', 'Booking system', 'CRM', 'Back office', 'Online store', 'Logo and branding', 'SEO', 'Meta ads', 'Social media management', 'Ad creative', 'Not sure yet'];
 const audit = ['Tell us about your business and what you need', 'We book a short discovery call in your time zone', 'You get the scope, price and timeline in writing', 'Once you approve, we start building'];
 ---
@@ -15,8 +15,7 @@ const audit = ['Tell us about your business and what you need', 'We book a short
         <ol class="audit">{audit.map((a) => <li>{a}</li>)}</ol>
         <dl class="ways">
           <div><dt>Email</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>
-          <div><dt>WhatsApp</dt><dd><a href={wa()} target="_blank" rel="noopener">{contact.whatsappDisplay}</a></dd></div>
-          <div><dt>Clients in</dt><dd>United States, United Kingdom, South Africa</dd></div>
+          <div><dt>Clients in</dt><dd>United States, United Kingdom and worldwide</dd></div>
         </dl>
       </div>
       <form class="form" id="enquiry" novalidate>
@@ -30,7 +29,8 @@ const audit = ['Tell us about your business and what you need', 'We book a short
           <select id="f-package" name="package">
             <option value="">Choose a package</option>
             {takeoverPackages.map((offer) => <option value={offer.id}>{offer.name}</option>)}
-            <option value="website">One-off website build</option>
+            <option value={pipelineOffer.id}>{pipelineOffer.name} (for sales teams)</option>
+            <option value="website">One-off website or system build</option>
           </select>
         </div>
         <fieldset class="field">
@@ -45,7 +45,6 @@ const audit = ['Tell us about your business and what you need', 'We book a short
         <input name="company_url" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
         <p class="err" id="f-err" hidden></p>
         <button class="btn btn-primary" type="submit" id="f-send">Send enquiry</button>
-        <p class="hint">Prefer to chat? <a id="f-wa" href={wa()} target="_blank" rel="noopener">Message us on WhatsApp</a>.</p>
         <div class="sent" id="f-sent" hidden>
           <h2>Thanks, it's with us.</h2>
           <p>We'll email you within one business day with next steps and a time for a short call.</p>
@@ -54,7 +53,7 @@ const audit = ['Tell us about your business and what you need', 'We book a short
     </div>
   </section>
 </Base>
-<script define:vars={{ number: contact.whatsappNumber, email: contact.email, CRM_INTAKE }}>
+<script define:vars={{ email: contact.email, CRM_INTAKE }}>
   const form = document.getElementById('enquiry');
   const err = document.getElementById('f-err');
   const send = document.getElementById('f-send');
@@ -101,11 +100,6 @@ const audit = ['Tell us about your business and what you need', 'We book a short
       location.href = `mailto:${email}?subject=${encodeURIComponent('New project enquiry')}&body=${encodeURIComponent(build())}`;
       send.disabled = false; send.textContent = 'Send enquiry';
     }
-  });
-  document.getElementById('f-wa').addEventListener('click', (e) => {
-    if (!val('name')) return;
-    e.preventDefault();
-    window.open(`https://wa.me/${number}?text=${encodeURIComponent(build())}`, '_blank', 'noopener');
   });
 </script>
 <style>

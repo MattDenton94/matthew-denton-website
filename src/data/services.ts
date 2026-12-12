@@ -52,8 +52,8 @@ export const servicePages: ServicePage[] = [
     ],
     related: ['party-starters', 'adamant-aesthetics', 'tnt-fitness', 'nafts'],
     price: {
-      headline: 'One-off website builds start from $1,500.',
-      body: 'The exact price depends on the number of pages and features, and you get a fixed quote in writing first. A website is included in the Full Digital Takeover and can be one of your three services in the Custom Digital Takeover.',
+      headline: 'One-off website builds start from $3,500.',
+      body: 'The exact price depends on the number of pages and features, and you get a fixed quote in writing first. A website is included in the Full Digital Takeover and can be one of your three services in the Select Takeover.',
     },
     faqs: [
       { q: 'How long does a website take?', a: 'Most websites go live two to four weeks after we have your content. Larger builds with booking systems or back offices take longer, and the timeline is in your proposal.' },
@@ -93,10 +93,10 @@ export const servicePages: ServicePage[] = [
       { t: 'Build and test', d: 'We build the booking flow and back office, then test them with you using real scenarios.' },
       { t: 'Go live and train', d: 'Booking goes live on your site and we show you and your team how to run it.' },
     ],
-    related: ['adamant-aesthetics', 'harlan', 'party-starters'],
+    related: ['adamant-aesthetics', 'party-starters'],
     price: {
       headline: 'Priced per project, with a fixed quote in writing.',
-      body: 'Booking systems are usually built alongside a website. They are included in the Full Digital Takeover, and you can pick one as part of the Custom Digital Takeover.',
+      body: 'Booking systems are usually built alongside a website. They are included in the Full Digital Takeover, and you can pick one as part of the Select Takeover.',
     },
     faqs: [
       { q: 'Why not just use a booking app?', a: 'Booking apps charge monthly fees, send customers to their own page and make you fit their rules. A custom system lives on your website, works the way you work and has no per-booking fees to us.' },
@@ -139,7 +139,7 @@ export const servicePages: ServicePage[] = [
     related: ['party-starters', 'my-au-pairs', 'adamant-aesthetics'],
     price: {
       headline: 'Priced per project, with a fixed quote in writing.',
-      body: 'A CRM is included in the Full Digital Takeover, and you can pick one as part of the Custom Digital Takeover. Standalone builds are quoted once we understand your process.',
+      body: 'A CRM is included in the Full Digital Takeover, and you can pick one as part of the Select Takeover. Standalone builds are quoted once we understand your process.',
     },
     faqs: [
       { q: 'Why build a custom CRM instead of using HubSpot or a spreadsheet?', a: 'Spreadsheets break as soon as more than one person uses them, and large CRMs are packed with features you will never use and priced per seat. A custom CRM does exactly what your business needs and nothing else, so your team actually uses it.' },
@@ -154,7 +154,7 @@ export const servicePages: ServicePage[] = [
     icon: 'search',
     name: 'SEO',
     metaTitle: 'SEO for Growing Businesses | In Motion Digital',
-    metaDescription: 'Technical SEO, service page optimisation and local search. Included in the Full Digital Takeover and available as one of three services in Custom.',
+    metaDescription: 'Technical SEO, service page optimisation and local search. Included in the Full Digital Takeover and available as one of three services in Select Takeover.',
     h1: 'Help customers find you on Google.',
     lede: 'We fix technical issues, improve the pages that matter and help local customers find you in Google Search and Maps.',
     included: [
@@ -175,8 +175,8 @@ export const servicePages: ServicePage[] = [
     ],
     related: ['party-starters'],
     price: {
-      headline: 'SEO is included in the $1,500 monthly package.',
-      body: 'With the $750 Custom Digital Takeover, you can choose SEO as one of your three services.',
+      headline: 'SEO is included in the Full Digital Takeover.',
+      body: 'With the $2,500 Select Takeover, you can choose SEO as one of your three services.',
     },
     faqs: [
       { q: 'What’s the difference between web design and SEO?', a: 'Our websites launch with search-friendly foundations. Ongoing SEO builds on that with research, fixes, page improvements and reporting.' },
@@ -213,10 +213,10 @@ export const servicePages: ServicePage[] = [
       { t: 'Launch', d: 'Your first campaigns go live with several ad variations to test against each other.' },
       { t: 'Optimise and report', d: 'We keep improving the campaigns and send you a results report every month.' },
     ],
-    related: ['harlan', 'creative-pearls'],
+    related: ['creative-pearls'],
     price: {
       headline: 'Meta ads management is included in the Full Digital Takeover.',
-      body: 'You can also choose Meta ads as one of your three services in the Custom Digital Takeover or request standalone management. Your ad budget is paid directly to Meta.',
+      body: 'You can also choose Meta ads as one of your three services in the Select Takeover, or get it as part of Pipeline Engine if you run a sales team. Your ad budget is paid directly to Meta.',
     },
     faqs: [
       { q: 'How much should I spend on ads?', a: 'It depends on your business, your area and how much a customer is worth to you. We will recommend a starting budget on the discovery call, and you can scale up once the numbers make sense.' },
@@ -259,7 +259,7 @@ export const servicePages: ServicePage[] = [
     related: [],
     price: {
       headline: 'Social media is included in the Full Digital Takeover.',
-      body: 'Social media management is part of the Full Digital Takeover, and you can pick it as one of three services in the Custom Digital Takeover. It can also be quoted on its own.',
+      body: 'Social media management is part of the Full Digital Takeover, and you can pick it as one of three services in the Select Takeover. It can also be quoted on its own.',
     },
     faqs: [
       { q: 'Which platforms do you manage?', a: 'We focus on Instagram and Facebook, where most of our clients’ customers are. Other platforms can be discussed on the discovery call.' },

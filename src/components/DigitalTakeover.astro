@@ -1,25 +1,59 @@
 ---
-import { takeoverPackages, takeoverTerms, ownershipTerms, oneOffNote } from '../data/site';
+import { takeoverPackages, pipelineOffer, buildOffers, takeoverTerms, ownershipTerms } from '../data/site';
 ---
 <section class="offers" id="packages" aria-labelledby="packages-h">
   <div class="wrap">
     <div class="head">
-      <h2 id="packages-h">The Digital Takeover</h2>
-      <p class="lede">Web design, booking systems, CRM, SEO, Meta ads and social media. Choose the full package or the three services you need most.</p>
+      <p class="eyebrow">Pricing</p>
+      <h2 id="packages-h">Pick how you want to grow.</h2>
+      <p class="lede">Every package is built around one result: more of the right customers. Prices are in US dollars, and your ad spend is always paid directly to Meta.</p>
     </div>
+
+    <h3 class="group">The Digital Takeover <span>Lead generation, marketing and sales for your business</span></h3>
     <div class="package-grid">
       {takeoverPackages.map((offer, index) => (
         <article class:list={['package', { featured: index === 0 }]}>
-          <h3>{offer.name}</h3>
-          <p class="price">{offer.price}<span> / month</span></p>
-          <p>{offer.description}</p>
-          <a class:list={['btn', index === 0 ? 'btn-primary' : 'btn-ghost']} href={'/book?package=' + offer.id}>Book a call about {offer.shortName}</a>
+          {index === 0 && <p class="badge">Most complete</p>}
+          <h4>{offer.name}</h4>
+          <p class="price">{offer.price}<span> {offer.per}</span></p>
+          <p class="desc">{offer.description}</p>
+          <ul class="includes">{offer.includes.map((item) => <li>{item}</li>)}</ul>
+          <a class:list={['btn', index === 0 ? 'btn-primary' : 'btn-ghost']} href={'/book?package=' + offer.id}>{offer.id === 'custom' ? 'Request a quote' : 'Book a call about ' + offer.shortName}</a>
         </article>
       ))}
     </div>
+
+    <h3 class="group" id="sales-teams">For sales teams <span>Qualified leads delivered into your pipeline</span></h3>
+    <article class="package pipeline">
+      <div>
+        <h4>{pipelineOffer.name}</h4>
+        <p class="price">{pipelineOffer.price}<span> {pipelineOffer.per}</span></p>
+        <p class="setup">+ {pipelineOffer.setup}</p>
+        <p class="desc">{pipelineOffer.description}</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/book?package=pipeline">Book a call about Pipeline Engine</a>
+          <a class="more" href="/pipeline">How it works</a>
+        </div>
+      </div>
+      <div>
+        <ul class="includes">{pipelineOffer.includes.map((item) => <li>{item}</li>)}</ul>
+        <p class="note">{pipelineOffer.crmBuild}</p>
+      </div>
+    </article>
+
+    <h3 class="group">One-off builds <span>Websites and systems you own outright once paid</span></h3>
+    <div class="build-grid">
+      {buildOffers.map((offer) => (
+        <a class="build" href={'/book?package=' + offer.id}>
+          <h4>{offer.name}</h4>
+          <p class="build-price">{offer.price}</p>
+          <p>{offer.description}</p>
+        </a>
+      ))}
+    </div>
+
     <div class="terms">
-      <p class="oneoff">{oneOffNote} <a href="/book?package=website">Ask about a website build</a></p>
-      <p>Three-month minimum. Ad spend is paid separately to Meta.</p>
+      <p>Monthly packages have a three-month minimum. Ad spend is paid separately to Meta.</p>
       <details>
         <summary>Package terms and ownership</summary>
         <p>{takeoverTerms}</p>
@@ -31,26 +65,40 @@ import { takeoverPackages, takeoverTerms, ownershipTerms, oneOffNote } from '../
 
 <style>
   .offers { scroll-margin-top: 68px; border-top: 1px solid var(--line); padding-block: clamp(38px, 6vw, 82px); }
-  .offers .head { margin-bottom: 24px; }
+  .offers .head { margin-bottom: 8px; display: grid; gap: 10px; }
   .offers .head h2 { font-size: var(--step-3); }
-  .offers .lede { max-width: 53ch; }
-  .package-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .package { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: clamp(18px, 3vw, 32px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); transition: border-color .25s, transform .25s; }
+  .offers .lede { max-width: 58ch; }
+  .group { font-size: var(--step-1); margin: clamp(28px, 4vw, 46px) 0 14px; display: grid; gap: 4px; scroll-margin-top: 80px; }
+  .group span { font: 400 .95rem var(--f-body); color: var(--muted); letter-spacing: normal; }
+  .package-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .package { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: clamp(18px, 3vw, 30px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); transition: border-color .25s, transform .25s; }
   .package.featured { background: radial-gradient(ellipse at 100% 0%, #1a352a, var(--surface) 78%); border-color: #397565; }
   .package:hover, .package:focus-within { border-color: var(--accent); }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) { .package:hover { transform: translateY(-4px); } }
-  .package h3 { font-size: var(--step-2); }
-  .package p:not(.price), .terms p { color: var(--muted); }
+  .badge { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+  .package h4, .build h4 { font-size: var(--step-1); }
+  .desc, .terms p, .build p:not(.build-price), .note { color: var(--muted); }
   .price { font: 750 var(--step-4)/1.05 var(--f-display); letter-spacing: -.06em; }
-  .featured .price { color: var(--accent); }
+  .featured .price, .pipeline .price { color: var(--accent); }
   .price span { font: 400 var(--step-0) var(--f-body); color: var(--muted); letter-spacing: normal; white-space: nowrap; }
+  .setup { font-weight: 600; margin-top: -6px; }
+  .includes { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: .95rem; }
+  .includes li { position: relative; padding-left: 22px; }
+  .includes li::before { content: ''; position: absolute; left: 2px; top: .45em; width: 10px; height: 6px; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); }
   .package .btn { margin-top: auto; white-space: normal; }
-  .terms { margin-top: 18px; max-width: 80ch; font-size: .95rem; display: grid; gap: 8px; }
-  .terms b { color: var(--ink); }
+  .pipeline { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(18px, 4vw, 48px); background: radial-gradient(ellipse at 0% 100%, #1a352a, var(--surface) 70%); border-color: #397565; }
+  .pipeline > div { display: grid; align-content: start; gap: 12px; }
+  .pipeline .btn { margin-top: 6px; }
+  .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+  .more { color: var(--accent); font-weight: 600; }
+  .note { font-size: .92rem; margin-top: 4px; }
+  .build-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .build { display: grid; align-content: start; gap: 6px; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; transition: border-color .25s; }
+  .build:hover, .build:focus-visible { border-color: var(--accent); }
+  .build-price { font-weight: 700; color: var(--accent); }
+  .terms { margin-top: 22px; max-width: 80ch; font-size: .95rem; display: grid; gap: 8px; }
   .terms p { margin: 0; }
-  .oneoff { color: var(--ink) !important; }
-  .oneoff a { color: var(--accent); font-weight: 600; }
   summary { cursor: pointer; font-weight: 650; padding-block: 10px; }
   details p + p { margin-top: 8px; }
-  @media (max-width: 570px) { .package-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .package-grid, .build-grid { grid-template-columns: 1fr; } .pipeline { grid-template-columns: 1fr; } }
 </style>

@@ -3,33 +3,37 @@ import Base from '../layouts/Base.astro';
 import DigitalTakeover from '../components/DigitalTakeover.astro';
 import ProjectSpotlight from '../components/ProjectSpotlight.astro';
 import ClientLogoStrip from '../components/ClientLogoStrip.astro';
+import FounderIntro from '../components/FounderIntro.astro';
 import Icon from '../components/Icon.astro';
 import { contact, faqs, process, projects } from '../data/site';
 import { dims } from '../lib/img';
 
 const selectedWork = ['party-starters', 'my-au-pairs'].map((slug) => projects.find((project) => project.slug === slug)!);
 const offerings = [
-  { title: 'Get found', copy: 'Reach people searching for what you offer, and get in front of new customers on Facebook and Instagram.', links: [
-    { label: 'SEO', slug: 'seo' }, { label: 'Meta ads', slug: 'meta-ads' }, { label: 'Social media', slug: 'social-media-management' },
+  { title: 'More of the right people find you', copy: 'Meta ads aimed at the customers you actually want, Google searches that lead to you, and social channels that stay active. Judged on enquiries and sales, never on likes.', links: [
+    { label: 'Meta ads', slug: 'meta-ads' }, { label: 'SEO', slug: 'seo' }, { label: 'Social media', slug: 'social-media-management' },
   ] },
-  { title: 'Turn interest into bookings', copy: 'Give people a clear reason to choose you and a simple way to enquire, request a quote or book online.', links: [
+  { title: 'More of those visitors become customers', copy: 'A custom website that answers the questions buyers have and makes the next step obvious, with online booking or quotes that work while you sleep.', links: [
     { label: 'Web design', slug: 'web-design' }, { label: 'Booking systems', slug: 'booking-systems' },
   ] },
-  { title: 'Follow up with every lead', copy: 'See who enquired, who booked and who still needs a reply, all in one place your team can use.', links: [
+  { title: 'No lead slips through the cracks again', copy: 'Every enquiry lands in one CRM with reminders, so your team knows who to call, who booked and who still needs a reply. Speed to lead, without the spreadsheet.', links: [
     { label: 'Custom CRM', slug: 'crm-development' },
   ] },
 ];
 const questions = faqs.filter(({ q }) => ['Who owns the website?', 'How long does a project take?', 'Where is your team based?'].includes(q));
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: questions.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 ---
-<Base title="Web Design, SEO & Digital Marketing | In Motion Digital" description="Get found, get enquiries and make it easy for customers to book. Custom websites, booking systems, CRMs, SEO, Meta ads and social media." schema={[faqSchema]}>
+<Base title="Lead Generation, Meta Ads & Web Design | In Motion Digital" description="We build the systems that bring you customers: Meta ads, lead generation for sales teams, custom websites, booking systems and CRMs." schema={[faqSchema]}>
   <section class="home-hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <h1>Get found. <em>Get booked.</em></h1>
-        <p class="lede">We build websites, booking systems and CRMs for businesses that live on enquiries and appointments. We help more customers find you through SEO, Meta ads and social media.</p>
-        <div class="btn-row"><a class="btn btn-primary" href="/book">Book a free strategy call</a></div>
-        <p class="call-note">30 minutes with Matt to find out where you’re losing enquiries and what to fix first.</p>
+        <h1>More customers. <em>Less chasing.</em></h1>
+        <p class="lede">We build the systems that bring you customers: Meta ads that reach the right people, websites that turn them into enquiries, and CRMs that make sure every lead gets followed up.</p>
+        <div class="paths">
+          <a class="path" href="#packages"><strong>I need more customers</strong><span>Growth packages for your business</span></a>
+          <a class="path" href="/pipeline"><strong>My sales team needs more pipeline</strong><span>Qualified leads, delivered to your CRM</span></a>
+        </div>
+        <p class="call-note">Not sure? <a href="/book">Book a free 30-minute strategy call</a> and leave knowing what to fix first.</p>
       </div>
       <ProjectSpotlight />
     </div>
@@ -37,9 +41,11 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
 
   <ClientLogoStrip />
 
+  <FounderIntro />
+
   <section class="home-section" id="services" aria-labelledby="services-h">
     <div class="wrap">
-      <h2 id="services-h">What do you need help with?</h2>
+      <h2 id="services-h">What changes when you work with us.</h2>
       <ul class="offer-grid">
         {offerings.map(({ title, copy, links }) => (
           <li>
@@ -68,9 +74,9 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
           <details>
             <summary>See the Shopify figures</summary>
             <a href="/results/nov-vs-aug.webp" target="_blank" rel="noopener">
-              <img src="/results/nov-vs-aug.webp" {...dims('/results/nov-vs-aug.webp')} alt="Shopify sales for November 2026 compared with August 2026, showing R33,030 in November sales and a 490% increase." loading="lazy" decoding="async" />
+              <img src="/results/nov-vs-aug.webp" {...dims('/results/nov-vs-aug.webp')} alt="Shopify sales report comparing November 2026 with August 2026, showing a 490% increase in sales." loading="lazy" decoding="async" />
             </a>
-            <p>Approximate USD equivalents use the <a href="https://www.poundsterlinglive.com/history/usd-zar-2026" target="_blank" rel="noopener">8 Dec 2026 USD/ZAR mid-rate</a> of 17.4079. Shopify reports the original amounts in ZAR.</p>
+            <p>US dollar figures are converted at the 8 Dec 2026 exchange rate. The screenshot shows the store’s own currency.</p>
             <p>Client name withheld. <a href="/results/six-month-trend.webp" target="_blank" rel="noopener">View the six-month trend</a>.</p>
           </details>
         </article>
@@ -99,17 +105,10 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
     </div>
   </section>
 
-  <section class="home-section last-section" id="about" aria-labelledby="about-h">
-    <div class="wrap closing-grid">
-      <div class="founder">
-        <img src="/matt.webp" alt="Matthew Denton" {...dims('/matt.webp')} loading="lazy" decoding="async" />
-        <div>
-          <h2 id="about-h">You’ll work directly with me.</h2>
-          <p>I’m Matt, founder of In Motion Digital. I’ve run a café and now run <a href="/work/harlan">Harlan</a>, our own online store. I build around how your business actually works, from the first enquiry to the follow-up.</p>
-        </div>
-      </div>
+  <section class="home-section last-section" aria-labelledby="faq-h">
+    <div class="wrap faq-wrap">
       <div class="questions">
-        <h2>Good to know</h2>
+        <h2 id="faq-h">Good to know</h2>
         {questions.map(({ q, a }) => <details><summary>{q}</summary><p>{a}</p></details>)}
       </div>
     </div>
@@ -146,7 +145,7 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
   .offer-grid, .steps { display: grid; list-style: none; padding: 0; margin: 24px 0 0; gap: 12px; }
   .offer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .offer-grid > li { display: grid; align-content: start; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(17px, 2vw, 27px); }
-  .offer-grid p, .steps p, .founder p, .questions p, .result p:not(.eyebrow) { color: var(--muted); }
+  .offer-grid p, .steps p, .questions p, .result p:not(.eyebrow) { color: var(--muted); }
   .service-links { display: flex; flex-wrap: wrap; gap: 2px 14px; list-style: none; padding: 0; margin: 0; }
   .service-links a, .write-link { display: inline-flex; align-items: center; min-height: 44px; }
   .service-links a, .text-link { color: var(--accent); font-weight: 600; }
@@ -167,9 +166,16 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
   .steps li { counter-increment: step; display: grid; align-content: start; gap: 8px; border-top: 1px solid var(--line); padding-top: 14px; }
   .steps li::before { content: counter(step, decimal-leading-zero); color: var(--accent); font-weight: 700; }
   .steps p { font-size: .95rem; }
-  .founder { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: start; }
-  .founder img { width: 100%; height: 110px; object-fit: cover; object-position: center 35%; border-radius: 12px; }
-  .founder h2, .questions h2 { font-size: var(--step-2); margin-bottom: 12px; }
+  .faq-wrap { max-width: 860px; }
+  .questions h2 { font-size: var(--step-2); margin-bottom: 12px; }
+  .paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 560px; }
+  .path { display: grid; gap: 4px; padding: 16px 18px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--surface); text-decoration: none; transition: border-color .2s, transform .2s; }
+  .path:first-child { border-color: var(--accent); background: var(--accent-soft); }
+  .path:hover, .path:focus-visible { border-color: var(--accent); }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) { .path:hover { transform: translateY(-2px); } }
+  .path strong { font-size: 1.02rem; }
+  .path span { color: var(--muted); font-size: .9rem; }
+  .call-note a { color: var(--accent); font-weight: 600; }
   .questions details { border-bottom: 1px solid var(--line); }
   .questions details p { padding-bottom: 12px; }
   .home-cta { background: var(--accent); color: var(--accent-ink); padding-block: clamp(38px, 5vw, 64px); }
@@ -179,13 +185,12 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
   .home-cta .btn { background: var(--accent-ink); color: var(--ink); }
   .write-link { font-size: .94rem; }
   @media (max-width: 840px) {
-    .hero-grid, .proof-grid, .closing-grid { grid-template-columns: 1fr; }
+    .hero-grid, .proof-grid { grid-template-columns: 1fr; }
     .offer-grid { grid-template-columns: 1fr; }
     .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 400px) {
     .hero-copy { gap: 15px; }
-    .founder { grid-template-columns: 72px minmax(0, 1fr); }
-    .founder img { height: 86px; }
+    .paths { grid-template-columns: 1fr; }
   }
 </style>

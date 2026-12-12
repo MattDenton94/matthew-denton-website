@@ -2,31 +2,28 @@
 import '@fontsource-variable/schibsted-grotesk/index.css';
 import '@fontsource-variable/figtree/index.css';
 import '../styles/global.css';
-import { agencyName, contact, wa, socials, GA_ID, META_PIXEL_ID } from '../data/site';
-import WaIcon from '../components/WaIcon.astro';
+import { agencyName, contact, socials, GA_ID, META_PIXEL_ID } from '../data/site';
 
 interface Props {
   title: string;
   description?: string;
   image?: string;
-  /** Hide every WhatsApp link (used on US/UK landing pages, where prospects don't use WhatsApp). */
-  noWhatsApp?: boolean;
   /** Extra JSON-LD objects for this page (e.g. FAQPage). */
   schema?: object[];
   minimal?: boolean;
 }
 const {
   title,
-  noWhatsApp = false,
   minimal = false,
   schema = [],
-  description = 'In Motion Digital builds custom websites, booking systems and CRMs, and helps growing businesses get found through SEO, Meta ads and social media.',
+  description = 'In Motion Digital builds the systems that bring businesses customers: Meta ads, lead generation for sales teams, custom websites, booking systems and CRMs.',
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const links = [
   { href: '/services', label: 'Services' },
+  { href: '/pipeline', label: 'Sales teams' },
   { href: '/work', label: 'Work' },
   { href: '/#packages', label: 'Pricing' },
 ];
@@ -43,11 +40,9 @@ const orgSchema = {
   logo: new URL('/in-motion-touch.png', Astro.site ?? Astro.url).toString(),
   image: ogImage,
   email: contact.email,
-  telephone: contact.whatsappDisplay.replace(/\s/g, ''),
   founder: { '@type': 'Person', name: contact.name },
-  address: { '@type': 'PostalAddress', addressLocality: contact.city, addressRegion: contact.region, addressCountry: contact.country },
-  areaServed: ['South Africa', 'United States', 'United Kingdom'],
-  knowsAbout: ['Web design', 'Website development', 'Booking systems', 'CRM development', 'Search engine optimisation', 'Meta ads', 'Facebook advertising', 'Instagram advertising', 'Social media management'],
+  areaServed: ['United States', 'United Kingdom', 'Worldwide'],
+  knowsAbout: ['Lead generation', 'Web design', 'Website development', 'Booking systems', 'CRM development', 'Search engine optimisation', 'Meta ads', 'Facebook advertising', 'Instagram advertising', 'Social media management'],
   description,
   ...(socials.length ? { sameAs: socials.map((s) => s.url) } : {}),
 };
@@ -108,13 +103,14 @@ const siteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', name:
       <div class="wrap footer-grid">
         <div class="foot-about">
           <a href="/" class="brand brand-foot"><img class="wordmark" src="/in-motion-wordmark.webp" alt={agencyName + ", home"} width="960" height="98" /></a>
-          <p>Websites, booking systems and marketing for growing businesses.</p>
-          <p class="foot-loc">Based in {contact.city}, {contact.countryName}. Working with clients worldwide.</p>
+          <p>Lead generation, Meta ads, websites and systems for growing businesses.</p>
+          <p class="foot-loc">A remote team working with clients in the US, the UK and worldwide.</p>
         </div>
         <div class="foot-links">
           <ul>
             <li><a href="/#packages">Pricing</a></li>
             <li><a href="/services">Services</a></li>
+            <li><a href="/pipeline">For sales teams</a></li>
             <li><a href="/work">Work</a></li>
             <li><a href="/#about">About</a></li>
             <li><a href="/book">Book a call</a></li>
@@ -122,7 +118,6 @@ const siteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', name:
           </ul>
           <ul class="foot-contact">
             <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
-            {!noWhatsApp && <li><a href={wa()} target="_blank" rel="noopener">WhatsApp {contact.whatsappDisplay}</a></li>}
             {socials.map((s) => <li><a href={s.url} target="_blank" rel="noopener me">{s.label}</a></li>)}
           </ul>
           <p class="foot-copy">&copy; {year} {agencyName} · <a href="/privacy">Privacy policy</a></p>
@@ -130,7 +125,6 @@ const siteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', name:
       </div>
     </footer>}
 
-    {!minimal && !noWhatsApp && path !== '/' && <a class="wa-float" href={wa()} target="_blank" rel="noopener" aria-label={`Chat on WhatsApp, ${contact.whatsappDisplay}`}><WaIcon /></a>}
 
     <style is:global>
       .minimal-footer { padding-block: 18px; font-size: .9rem; }
