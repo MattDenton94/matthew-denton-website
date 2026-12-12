@@ -1,0 +1,76 @@
+---
+import { clients } from '../data/site';
+import { dims } from '../lib/img';
+
+const logos = clients.filter(({ name }) => name !== 'Harlan');
+---
+<section class="logo-band" aria-labelledby="client-logos-heading" data-logo-band>
+  <div class="wrap">
+    <div class="bar">
+      <h2 id="client-logos-heading">Clients we’ve worked with</h2>
+      <button type="button" data-logo-pause hidden>Pause logo strip</button>
+    </div>
+    <div class="viewport">
+      <div class="track">
+        {[false, true].map((duplicate) => (
+          <ul class="logos" aria-hidden={duplicate ? 'true' : undefined} data-duplicate={duplicate ? '' : undefined}>
+            {logos.map((client) => (
+              <li class="logo" style={`--logo-bg: ${client.bg}`}>
+                <img src={client.logo} alt={duplicate || client.mark ? '' : client.name} {...dims(client.logo)} decoding="async" />
+                {client.mark && <span>{client.mark}</span>}
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .logo-band { padding-block: 16px 30px; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+  h2 { font-size: var(--step-0); color: var(--muted); letter-spacing: 0; }
+  button { min-height: 44px; border-radius: 8px; color: var(--muted); border: 0; background: transparent; font: inherit; font-size: .83rem; cursor: pointer; }
+  button:hover { color: var(--ink); background: var(--surface); }
+  button[hidden], .logos[data-duplicate] { display: none; }
+  .logos { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; list-style: none; margin: 0; padding: 0; }
+  .logo { width: clamp(122px, 16vw, 180px); height: 64px; display: flex; align-items: center; justify-content: center; flex: none; gap: 6px; padding: 8px; border-radius: 12px; background: var(--logo-bg); }
+  .logo img { width: auto; height: auto; max-width: 100%; max-height: 39px; object-fit: contain; }
+  .logo span { font: 700 .88rem Georgia, serif; color: #1e4e6e; }
+  .logo:has(span) img { width: 26px; height: 26px; }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-animated] .viewport { overflow: hidden; mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent); }
+    [data-animated] .track { display: flex; width: max-content; animation: drift 34s linear infinite paused; }
+    [data-animated] .logos { flex-wrap: nowrap; gap: 14px; padding-inline-end: 14px; }
+    [data-animated] [data-duplicate] { display: flex; }
+    [data-animated][data-in-view]:not([data-paused]) .track { animation-play-state: running; }
+    @media (hover: hover) {
+      [data-animated][data-in-view]:not([data-paused]) .viewport:hover .track { animation-play-state: paused; }
+    }
+  }
+  @keyframes drift { to { transform: translateX(-50%); } }
+</style>
+
+<script>
+  const band = document.querySelector<HTMLElement>('[data-logo-band]');
+  if (band) {
+    const button = band.querySelector<HTMLButtonElement>('[data-logo-pause]')!;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const updateMotion = () => {
+      band.toggleAttribute('data-animated', !reduced.matches);
+      button.hidden = reduced.matches;
+    };
+    button.addEventListener('click', () => {
+      const paused = band.toggleAttribute('data-paused');
+      button.textContent = paused ? 'Play logo strip' : 'Pause logo strip';
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => band.toggleAttribute('data-in-view', entry.isIntersecting)).observe(band);
+    } else {
+      band.toggleAttribute('data-in-view', true);
+    }
+    reduced.addEventListener('change', updateMotion);
+    updateMotion();
+  }
+</script>

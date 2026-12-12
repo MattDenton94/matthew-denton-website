@@ -2,7 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import Phone from '../../components/Phone.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { projects } from '../../data/site';
+import VideoReview from '../../components/VideoReview.astro';
+import TextReview from '../../components/TextReview.astro';
+import { projects, videoReviews, textReviews } from '../../data/site';
 
 export function getStaticPaths() {
   return projects.map((p) => ({ params: { slug: p.slug }, props: { p } }));
@@ -10,10 +12,12 @@ export function getStaticPaths() {
 const { p } = Astro.props;
 const i = projects.findIndex((x) => x.slug === p.slug);
 const next = projects[(i + 1) % projects.length];
+const review = videoReviews.find((r) => r.projectSlug === p.slug);
+const textReview = textReviews.find((r) => r.projectSlug === p.slug);
 const external = p.url?.startsWith('http');
 const lead = p.shots.slice(0, 2);
 ---
-<Base title={`${p.name} | Work | Matthew Denton`} description={p.summary}>
+<Base title={`${p.name} | Work | In Motion Digital`} description={p.summary}>
   <article>
     <header class="section cs-head">
       <div class="wrap cs-grid">
@@ -54,13 +58,16 @@ const lead = p.shots.slice(0, 2);
           <p class="lesson"><strong>The takeaway:</strong> {p.lesson}</p>
         </div>
         <div class="built">
-          <p class="eyebrow">What I did</p>
+          <p class="eyebrow">What we built</p>
           <ul>
             {p.built.map((b) => (<li><h2>{b.title}</h2><p>{b.body}</p></li>))}
           </ul>
         </div>
       </div>
     </section>
+
+    {textReview && <section class="section-tight"><div class="wrap"><p class="eyebrow tr-ey">Client review</p><TextReview r={textReview} linkProject={false} /></div></section>}
+    {review && <VideoReview r={review} linkProject={false} eyebrow="Client review" heading={`What ${review.name} says.`} />}
 
     {p.shots.length > 2 && (
       <section class="gallery-sec">
@@ -132,4 +139,5 @@ const lead = p.shots.slice(0, 2);
   .next a { display: grid; gap: 6px; text-decoration: none; border-top: 2px solid var(--accent); padding-top: 18px; }
   .next strong { font-family: var(--f-display); font-size: var(--step-3); letter-spacing: -0.03em; }
   .next a:hover strong { color: var(--accent); }
+  .tr-ey { margin-bottom: 16px; }
 </style>
