@@ -1,0 +1,121 @@
+---
+/* Hero visual: an example lead pipeline. New leads arrive from three sources, get a fit score,
+   and move to "Call booked". Purely illustrative; labelled as an example. Still with reduced motion. */
+const sources = [
+  { id: 'meta', label: 'Meta ads' },
+  { id: 'finder', label: 'Lead finder' },
+  { id: 'site', label: 'Website' },
+];
+const leads = [
+  { n: 'Harbor Roofing Co.', who: 'Owner', src: 'meta', fit: 94 },
+  { n: 'Northside Dental', who: 'Practice manager', src: 'site', fit: 88 },
+  { n: 'Apex HVAC Services', who: 'Founder', src: 'finder', fit: 91 },
+  { n: 'Bloom Skin Studio', who: 'Owner', src: 'meta', fit: 86 },
+  { n: 'Summit Logistics', who: 'Head of sales', src: 'finder', fit: 93 },
+  { n: 'The Corner Bistro', who: 'Owner', src: 'site', fit: 82 },
+];
+const label = (id: string) => sources.find((s) => s.id === id)!.label;
+const bars = [28, 34, 31, 42, 47, 55, 63];
+---
+<figure class="engine" aria-label="Example lead pipeline: new leads arrive from Meta ads, a lead finder and the website, each gets a fit score, and qualified leads move to a booked call.">
+  <div class="top" aria-hidden="true">
+    <span class="title"><span class="live"></span>Your pipeline</span>
+    <span class="week"><b class="num" data-count>63</b> leads this week</span>
+  </div>
+
+  <div class="sources" aria-hidden="true">
+    {sources.map((s) => <span class:list={['src', 'src-' + s.id]}><i></i>{s.label}</span>)}
+  </div>
+
+  <ul class="feed" aria-hidden="true" data-feed>
+    {leads.map((l, i) => (
+      <li class="lead" data-i={i} style={`--d:${i}`}>
+        <span class:list={['dot', 'src-' + l.src]}></span>
+        <span class="who"><b>{l.n}</b><small>{l.who} · {label(l.src)}</small></span>
+        <span class="fit"><span class="num">{l.fit}</span><small>fit</small></span>
+        <span class:list={['status', { booked: i === 0 }]}>{i === 0 ? 'Call booked' : i < 3 ? 'Contacted' : 'New'}</span>
+      </li>
+    ))}
+  </ul>
+
+  <div class="foot" aria-hidden="true">
+    <div class="bars">{bars.map((h) => <span style={`--h:${h}%`}></span>)}</div>
+    <div class="kpis">
+      <span><b class="num">12</b> calls booked</span>
+      <span><b class="num">100%</b> followed up</span>
+    </div>
+  </div>
+  <figcaption>Example pipeline. Every system is built around your business.</figcaption>
+</figure>
+
+<script>
+  const feed = document.querySelector<HTMLElement>('[data-feed]');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (feed && !reduce) {
+    const count = document.querySelector<HTMLElement>('[data-count]');
+    let n = Number(count?.textContent || 63);
+    let timer = 0;
+    const tick = () => {
+      const items = [...feed.children] as HTMLElement[];
+      const last = items[items.length - 1];
+      // Move the oldest lead back to the top as a fresh arrival.
+      items.forEach((row) => row.classList.remove('arrive'));
+      feed.prepend(last);
+      void last.offsetWidth;
+      last.classList.add('arrive');
+      const rows = [...feed.children] as HTMLElement[];
+      rows.forEach((row, i) => {
+        const st = row.querySelector('.status')!;
+        const label = i === 0 ? 'New' : i === 1 ? 'Contacted' : i === 2 ? 'Call booked' : st.textContent!;
+        st.textContent = label;
+        st.classList.toggle('booked', label === 'Call booked');
+      });
+      if (count) count.textContent = String(++n);
+    };
+    const start = () => { if (!timer) timer = window.setInterval(tick, 2600); };
+    const stop = () => { clearInterval(timer); timer = 0; };
+    new IntersectionObserver(([e]) => (e.isIntersecting && !document.hidden ? start() : stop())).observe(feed);
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+  }
+</script>
+
+<style>
+  .engine { margin: 0; position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: 0 40px 100px -40px rgba(0,0,0,.85), 0 0 0 1px rgba(79,209,184,.1); }
+  .engine::before { content: ''; position: absolute; inset: -40% -20% auto auto; width: 70%; aspect-ratio: 1; background: radial-gradient(circle, rgba(79,209,184,.16), transparent 65%); pointer-events: none; }
+  .top { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+  .title { font-family: var(--f-display); font-weight: 700; display: inline-flex; align-items: center; gap: 9px; }
+  .live { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 rgba(79,209,184,.6); animation: pulse 2s infinite; }
+  .week { font-size: .85rem; color: var(--muted); }
+  .week b { color: var(--ink); font-weight: 700; }
+
+  .sources { position: relative; display: flex; gap: 8px; flex-wrap: wrap; padding: 14px 20px 6px; }
+  .src { display: inline-flex; align-items: center; gap: 7px; font-size: .78rem; font-weight: 600; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); }
+  .src i, .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .src-meta i, .dot.src-meta { background: #6aa8ff; }
+  .src-finder i, .dot.src-finder { background: var(--accent); }
+  .src-site i, .dot.src-site { background: #f2b880; }
+
+  .feed { position: relative; list-style: none; margin: 0; padding: 10px 14px 6px; display: grid; gap: 8px; height: 318px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+  .lead { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+  .lead.arrive { animation: arrive .7s cubic-bezier(.2,.8,.2,1); border-color: rgba(79,209,184,.55); }
+  .who { display: grid; min-width: 0; }
+  .who b { font-size: .92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .who small { font-size: .76rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fit { display: grid; justify-items: center; line-height: 1; }
+  .fit .num { font-weight: 750; color: var(--accent); font-size: 1rem; }
+  .fit small { font-size: .62rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-top: 3px; }
+  .status { font-size: .72rem; font-weight: 650; padding: 5px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; min-width: 84px; text-align: center; }
+  .status.booked { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+  .foot { position: relative; display: flex; justify-content: space-between; align-items: end; gap: 16px; padding: 12px 20px 16px; border-top: 1px solid var(--line); }
+  .bars { display: flex; align-items: end; gap: 5px; height: 42px; }
+  .bars span { width: 10px; height: var(--h); border-radius: 3px; background: linear-gradient(var(--accent), rgba(79,209,184,.25)); }
+  .kpis { display: flex; gap: 16px; font-size: .82rem; color: var(--muted); flex-wrap: wrap; justify-content: flex-end; }
+  .kpis b { color: var(--ink); }
+  figcaption { padding: 0 20px 14px; font-size: .74rem; color: var(--muted); }
+
+  @keyframes arrive { from { opacity: 0; transform: translateY(-14px) scale(.98); } to { opacity: 1; transform: none; } }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(79,209,184,.55); } 70% { box-shadow: 0 0 0 9px rgba(79,209,184,0); } 100% { box-shadow: 0 0 0 0 rgba(79,209,184,0); } }
+  @media (prefers-reduced-motion: reduce) { .live { animation: none; } }
+  @media (max-width: 420px) { .status { min-width: 0; } .lead { gap: 9px; } .kpis span:last-child { display: none; } }
+</style>

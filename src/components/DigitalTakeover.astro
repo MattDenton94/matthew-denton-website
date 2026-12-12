@@ -15,7 +15,7 @@ import { takeoverPackages, pipelineOffer, buildOffers, takeoverTerms, ownershipT
         <article class:list={['package', { featured: index === 0 }]}>
           {index === 0 && <p class="badge">Most complete</p>}
           <h4>{offer.name}</h4>
-          <p class="price">{offer.price}<span> {offer.per}</span></p>
+          <p class:list={['price', { quote: offer.id === 'custom' }]}>{offer.price}<span> {offer.per}</span></p>
           <p class="desc">{offer.description}</p>
           <ul class="includes">{offer.includes.map((item) => <li>{item}</li>)}</ul>
           <a class:list={['btn', index === 0 ? 'btn-primary' : 'btn-ghost']} href={'/book?package=' + offer.id}>{offer.id === 'custom' ? 'Request a quote' : 'Book a call about ' + offer.shortName}</a>
@@ -81,6 +81,8 @@ import { takeoverPackages, pipelineOffer, buildOffers, takeoverTerms, ownershipT
   .price { font: 750 var(--step-4)/1.05 var(--f-display); letter-spacing: -.06em; }
   .featured .price, .pipeline .price { color: var(--accent); }
   .price span { font: 400 var(--step-0) var(--f-body); color: var(--muted); letter-spacing: normal; white-space: nowrap; }
+  .price.quote { font-size: var(--step-3); }
+  .price.quote span { display: block; margin-top: 6px; }
   .setup { font-weight: 600; margin-top: -6px; }
   .includes { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: .95rem; }
   .includes li { position: relative; padding-left: 22px; }
