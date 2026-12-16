@@ -7,14 +7,14 @@ import ProjectCard from '../components/ProjectCard.astro';
 import VideoReview from '../components/VideoReview.astro';
 import TextReview from '../components/TextReview.astro';
 const featured = ['adamant-aesthetics','creative-pearls','party-starters'].map(slug => projects.find(p => p.slug === slug)!);
-import { clinicCase, pearlCase, resultsNote } from '../data/proof';
+import { clinicCase, ecommerceCase, resultsNote } from '../data/proof';
 
 const problems = [
   { q: '“Nobody finds us online.”', fix: 'SEO and Meta ads', d: 'We put you in front of people searching for what you do, and people nearby who are ready to buy.', goal: 'Nobody finds us online' },
   { q: '“People enquire, but they don’t book.”', fix: 'Website and online booking', d: 'A fast site with booking or checkout built in, so interest turns into a booking on the spot.', proof: 'A skin clinic now gets 2 in 3 bookings online.', goal: 'People enquire but don’t book' },
   { q: '“Leads get lost in DMs and missed calls.”', fix: 'CRM and follow-up', d: 'Every enquiry lands in one place, with reminders and follow-ups, so nobody falls through the cracks.', goal: 'Leads get lost in DMs and missed calls' },
   { q: '“I’m doing admin at night.”', fix: 'Booking system and back office', d: 'Clients book, reschedule and get reminders without you. You get your evenings back.', proof: '1 in 3 of a clinic’s online bookings came in while it was closed.', goal: 'I’m doing admin at night' },
-  { q: '“Our ads get likes, not sales.”', fix: 'Meta ads and creative', d: 'Ads and creative built to sell, sent to a page built to convert, reported on in sales.', proof: 'An online store doubled its return on ad spend.', goal: 'Our ads get likes, not sales' },
+  { q: '“Our ads get likes, not sales.”', fix: 'Meta ads and creative', d: 'Ads and creative built to sell, sent to a page built to convert, reported on in sales.', proof: 'One online store recorded 635% total sales growth over 12 weeks.', goal: 'Our ads get likes, not sales' },
 ];
 const businesses = [
   { title: 'Aesthetic and skin clinics', copy: 'Fill the gaps in your diary with clients who book online, day or night.', href: '/clinics', link: 'See the clinic system' },
@@ -89,7 +89,7 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
         <p class="muted">Measured in our clients’ own systems. {resultsNote}</p>
       </div>
       <div class="results-grid">
-        <ResultCard label={pearlCase.label} value={pearlCase.headline.value} text={pearlCase.headline.text} rows={pearlCase.rows} />
+        <ResultCard label={ecommerceCase.label} value={ecommerceCase.headline.value} text={ecommerceCase.headline.text} rows={ecommerceCase.rows} note={ecommerceCase.note} />
         <ResultCard label={`${clinicCase.label} · ${clinicCase.built}`} value={clinicCase.headline.value} text={`${clinicCase.headline.text} No ads running.`} rows={clinicCase.rows} />
       </div>
     </div>
