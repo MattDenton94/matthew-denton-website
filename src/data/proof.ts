@@ -34,9 +34,11 @@ export const ecommerceCase = {
   label: 'Anonymous client · E-commerce',
   headline: { value: '+635%', text: 'total sales growth over 12 weeks.' },
   rows: [
+    { label: 'Overall Meta purchase ROAS', value: '4.2x' },
+    { label: 'Best campaign purchase ROAS', value: '6.39x' },
     { label: 'Order growth', value: '+490%' },
     { label: 'Conversion rate growth', value: '+304%' },
     { label: 'Average order value growth', value: '+34%' },
   ],
-  note: 'Source: Shopify Analytics, 23 Sep–15 Dec 2026 vs. the preceding 84 days. Seasonal factors may influence results. Client identity withheld.',
+  note: 'Sources: Shopify Analytics and Meta Ads Manager, 23 Sep–15 Dec 2026. Shopify growth vs. preceding 84 days; seasonality may affect results. Meta purchase ROAS is attributed revenue per ad spend (7-day click, 1-day view or engagement); overall ROAS is spend-weighted and rounded. Client identity withheld.',
 };
