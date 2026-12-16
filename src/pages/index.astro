@@ -4,7 +4,6 @@ import ResultCard from '../components/ResultCard.astro';
 import Icon from '../components/Icon.astro';
 import { contact } from '../data/site';
 import { clinicCase, pearlCase, resultsNote } from '../data/proof';
-import { dims } from '../lib/img';
 
 const problems = [
   { q: '“Nobody finds us online.”', fix: 'SEO and Meta ads', d: 'We put you in front of people searching for what you do, and people nearby who are ready to buy.', goal: 'Nobody finds us online' },
@@ -39,6 +38,19 @@ const faqs = [
 ];
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 ---
+<script>
+  const v = document.getElementById('intro') as HTMLVideoElement | null;
+  const b = document.getElementById('play');
+  b?.addEventListener('click', () => {
+    if (!v) return;
+    v.controls = true;
+    v.play();
+    b.hidden = true;
+    try { (window as any).fbq?.('trackCustom', 'IntroVideoPlay'); } catch (e) {}
+  });
+  v?.addEventListener('ended', () => { v.controls = false; v.load(); if (b) b.hidden = false; });
+</script>
+
 <Base title="Websites, Booking Systems & Meta Ads | In Motion Digital" description="What’s costing your business clients? We fix the problems that lose you customers: getting found, turning enquiries into bookings, follow-up, admin and ads that don’t sell." schema={[faqSchema]} noWhatsApp>
   <section class="hero">
     <div class="wrap hero-grid">
@@ -52,7 +64,13 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
         </div>
       </div>
       <figure class="founder-photo">
-        <img src="/matt.webp" alt="Matt Denton, founder of In Motion Digital" {...dims('/matt.webp')} loading="eager" decoding="async" />
+        <div class="intro-video" id="intro-video">
+          <video id="intro" src="/video/founder-intro.mp4" poster="/matt.webp" preload="none" playsinline aria-label="A 1-minute intro from Matt Denton, founder of In Motion Digital"></video>
+          <button type="button" class="play" id="play" aria-label="Play the 1-minute intro from Matt">
+            <span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+            <span>Watch the 1-minute intro</span>
+          </button>
+        </div>
         <figcaption>Matt Denton · Founder</figcaption>
       </figure>
     </div>
@@ -177,7 +195,13 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
   em { color: var(--accent); font-style: normal; }
   .lede { max-width: 44ch; }
   .founder-photo { margin: 0; display: grid; gap: 10px; }
-  .founder-photo img { width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; object-position: center 30%; border-radius: var(--radius); border: 1px solid var(--line); }
+  .intro-video { position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: #000; aspect-ratio: 4 / 5; }
+  .intro-video video { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; }
+  .play { position: absolute; left: 50%; bottom: 20px; translate: -50% 0; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 18px 8px 8px; border: 0; border-radius: 999px; background: rgba(9,11,10,.82); color: var(--ink); font: 650 .98rem var(--f-body); cursor: pointer; white-space: nowrap; backdrop-filter: blur(6px); }
+  .play:hover .play-icon { transform: scale(1.06); }
+  .play-icon { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); transition: transform .15s; }
+  .play-icon svg { width: 18px; height: 18px; margin-left: 2px; }
+  .play[hidden] { display: none; }
   figcaption { font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
   .muted { color: var(--muted); }
   .band { background: #050706; border-block: 1px solid var(--line); padding-block: clamp(64px, 9vw, 120px); scroll-margin-top: 68px; }
