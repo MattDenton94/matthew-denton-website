@@ -2,7 +2,7 @@
    Source: the "proof/case-study-stats.md" doc in the In Motion Digital project (16 Dec 2026).
    Rules from that doc:
    - Clinic: keep the client unnamed until the owner says yes ("Skin and laser clinic"). No location or currency, so it reads for any market.
-   - Pearl jewellery brand: always anonymous, and say plainly it's e-commerce, not a clinic.
+   - E-commerce case: always anonymous; never link results to a named project.
    - Show "Results from one client; yours will vary." wherever results appear. */
 
 export const resultsNote = 'Results from one client; yours will vary.';
@@ -30,14 +30,13 @@ export const clinicCase = {
   quoteBy: 'Clinic owner',
 };
 
-export const pearlCase = {
-  label: 'Pearl jewellery brand · Online store',
-  built: 'Store rebuild, ad creative and Meta ads',
-  headline: { value: '+308%', text: 'monthly revenue in about 11 weeks' },
+export const ecommerceCase = {
+  label: 'Anonymous client · E-commerce',
+  headline: { value: '+635%', text: 'total sales growth over 12 weeks.' },
   rows: [
-    { label: 'Average order value', value: '+70%' },
-    { label: 'Conversion rate', value: '+155%' },
-    { label: 'Return on ad spend', value: '2x' },
-    { label: 'Best month vs. entire online history', value: '+14%' },
+    { label: 'Order growth', value: '+490%' },
+    { label: 'Conversion rate growth', value: '+304%' },
+    { label: 'Average order value growth', value: '+34%' },
   ],
+  note: 'Source: Shopify Analytics, 23 Sep–15 Dec 2026 vs. the preceding 84 days. Seasonal factors may influence results. Client identity withheld.',
 };
