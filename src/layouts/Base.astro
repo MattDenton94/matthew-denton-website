@@ -29,6 +29,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const links = [
   { href: '/services', label: 'Services' },
   { href: '/work', label: 'Work' },
+  { href: '/clients', label: 'Clients' },
   { href: '/clinics', label: 'Clinics' },
 ];
 const isActive = (href: string) => path === href || path.startsWith(href + '/');
@@ -113,6 +114,7 @@ const siteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', name:
             <li><a href="/clinics">Clinics</a></li>
             <li><a href="/services">Services</a></li>
             <li><a href="/work">Work</a></li>
+            <li><a href="/clients">Clients</a></li>
             <li><a href="/#about">About</a></li>
             <li><a href="/book">Book a call</a></li>
             <li><a href="/contact">Contact</a></li>
