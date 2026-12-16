@@ -13,15 +13,13 @@ interface Props {
   noWhatsApp?: boolean;
   /** Extra JSON-LD objects for this page (e.g. FAQPage). */
   schema?: object[];
+  /** Hides the floating WhatsApp button. The menu and footer show on every page. */
   minimal?: boolean;
-  /** With minimal: keep the full footer (ad landing pages that hide the nav). */
-  fullFooter?: boolean;
 }
 const {
   title,
   noWhatsApp = false,
   minimal = false,
-  fullFooter = false,
   schema = [],
   description = 'In Motion Digital builds custom websites, booking systems and CRMs, and helps growing businesses get found through SEO, Meta ads and social media.',
 } = Astro.props;
@@ -89,7 +87,6 @@ const siteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', name:
     <header class="nav" id="nav">
       <div class="wrap nav-inner">
         <a href="/" class="brand"><img class="wordmark" src="/in-motion-wordmark.webp" alt={agencyName + ", home"} width="960" height="98" /></a>
-        {!minimal && <>
           <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
           <ul class="nav-links" id="nav-links">
             {links.map((l) => (
@@ -97,7 +94,6 @@ const siteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', name:
             ))}
             <li><a class="btn btn-primary" href="/book">Book a call</a></li>
           </ul>
-        </>}
       </div>
     </header>
 
@@ -105,9 +101,7 @@ const siteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', name:
       <slot />
     </main>
 
-    {minimal && !fullFooter ? <footer class="footer minimal-footer">
-      <div class="wrap"><a href="/privacy">Privacy policy</a></div>
-    </footer> : <footer class="footer">
+    <footer class="footer">
       <div class="wrap footer-grid">
         <div class="foot-about">
           <a href="/" class="brand brand-foot"><img class="wordmark" src="/in-motion-wordmark.webp" alt={agencyName + ", home"} width="960" height="98" /></a>
@@ -131,12 +125,11 @@ const siteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', name:
           <p class="foot-copy">&copy; {year} {agencyName} · <a href="/privacy">Privacy policy</a></p>
         </div>
       </div>
-    </footer>}
+    </footer>
 
     {!minimal && !noWhatsApp && path !== '/' && <a class="wa-float" href={wa()} target="_blank" rel="noopener" aria-label={`Chat on WhatsApp, ${contact.whatsappDisplay}`}><WaIcon /></a>}
 
     <style is:global>
-      .minimal-footer { padding-block: 18px; font-size: .9rem; }
       .foot-about { display: grid; gap: 8px; max-width: 38ch; }
       .foot-links { display: grid; gap: 10px; }
       .foot-contact { font-size: .92rem; }
