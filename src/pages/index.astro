@@ -8,8 +8,8 @@ import { dims } from '../lib/img';
 
 const problems = [
   { q: '“Nobody finds us online.”', fix: 'SEO and Meta ads', d: 'We put you in front of people searching for what you do, and people nearby who are ready to buy.', goal: 'Nobody finds us online' },
-  { q: '“People enquire, but they don’t book.”', fix: 'Website and online booking', d: 'A fast site with booking or checkout built in, so interest turns into a booking on the spot.', proof: 'A Cape Town clinic now gets 2 in 3 bookings online.', goal: 'People enquire but don’t book' },
-  { q: '“Leads get lost in DMs and WhatsApp.”', fix: 'CRM and follow-up', d: 'Every enquiry lands in one place, with reminders and follow-ups, so nobody falls through the cracks.', goal: 'Leads get lost in DMs and WhatsApp' },
+  { q: '“People enquire, but they don’t book.”', fix: 'Website and online booking', d: 'A fast site with booking or checkout built in, so interest turns into a booking on the spot.', proof: 'A skin clinic now gets 2 in 3 bookings online.', goal: 'People enquire but don’t book' },
+  { q: '“Leads get lost in DMs and missed calls.”', fix: 'CRM and follow-up', d: 'Every enquiry lands in one place, with reminders and follow-ups, so nobody falls through the cracks.', goal: 'Leads get lost in DMs and missed calls' },
   { q: '“I’m doing admin at night.”', fix: 'Booking system and back office', d: 'Clients book, reschedule and get reminders without you. You get your evenings back.', proof: '1 in 3 of a clinic’s online bookings came in while it was closed.', goal: 'I’m doing admin at night' },
   { q: '“Our ads get likes, not sales.”', fix: 'Meta ads and creative', d: 'Ads and creative built to sell, sent to a page built to convert, reported on in sales.', proof: 'An online store doubled its return on ad spend.', goal: 'Our ads get likes, not sales' },
 ];
@@ -35,15 +35,15 @@ const faqs = [
   { q: 'How is this different from boosting posts?', a: 'Boosting gets likes. We send people to a page built to book or buy, and we track every client back to the ad that brought them.' },
   { q: 'Am I locked in?', a: 'Monthly services have a 3-month minimum, so there is time to see results. Website and booking builds are one-off, and you own what we build.' },
   { q: 'What if my problem isn’t on the list?', a: 'Tell us anyway on the call. If it’s not something we fix, we’ll say so and point you to someone who can.' },
-  { q: 'Do I need to be in Cape Town?', a: 'No. We work with businesses across South Africa and abroad, over video calls and WhatsApp.' },
+  { q: 'Do you work with businesses outside your area?', a: 'Yes. We work with businesses wherever they are, over video calls and email.' },
 ];
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 ---
-<Base title="Websites, Booking Systems & Meta Ads | In Motion Digital" description="What’s costing your business clients? We fix the problems that lose you customers: getting found, turning enquiries into bookings, follow-up, admin and ads that don’t sell." schema={[faqSchema]}>
+<Base title="Websites, Booking Systems & Meta Ads | In Motion Digital" description="What’s costing your business clients? We fix the problems that lose you customers: getting found, turning enquiries into bookings, follow-up, admin and ads that don’t sell." schema={[faqSchema]} noWhatsApp>
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">For South African business owners</p>
+        <p class="eyebrow">For business owners who are tired of losing clients</p>
         <h1>What’s costing your business <em>clients right now?</em></h1>
         <p class="lede">Most businesses don’t need more likes. They need people to find them, book them and hear back fast. Tell us where it’s going wrong, and we’ll fix it.</p>
         <div class="btn-row">
@@ -92,7 +92,7 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
       <div class="head">
         <p class="eyebrow">Results</p>
         <h2 id="results-h">Real businesses. Real numbers.</h2>
-        <p class="muted">South African clients, measured in their own systems. {resultsNote}</p>
+        <p class="muted">Measured in our clients’ own systems. {resultsNote}</p>
       </div>
       <div class="results-grid">
         <ResultCard label={pearlCase.label} value={pearlCase.headline.value} text={pearlCase.headline.text} rows={pearlCase.rows} />
