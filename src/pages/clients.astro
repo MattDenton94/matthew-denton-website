@@ -5,7 +5,7 @@ import TextReview from '../components/TextReview.astro';
 import ResultCard from '../components/ResultCard.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { clients, videoReviews, textReviews } from '../data/site';
-import { clinicCase, pearlCase, resultsNote } from '../data/proof';
+import { clinicCase, ecommerceCase, resultsNote } from '../data/proof';
 import { dims } from '../lib/img';
 const current = clients.filter(c => !['Harlan','My Au Pairs'].includes(c.name));
 const slugFor: Record<string,string> = { 'Adamant Aesthetics':'adamant-aesthetics','Creative Pearls':'creative-pearls','Party Starters':'party-starters','Nautical Aerial & Fitness':'nafts','TNT Fitness':'tnt-fitness' };
@@ -24,7 +24,7 @@ const slugFor: Record<string,string> = { 'Adamant Aesthetics':'adamant-aesthetic
   </div></section>
   <section class="section-tight measured"><div class="wrap">
     <div class="head"><h2>Results measured in real businesses.</h2><p>{resultsNote}</p></div>
-    <div class="grid"><ResultCard label={pearlCase.label} value={pearlCase.headline.value} text={pearlCase.headline.text} rows={pearlCase.rows} /><ResultCard label={clinicCase.label} value={clinicCase.headline.value} text={clinicCase.headline.text + ' No ads running.'} rows={clinicCase.rows}/></div>
+    <div class="grid"><ResultCard label={ecommerceCase.label} value={ecommerceCase.headline.value} text={ecommerceCase.headline.text} rows={ecommerceCase.rows} note={ecommerceCase.note} /><ResultCard label={clinicCase.label} value={clinicCase.headline.value} text={clinicCase.headline.text + ' No ads running.'} rows={clinicCase.rows}/></div>
   </div></section>
   <section class="section-tight"><div class="wrap">
     <div class="head"><h2>Meet the businesses.</h2><p>Explore the websites and systems behind the work.</p></div>
