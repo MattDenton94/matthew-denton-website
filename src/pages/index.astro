@@ -6,10 +6,17 @@ import { contact } from '../data/site';
 import { clinicCase, pearlCase, resultsNote } from '../data/proof';
 import { dims } from '../lib/img';
 
-const industries = [
+const problems = [
+  { q: '“Nobody finds us online.”', fix: 'SEO and Meta ads', d: 'We put you in front of people searching for what you do, and people nearby who are ready to buy.', goal: 'Nobody finds us online' },
+  { q: '“People enquire, but they don’t book.”', fix: 'Website and online booking', d: 'A fast site with booking or checkout built in, so interest turns into a booking on the spot.', proof: 'A Cape Town clinic now gets 2 in 3 bookings online.', goal: 'People enquire but don’t book' },
+  { q: '“Leads get lost in DMs and WhatsApp.”', fix: 'CRM and follow-up', d: 'Every enquiry lands in one place, with reminders and follow-ups, so nobody falls through the cracks.', goal: 'Leads get lost in DMs and WhatsApp' },
+  { q: '“I’m doing admin at night.”', fix: 'Booking system and back office', d: 'Clients book, reschedule and get reminders without you. You get your evenings back.', proof: '1 in 3 of a clinic’s online bookings came in while it was closed.', goal: 'I’m doing admin at night' },
+  { q: '“Our ads get likes, not sales.”', fix: 'Meta ads and creative', d: 'Ads and creative built to sell, sent to a page built to convert, reported on in sales.', proof: 'An online store doubled its return on ad spend.', goal: 'Our ads get likes, not sales' },
+];
+const businesses = [
   { title: 'Aesthetic and skin clinics', copy: 'Fill the gaps in your diary with clients who book online, day or night.', href: '/clinics', link: 'See the clinic system' },
-  { title: 'Fitness studios and gyms', copy: 'Turn trial sign-ups into members, without chasing every lead by hand.', href: '/book', link: 'Book a free call' },
-  { title: 'Jewellery and accessory brands', copy: 'A store built to sell more per order, and ads that bring in buyers.', href: '/book', link: 'Book a free call' },
+  { title: 'Fitness studios and gyms', copy: 'Turn trial sign-ups into members, without chasing every lead by hand.', href: '/book?goal=Fitness%20studio', link: 'Book a free call' },
+  { title: 'Online stores and brands', copy: 'A store built to sell more per order, and ads that bring in buyers.', href: '/book?goal=Online%20store', link: 'Book a free call' },
 ];
 const system = [
   { t: 'Get seen by the right people', d: 'Meta ads aimed at people near you who are ready to buy or book.', fix: 'Boosted posts that only bring likes.' },
@@ -27,27 +34,56 @@ const services = [
 const faqs = [
   { q: 'How is this different from boosting posts?', a: 'Boosting gets likes. We send people to a page built to book or buy, and we track every client back to the ad that brought them.' },
   { q: 'Am I locked in?', a: 'Monthly services have a 3-month minimum, so there is time to see results. Website and booking builds are one-off, and you own what we build.' },
-  { q: 'Do you work with my competitors?', a: 'We take one business per industry in each area, so we never run ads against ourselves.' },
+  { q: 'What if my problem isn’t on the list?', a: 'Tell us anyway on the call. If it’s not something we fix, we’ll say so and point you to someone who can.' },
   { q: 'Do I need to be in Cape Town?', a: 'No. We work with businesses across South Africa and abroad, over video calls and WhatsApp.' },
 ];
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 ---
-<Base title="Websites, Booking Systems & Meta Ads | In Motion Digital" description="More booked clients, less chasing. We build the website, booking system and Meta ads that turn attention into paying clients for South African businesses." schema={[faqSchema]}>
+<Base title="Websites, Booking Systems & Meta Ads | In Motion Digital" description="What’s costing your business clients? We fix the problems that lose you customers: getting found, turning enquiries into bookings, follow-up, admin and ads that don’t sell." schema={[faqSchema]}>
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">For South African businesses that want more clients</p>
-        <h1>More booked clients. <em>Less chasing.</em></h1>
-        <p class="lede">Tired of agencies that report likes and clicks? We build the website, booking system and Meta ads that turn attention into paying clients, and make sure every enquiry gets answered.</p>
+        <p class="eyebrow">For South African business owners</p>
+        <h1>What’s costing your business <em>clients right now?</em></h1>
+        <p class="lede">Most businesses don’t need more likes. They need people to find them, book them and hear back fast. Tell us where it’s going wrong, and we’ll fix it.</p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="/book">Get your free growth audit</a>
-          <a class="btn btn-ghost" href="#results">See results</a>
+          <a class="btn btn-primary" href="/book">Tell me what’s not working</a>
+          <a class="btn btn-ghost" href="#problems">See the problems we fix</a>
         </div>
       </div>
       <figure class="founder-photo">
         <img src="/matt.webp" alt="Matt Denton, founder of In Motion Digital" {...dims('/matt.webp')} loading="eager" decoding="async" />
         <figcaption>Matt Denton · Founder</figcaption>
       </figure>
+    </div>
+  </section>
+
+  <section class="section" id="problems" aria-labelledby="problems-h">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">The problems we fix</p>
+        <h2 id="problems-h">Which one sounds like you?</h2>
+      </div>
+      <ul class="problems">
+        {problems.map((p) => (
+          <li>
+            <a href={`/book?goal=${encodeURIComponent(p.goal)}`}>
+              <h3>{p.q}</h3>
+              <p class="fixwith">We fix it with: <b>{p.fix}</b></p>
+              <p>{p.d}</p>
+              {p.proof && <p class="proof">{p.proof}</p>}
+              <span class="tile-link">That’s me <Icon name="arrow" /></span>
+            </a>
+          </li>
+        ))}
+        <li class="other">
+          <a href="/book">
+            <h3>Something else?</h3>
+            <p>Tell us what’s going on. If we can’t fix it, we’ll tell you who can.</p>
+            <span class="tile-link">Tell me what’s not working <Icon name="arrow" /></span>
+          </a>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -65,20 +101,6 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
     </div>
   </section>
 
-  <section class="section" id="who" aria-labelledby="who-h">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">Who we help</p>
-        <h2 id="who-h">Pick your industry. Each one gets its own system.</h2>
-      </div>
-      <ul class="tiles">
-        {industries.map((i) => (
-          <li><a href={i.href}><h3>{i.title}</h3><p>{i.copy}</p><span class="tile-link">{i.link} <Icon name="arrow" /></span></a></li>
-        ))}
-      </ul>
-      <p class="muted after">Not on the list? <a href="/book">Book a free call anyway.</a> We build for businesses in most industries.</p>
-    </div>
-  </section>
 
   <section class="section alt" id="how" aria-labelledby="how-h">
     <div class="wrap">
@@ -99,6 +121,21 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
       <ul class="services">
         {services.map((s) => <li><a href={s.href}><h3>{s.t}</h3><p>{s.d}</p></a></li>)}
       </ul>
+    </div>
+  </section>
+
+  <section class="section" id="who" aria-labelledby="who-h">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Who we work with</p>
+        <h2 id="who-h">Businesses that live on enquiries and bookings.</h2>
+      </div>
+      <ul class="tiles">
+        {businesses.map((i) => (
+          <li><a href={i.href}><h3>{i.title}</h3><p>{i.copy}</p><span class="tile-link">{i.link} <Icon name="arrow" /></span></a></li>
+        ))}
+      </ul>
+      <p class="muted after">Not on the list? <a href="/book">Book a free call anyway.</a> We also work with salons, trades, event companies, cafés and more.</p>
     </div>
   </section>
 
@@ -124,9 +161,9 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
 
   <section class="cta" aria-labelledby="cta-h">
     <div class="wrap cta-inner">
-      <h2 id="cta-h">See if your area is open.</h2>
-      <p>Book a free 30-minute growth audit. You’ll leave knowing where you’re losing clients and what to fix first.</p>
-      <div class="btn-row"><a class="btn" href="/book">Get your free growth audit</a><a class="write-link" href={`mailto:${contact.email}`}>Prefer to email?</a></div>
+      <h2 id="cta-h">Tell me what’s not working.</h2>
+      <p>Book a free 30-minute call. Bring your biggest problem, and leave knowing what to fix first.</p>
+      <div class="btn-row"><a class="btn" href="/book">Book a free call</a><a class="write-link" href={`mailto:${contact.email}`}>Prefer to email?</a></div>
     </div>
   </section>
 </Base>
@@ -135,7 +172,7 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
   .hero { padding-block: clamp(40px, 7vw, 96px) clamp(48px, 7vw, 96px); }
   .hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(30px, 6vw, 80px); align-items: center; }
   .hero-copy { display: grid; justify-items: start; gap: 22px; }
-  h1 { font-size: clamp(3.2rem, 7vw, 6.4rem); line-height: .96; letter-spacing: -.06em; }
+  h1 { font-size: clamp(2.9rem, 6vw, 5.4rem); line-height: .98; letter-spacing: -.055em; }
   h1 em { display: block; }
   em { color: var(--accent); font-style: normal; }
   .lede { max-width: 44ch; }
@@ -148,6 +185,16 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
   .results-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   .tiles, .services, .system { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
   .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .problems { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .problems a { display: grid; align-content: start; gap: 12px; height: 100%; text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(22px, 3vw, 32px); transition: border-color .2s, transform .2s; }
+  .problems a:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .problems h3 { font-size: var(--step-2); line-height: 1.12; }
+  .problems p { color: var(--muted); }
+  .problems .fixwith { color: var(--ink); font-size: .95rem; }
+  .problems .fixwith b { color: var(--accent); }
+  .problems .proof { color: var(--ink); font-size: .92rem; font-weight: 600; border-left: 3px solid var(--accent); padding-left: 10px; }
+  .problems .tile-link { margin-top: auto; }
+  .problems .other a { background: transparent; border-style: dashed; }
   .tiles a { display: grid; align-content: start; gap: 12px; height: 100%; text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(22px, 3vw, 32px); transition: border-color .2s, transform .2s; }
   .tiles a:hover { border-color: var(--accent); transform: translateY(-3px); }
   .tiles h3, .system h3 { font-size: var(--step-2); }
@@ -185,7 +232,7 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
   .write-link { display: inline-flex; align-items: center; min-height: 44px; }
   @media (max-width: 900px) {
     .hero-grid, .results-grid, .about-grid { grid-template-columns: 1fr; }
-    .tiles, .system { grid-template-columns: 1fr; }
+    .tiles, .system, .problems { grid-template-columns: 1fr; }
     .services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .founder-photo { max-width: 420px; }
   }

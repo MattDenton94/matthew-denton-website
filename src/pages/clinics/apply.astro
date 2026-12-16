@@ -15,7 +15,7 @@ const questions = [
 ];
 const total = questions.length + 2; // clinic name + questions + contact details
 ---
-<Base title="Check if your area is open | In Motion Digital" description="8 quick questions to see if the Clinic Growth System is a fit for your clinic." minimal fullFooter>
+<Base title="See if we’re a fit | In Motion Digital" description="8 quick questions to see if the Clinic Growth System is a fit for your clinic." minimal fullFooter>
   <section class="apply">
     <div class="wrap inner">
       <form id="app" novalidate>
@@ -103,7 +103,7 @@ const total = questions.length + 2; // clinic name + questions + contact details
     $('count').textContent = !n ? '' : id < total ? `Question ${id} of ${total - 1}` : 'Last step';
     $('back').hidden = !(n && id > 1);
     $('nav-btns').hidden = !n;
-    $('next').textContent = id === total ? 'See if my area is open' : 'Continue';
+    $('next').textContent = id === total ? 'See if we’re a fit' : 'Continue';
     const focus = steps.find((s) => !s.hidden)?.querySelector('input, .opt, a');
     if (focus) focus.focus({ preventScroll: true });
   };
