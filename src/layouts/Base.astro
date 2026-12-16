@@ -13,6 +13,7 @@ interface Props {
   noWhatsApp?: boolean;
   /** Extra JSON-LD objects for this page (e.g. FAQPage). */
   schema?: object[];
+  /** Hides the floating WhatsApp button. The menu and footer show on every page. */
   minimal?: boolean;
 }
 const {
@@ -28,7 +29,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const links = [
   { href: '/services', label: 'Services' },
   { href: '/work', label: 'Work' },
-  { href: '/#packages', label: 'Pricing' },
+  { href: '/clinics', label: 'Clinics' },
 ];
 const isActive = (href: string) => path === href || path.startsWith(href + '/');
 const year = new Date().getFullYear();
@@ -86,7 +87,6 @@ const siteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', name:
     <header class="nav" id="nav">
       <div class="wrap nav-inner">
         <a href="/" class="brand"><img class="wordmark" src="/in-motion-wordmark.webp" alt={agencyName + ", home"} width="960" height="98" /></a>
-        {!minimal && <>
           <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
           <ul class="nav-links" id="nav-links">
             {links.map((l) => (
@@ -94,7 +94,6 @@ const siteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', name:
             ))}
             <li><a class="btn btn-primary" href="/book">Book a call</a></li>
           </ul>
-        </>}
       </div>
     </header>
 
@@ -102,18 +101,16 @@ const siteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', name:
       <slot />
     </main>
 
-    {minimal ? <footer class="footer minimal-footer">
-      <div class="wrap"><a href="/privacy">Privacy policy</a></div>
-    </footer> : <footer class="footer">
+    <footer class="footer">
       <div class="wrap footer-grid">
         <div class="foot-about">
           <a href="/" class="brand brand-foot"><img class="wordmark" src="/in-motion-wordmark.webp" alt={agencyName + ", home"} width="960" height="98" /></a>
           <p>Websites, booking systems and marketing for growing businesses.</p>
-          <p class="foot-loc">Based in {contact.city}, {contact.countryName}. Working with clients worldwide.</p>
+          <p class="foot-loc">Working with clients worldwide.</p>
         </div>
         <div class="foot-links">
           <ul>
-            <li><a href="/#packages">Pricing</a></li>
+            <li><a href="/clinics">Clinics</a></li>
             <li><a href="/services">Services</a></li>
             <li><a href="/work">Work</a></li>
             <li><a href="/#about">About</a></li>
@@ -128,12 +125,11 @@ const siteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', name:
           <p class="foot-copy">&copy; {year} {agencyName} · <a href="/privacy">Privacy policy</a></p>
         </div>
       </div>
-    </footer>}
+    </footer>
 
     {!minimal && !noWhatsApp && path !== '/' && <a class="wa-float" href={wa()} target="_blank" rel="noopener" aria-label={`Chat on WhatsApp, ${contact.whatsappDisplay}`}><WaIcon /></a>}
 
     <style is:global>
-      .minimal-footer { padding-block: 18px; font-size: .9rem; }
       .foot-about { display: grid; gap: 8px; max-width: 38ch; }
       .foot-links { display: grid; gap: 10px; }
       .foot-contact { font-size: .92rem; }
