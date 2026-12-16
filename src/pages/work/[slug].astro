@@ -1,143 +1,104 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Phone from '../../components/Phone.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import VideoReview from '../../components/VideoReview.astro';
 import TextReview from '../../components/TextReview.astro';
+import { dims } from '../../lib/img';
 import { projects, videoReviews, textReviews } from '../../data/site';
+import { resultsNote } from '../../data/proof';
 
 export function getStaticPaths() {
-  return projects.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+  return projects.map(p => ({ params: { slug:p.slug }, props:{ p } }));
 }
 const { p } = Astro.props;
-const i = projects.findIndex((x) => x.slug === p.slug);
-const next = projects[(i + 1) % projects.length];
-const review = videoReviews.find((r) => r.projectSlug === p.slug);
-const textReview = textReviews.find((r) => r.projectSlug === p.slug);
-const external = p.url?.startsWith('http');
-const lead = p.shots.slice(0, 2);
+const review = videoReviews.find(r => r.projectSlug === p.slug);
+const textReview = textReviews.find(r => r.projectSlug === p.slug);
+const archive = ['harlan','my-au-pairs'].includes(p.slug);
+const ordered = ['adamant-aesthetics','creative-pearls','party-starters','nafts','tnt-fitness','harlan','my-au-pairs'].map(s => projects.find(p => p.slug === s)!);
+const next = ordered[(ordered.findIndex(x => x.slug === p.slug)+1)%ordered.length];
+const [hero, detail] = p.shots;
+const heads: Record<string,string> = {
+  'adamant-aesthetics':'A clinic that can take bookings around the clock.',
+  'creative-pearls':'A jewellery storefront built to make shopping effortless.',
+  'party-starters':'A party hire business with a quotation system of its own.',
+  'nafts':'A fitness studio that makes the first booking easy.',
+  'tnt-fitness':'A training studio that puts real people first.',
+  'my-au-pairs':'A childcare platform built around trust.',
+  'harlan':'An e-commerce experience built and tested in-house.',
+};
 ---
-<Base title={`${p.name} | Work | In Motion Digital`} description={p.summary}>
+<Base title={`${p.name} | Project Case Study | In Motion Digital`} description={p.summary}>
   <article>
-    <header class="section cs-head">
-      <div class="wrap cs-grid">
-        <div class="cs-copy">
-          <p class="eyebrow"><a href="/work">Work</a> / {p.tag}</p>
-          <h1>{p.name}</h1>
-          <p class="lede">{p.summary}</p>
-          <ul class="chips">{p.services.map((s) => <li class="chip">{s}</li>)}</ul>
-          {p.url && (
-            <a class="btn btn-ghost" href={p.url} target={external ? '_blank' : undefined} rel="noopener">{p.urlLabel === 'View the site' ? 'Visit the site' : `Visit ${p.urlLabel}`} <span aria-hidden="true">↗</span></a>
-          )}
-        </div>
-        <div class={`lead lead-${p.tone}`}>
-          {lead.map((sh, i) => <Phone src={sh.src} alt={sh.alt} crop eager class={`l${i}`} />)}
-        </div>
-      </div>
-    </header>
-
-    <section class="wrap facts-wrap">
-      <dl class="facts">
-        {p.facts.map((f) => (<div><dt>{f.label}</dt><dd>{f.value}</dd></div>))}
-      </dl>
-    </section>
-
-    {p.results.length > 0 && (
-      <section class="wrap results-wrap">
-        <dl class="results">
-          {p.results.map((r) => (<div><dd class="num">{r.value}</dd><dt>{r.label}</dt></div>))}
-        </dl>
-      </section>
-    )}
-
-    <section class="section">
-      <div class="wrap body">
-        <div class="brief">
-          <p class="eyebrow">The brief</p>
-          <p class="big">{p.brief}</p>
-          <p class="lesson"><strong>The takeaway:</strong> {p.lesson}</p>
-        </div>
-        <div class="built">
-          <p class="eyebrow">What we built</p>
-          <ul>
-            {p.built.map((b) => (<li><h2>{b.title}</h2><p>{b.body}</p></li>))}
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    {textReview && <section class="section-tight"><div class="wrap"><p class="eyebrow tr-ey">Client review</p><TextReview r={textReview} linkProject={false} /></div></section>}
-    {review && <VideoReview r={review} linkProject={false} eyebrow="Client review" heading={`What ${review.name} says.`} />}
-
-    {p.shots.length > 2 && (
-      <section class="gallery-sec">
-        <div class="wrap">
-          <p class="eyebrow">Up close</p>
-          <div class="gallery">
-            {p.shots.map((sh) => (
-              <figure class={`g-item ${sh.kind === 'desktop' ? 'wide' : ''}`}>
-                <Phone src={sh.src} alt={sh.alt} />
-                <figcaption>{sh.caption}</figcaption>
-              </figure>
-            ))}
+    <header class="section-tight project-hero">
+      <div class="wrap">
+        <nav class="crumb" aria-label="Breadcrumb"><a href="/work">All work</a><span aria-hidden="true">/</span><span>{p.name}</span></nav>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">{archive ? 'Earlier build' : p.kind}</p>
+            <h1>{heads[p.slug] ?? p.name}</h1>
+            <p class="name">{p.name}</p>
+            <p class="lede">{p.summary}</p>
+            <ul class="chips">{p.services.map(s => <li class="chip">{s}</li>)}</ul>
+            {p.url && !archive && <a class="btn btn-primary" href={p.url} target="_blank" rel="noopener noreferrer">Visit the live website ↗</a>}
+            {archive && <p class="muted">This case study documents the original build, not the current live website.</p>}
+          </div>
+          <div class={`hero-visual tone-${p.tone}`}>
+            {hero && <figure class="screen hero-screen"><img src={hero.src} alt={hero.alt} {...dims(hero.src)} fetchpriority="high" decoding="async"/></figure>}
+            {detail && <figure class="screen detail-screen"><img src={detail.src} alt={detail.alt} {...dims(detail.src)} decoding="async"/></figure>}
           </div>
         </div>
-      </section>
-    )}
-
-    <nav class="wrap next" aria-label="Next project">
-      <a href={`/work/${next.slug}`}><span class="eyebrow">Next project</span><strong>{next.name}</strong></a>
+        <dl class="facts">{p.facts.map(f => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+      </div>
+    </header>
+    {p.results.length > 0 && <section class="section-tight"><div class="wrap"><div class="head"><h2>Measured results</h2><p class="muted">{resultsNote}</p></div><dl class="metrics">{p.results.map(r => <div><dt>{r.label}</dt><dd>{r.value}</dd></div>)}</dl></div></section>}
+    <section class="section-tight"><div class="wrap brief">
+      <div><p class="eyebrow">The challenge</p><h2>What needed to change?</h2></div>
+      <p>{p.brief}</p>
+    </div></section>
+    <section class="section-tight solution">
+      <div class="wrap">
+        <div class="head"><p class="eyebrow">The solution</p><h2>What we built</h2></div>
+        <div class="features">{p.built.map((b,i) => <article><span aria-hidden="true" class="feature-icon">↳</span><h3>{b.title}</h3><p>{b.body}</p></article>)}</div>
+        <div class="takeaway"><p class="eyebrow">The takeaway</p><p>{p.lesson}</p></div>
+      </div>
+    </section>
+    {p.shots.length > 0 && <section class="section-tight gallery-sec"><div class="wrap">
+      <div class="head"><h2>A closer look.</h2><p class="muted">Actual project screens. Open any screenshot to see the details.</p></div>
+      <div class="gallery">{p.shots.map(sh => <figure class:list={['gallery-item',{wide: sh.kind==='desktop'}]}>
+        <a class={`shot tone-${p.tone}`} href={sh.src} target="_blank" rel="noopener" aria-label={`Open screenshot: ${sh.caption}`}><img src={sh.src} alt={sh.alt} {...dims(sh.src)} loading="lazy" decoding="async"/></a>
+        <figcaption>{sh.caption}</figcaption>
+      </figure>)}</div>
+    </div></section>}
+    {review && <VideoReview r={review} linkProject={false} heading={`What ${review.name} says.`} />}
+    {textReview && <section class="section-tight"><div class="wrap"><div class="head"><h2>From the client.</h2></div><TextReview r={textReview} linkProject={false}/></div></section>}
+    <nav class="wrap next" aria-label="Project navigation">
+      <a href="/work">← All projects</a>
+      <a href={`/work/${next.slug}`}><span>Next project</span><strong>{next.name} →</strong></a>
     </nav>
   </article>
   <CtaBand />
 </Base>
 <style>
-  .cs-head { padding-bottom: clamp(32px, 4vw, 56px); }
-  .cs-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
-  .cs-copy { display: grid; gap: 22px; justify-items: start; }
-  .eyebrow a { text-decoration: none; }
-  .eyebrow a:hover { color: var(--ink); }
-  h1 { font-size: var(--step-4); }
-  @media (max-width: 900px) { .cs-grid { grid-template-columns: 1fr; } }
-  .lead { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2.5vw, 28px); align-items: center; padding: clamp(20px, 3vw, 36px); border-radius: var(--radius); max-width: 100%; }
-  .lead-harlan { background: #f4ece6; }
-  .lead-nafts { background: #17233a; }
-  .lead-tnt { background: #2f1915; }
-  .lead-pearls { background: #ece2d6; }
-  .lead-party { background: #f9d3e1; }
-  .lead-adamant { background: #ead9cf; }
-  .lead-aupairs { background: #dfe8f0; }
-  .lesson { color: var(--muted); }
-  .lesson strong { color: var(--accent); }
-  .results-wrap { margin-top: 20px; }
-  .results { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 0; }
-  .results div { background: var(--accent-soft); border-radius: var(--radius); padding: 20px 22px; display: flex; flex-direction: column-reverse; gap: 4px; }
-  .results dd { margin: 0; font-family: var(--f-display); font-weight: 750; font-size: var(--step-3); letter-spacing: -0.03em; color: var(--accent); }
-  .results dt { color: var(--ink); font-weight: 600; }
-  .lead :global(.l0) { transform: rotate(-2deg); }
-  .lead :global(.l1) { transform: rotate(2deg) translateY(16px); }
-  .gallery-sec { padding-bottom: clamp(56px, 7vw, 96px); }
-  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: clamp(20px, 3vw, 40px); margin-top: 20px; align-items: start; }
-  .g-item { margin: 0; display: grid; gap: 14px; max-width: 360px; }
-  .g-item.wide { max-width: none; grid-column: 1 / -1; }
-  .g-item figcaption { color: var(--muted); font-size: .95rem; }
-  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin: 0; }
-  .facts div { background: var(--surface); padding: 18px 20px; }
-  .facts dt { font-size: .85rem; font-weight: 600; color: var(--muted); }
-  .facts dd { margin: 4px 0 0; font-family: var(--f-display); font-weight: 600; font-size: 1.15rem; }
-  
-  .body { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
-  .brief { display: grid; gap: 16px; position: sticky; top: 100px; }
-  .big { font-family: var(--f-display); font-size: var(--step-1); line-height: 1.4; font-weight: 500; letter-spacing: -0.01em; }
-  .built { display: grid; gap: 16px; }
-  .built ul { list-style: none; margin: 0; padding: 0; }
-  .built li { display: grid; gap: 8px; padding-block: 22px; border-top: 1px solid var(--line); }
-  .built h2 { font-size: var(--step-1); letter-spacing: -0.015em; }
-  .built p { color: var(--muted); max-width: 60ch; }
-  @media (max-width: 860px) { .body { grid-template-columns: 1fr; } .brief { position: static; } }
-  .next { padding-bottom: clamp(56px, 7vw, 96px); }
-  .next a { display: grid; gap: 6px; text-decoration: none; border-top: 2px solid var(--accent); padding-top: 18px; }
-  .next strong { font-family: var(--f-display); font-size: var(--step-3); letter-spacing: -0.03em; }
-  .next a:hover strong { color: var(--accent); }
-  .tr-ey { margin-bottom: 16px; }
+  .project-hero { background:radial-gradient(ellipse at 90% 10%,#4fd1b81c,transparent 65%); }
+  .crumb { display:flex; align-items:center; gap:12px; flex-wrap:wrap; color:var(--muted); font-size:.9rem; margin-bottom:28px; } .crumb a { color:var(--accent); text-decoration:none; }
+  .hero-grid { display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px,4vw,64px); align-items:center; }
+  .hero-copy { display:grid; gap:18px; justify-items:start; } h1 { font-size:clamp(2.2rem,4vw,4.25rem); } .name { color:var(--accent); font-size:var(--step-1); font-weight:650; } .lede { font-size:var(--step-0); max-width:55ch; }
+  .hero-visual { border-radius:24px; background:var(--project-bg); display:flex; align-items:center; justify-content:center; gap:12px; padding:clamp(14px,3vw,32px); min-width:0; }
+  .tone-adamant { --project-bg:#304b40; } .tone-pearls { --project-bg:#6d5845; } .tone-party { --project-bg:#d18eaf; } .tone-nafts { --project-bg:#1d3451; } .tone-tnt { --project-bg:#442b24; } .tone-aupairs { --project-bg:#59798f; } .tone-harlan { --project-bg:#4b3e34; }
+  .screen { margin:0; width:48%; min-width:0; max-width:240px; border-radius:18px; background:#101513; padding:5px; box-shadow:0 16px 36px #0005; }
+  .screen img { width:100%; height:auto; aspect-ratio:9/16; object-fit:contain; object-position:top; border-radius:13px; background:white; } .detail-screen { transform:translateY(8px); }
+  .facts { margin:28px 0 0; border:1px solid var(--line); border-radius:var(--radius); display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:1px; background:var(--line); overflow:hidden; }
+  .facts div { padding:18px; background:var(--surface); } dt { color:var(--muted); font-size:.88rem; } dd { margin:4px 0 0; font-weight:650; }
+  .brief { display:grid; grid-template-columns:1fr 1.2fr; gap:32px; align-items:start; } .brief h2,.takeaway p:last-child { font-size:var(--step-2); } .brief div { display:grid; gap:10px; } .brief > p { font-size:var(--step-1); color:var(--muted); }
+  .solution { background:var(--bg-2); border-block:1px solid var(--line); } .features { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; } .features article { display:grid; gap:12px; padding:clamp(20px,3vw,30px); border:1px solid var(--line); background:var(--surface); border-radius:var(--radius); }
+  .feature-icon { color:var(--accent); font-size:2rem; line-height:1; } .features h3 { font-size:var(--step-1); } .features p,.muted { color:var(--muted); }
+  .takeaway { margin-top:28px; border-left:3px solid var(--accent); padding:14px 22px; display:grid; gap:8px; }
+  .gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; align-items:start; }
+  .gallery-item { margin:0; display:grid; gap:12px; min-width:0; } .gallery-item.wide { grid-column:1/-1; }
+  .shot { display:grid; place-items:center; background:var(--project-bg); border-radius:18px; padding:16px; min-height:240px; }
+  .shot img { width:100%; max-width:260px; height:auto; border:5px solid #101513; border-radius:15px; } .wide .shot img { max-width:100%; }
+  figcaption { color:var(--muted); font-size:.94rem; } .metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; } .metrics > div { padding:20px; background:var(--accent-soft); border-radius:var(--radius); } .metrics dd { color:var(--accent); font-size:var(--step-3); }
+  .next { display:flex; gap:18px; flex-wrap:wrap; justify-content:space-between; align-items:center; padding-block:32px 56px; border-top:1px solid var(--line); } .next a { display:grid; text-decoration:none; color:var(--accent); } .next span { color:var(--muted); font-size:.9rem; } .next strong { font-size:var(--step-1); }
+  @media(max-width:800px) { .hero-grid,.brief { grid-template-columns:1fr; } .gallery { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media(max-width:560px) { .features,.gallery { grid-template-columns:1fr; } .shot { padding:22px; } }
 </style>

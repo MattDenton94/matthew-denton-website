@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import VideoReview from '../components/VideoReview.astro';
+import TextReview from '../components/TextReview.astro';
+import ResultCard from '../components/ResultCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { clients, videoReviews, textReviews } from '../data/site';
+import { clinicCase, ecommerceCase, resultsNote } from '../data/proof';
+import { dims } from '../lib/img';
+const current = clients.filter(c => !['Harlan','My Au Pairs'].includes(c.name));
+const slugFor: Record<string,string> = { 'Adamant Aesthetics':'adamant-aesthetics','Creative Pearls':'creative-pearls','Party Starters':'party-starters','Nautical Aerial & Fitness':'nafts','TNT Fitness':'tnt-fitness' };
+---
+<Base title="Client Reviews & Results | In Motion Digital" description="Hear directly from the people who work with In Motion Digital, explore client projects and see measured business results.">
+  <header class="section-tight client-hero"><div class="wrap">
+    <p class="eyebrow">Our clients</p>
+    <h1>Real people.<br/><em>Real partnerships.</em></h1>
+    <p class="lede">You work directly with Matt, from the first conversation to launch and beyond. Here’s what business owners have to say about working with us.</p>
+    <a class="btn btn-primary" href="/book">Book a free call</a>
+  </div></header>
+  {videoReviews.map(r => <VideoReview r={r} heading="What it’s like to work with Matt." />)}
+  <section class="section-tight written"><div class="wrap">
+    <div class="head"><h2>In our clients’ own words.</h2></div>
+    <div class="reviews">{textReviews.map(r => <TextReview r={r} />)}</div>
+  </div></section>
+  <section class="section-tight measured"><div class="wrap">
+    <div class="head"><h2>Results measured in real businesses.</h2><p>{resultsNote}</p></div>
+    <div class="grid"><ResultCard label={ecommerceCase.label} value={ecommerceCase.headline.value} text={ecommerceCase.headline.text} rows={ecommerceCase.rows} note={ecommerceCase.note} /><ResultCard label={clinicCase.label} value={clinicCase.headline.value} text={clinicCase.headline.text + ' No ads running.'} rows={clinicCase.rows}/></div>
+  </div></section>
+  <section class="section-tight"><div class="wrap">
+    <div class="head"><h2>Meet the businesses.</h2><p>Explore the websites and systems behind the work.</p></div>
+    <div class="client-grid">{current.map(c => <a class="client" href={`/work/${slugFor[c.name]}`}><div class="logo" style={`--logo-bg:${c.bg}`}><img src={c.logo} alt="" {...dims(c.logo)} loading="lazy"/></div><div><h3>{c.name}</h3><p>{c.industry}</p><span>View project →</span></div></a>)}</div>
+    <a class="btn btn-ghost more" href="/work">See all project builds</a>
+  </div></section>
+  <CtaBand />
+</Base>
+<style>
+  .client-hero { background:radial-gradient(ellipse at 85% 10%,#4fd1b820,transparent 60%); border-bottom:1px solid var(--line); }
+  .client-hero .wrap { display:grid; gap:24px; justify-items:start; } h1 { font-size:var(--step-4); } em { color:var(--accent); font-style:normal; } .lede { max-width:52ch; }
+  .written,.measured { border-block:1px solid var(--line); background:var(--bg-2); } .head p { color:var(--muted); }
+  .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+  .reviews { display:grid; gap:20px; }
+  .client-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+  .client { text-decoration:none; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; display:grid; gap:16px; padding:16px; }
+  .client:hover { border-color:var(--accent); } .logo { background:var(--logo-bg); border-radius:12px; height:110px; display:grid; place-items:center; padding:18px; }
+  .logo img { max-height:70px; max-width:100%; width:auto; height:auto; object-fit:contain; }
+  .client h3 { font-size:var(--step-1); } .client p { color:var(--muted); margin-top:4px; } .client span { display:block; color:var(--accent); font-size:.9rem; margin-top:10px; } .more { margin-top:26px; }
+  @media(max-width:760px) { .grid,.client-grid { grid-template-columns:1fr; } }
+</style>

@@ -2,15 +2,19 @@
 import Base from '../layouts/Base.astro';
 import ResultCard from '../components/ResultCard.astro';
 import Icon from '../components/Icon.astro';
-import { contact } from '../data/site';
-import { clinicCase, pearlCase, resultsNote } from '../data/proof';
+import { contact, projects, videoReviews, textReviews } from '../data/site';
+import ProjectCard from '../components/ProjectCard.astro';
+import VideoReview from '../components/VideoReview.astro';
+import TextReview from '../components/TextReview.astro';
+const featured = ['adamant-aesthetics','creative-pearls','party-starters'].map(slug => projects.find(p => p.slug === slug)!);
+import { clinicCase, ecommerceCase, resultsNote } from '../data/proof';
 
 const problems = [
   { q: '“Nobody finds us online.”', fix: 'SEO and Meta ads', d: 'We put you in front of people searching for what you do, and people nearby who are ready to buy.', goal: 'Nobody finds us online' },
   { q: '“People enquire, but they don’t book.”', fix: 'Website and online booking', d: 'A fast site with booking or checkout built in, so interest turns into a booking on the spot.', proof: 'A skin clinic now gets 2 in 3 bookings online.', goal: 'People enquire but don’t book' },
   { q: '“Leads get lost in DMs and missed calls.”', fix: 'CRM and follow-up', d: 'Every enquiry lands in one place, with reminders and follow-ups, so nobody falls through the cracks.', goal: 'Leads get lost in DMs and missed calls' },
   { q: '“I’m doing admin at night.”', fix: 'Booking system and back office', d: 'Clients book, reschedule and get reminders without you. You get your evenings back.', proof: '1 in 3 of a clinic’s online bookings came in while it was closed.', goal: 'I’m doing admin at night' },
-  { q: '“Our ads get likes, not sales.”', fix: 'Meta ads and creative', d: 'Ads and creative built to sell, sent to a page built to convert, reported on in sales.', proof: 'An online store doubled its return on ad spend.', goal: 'Our ads get likes, not sales' },
+  { q: '“Our ads get likes, not sales.”', fix: 'Meta ads and creative', d: 'Ads and creative built to sell, sent to a page built to convert, reported on in sales.', proof: 'One online store recorded 635% total sales growth over 12 weeks.', goal: 'Our ads get likes, not sales' },
 ];
 const businesses = [
   { title: 'Aesthetic and skin clinics', copy: 'Fill the gaps in your diary with clients who book online, day or night.', href: '/clinics', link: 'See the clinic system' },
@@ -52,16 +56,16 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
   v?.addEventListener('ended', () => { v.controls = false; v.classList.remove('playing'); v.load(); if (b) b.hidden = false; });
 </script>
 
-<Base title="Websites, Booking Systems & Meta Ads | In Motion Digital" description="What’s costing your business clients? We fix the problems that lose you customers: getting found, turning enquiries into bookings, follow-up, admin and ads that don’t sell." schema={[faqSchema]} noWhatsApp>
+<Base title="Websites, Booking Systems & Meta Ads | In Motion Digital" description="In Motion Digital builds websites, online booking systems, CRMs and marketing that help growing businesses win customers and simplify admin." schema={[faqSchema]} noWhatsApp>
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">For business owners who are tired of losing clients</p>
-        <h1>What’s costing your business <em>clients right now?</em></h1>
-        <p class="lede">Most businesses don’t need more likes. They need people to find them, book them and hear back fast. Tell us where it’s going wrong, and we’ll fix it.</p>
+        <p class="eyebrow">Websites, bookings and marketing for growing businesses</p>
+        <h1>More clients. More bookings. <em>Less admin.</em></h1>
+        <p class="lede">We build websites, booking systems and marketing that help customers find you, choose you and book or buy — without you chasing every enquiry.</p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="/book">Tell me what’s not working</a>
-          <a class="btn btn-ghost" href="#problems">See the problems we fix</a>
+          <a class="btn btn-primary" href="/book">Book a free growth audit</a>
+          <a class="btn btn-ghost" href="#results">See our results</a>
         </div>
       </div>
       <figure class="founder-photo">
@@ -76,6 +80,21 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
       </figure>
     </div>
   </section>
+
+  <section class="band" id="results" aria-labelledby="results-h">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Results</p>
+        <h2 id="results-h">Real businesses. Real numbers.</h2>
+        <p class="muted">Measured in our clients’ own systems. {resultsNote}</p>
+      </div>
+      <div class="results-grid">
+        <ResultCard label={ecommerceCase.label} value={ecommerceCase.headline.value} text={ecommerceCase.headline.text} rows={ecommerceCase.rows} note={ecommerceCase.note} />
+        <ResultCard label={`${clinicCase.label} · ${clinicCase.built}`} value={clinicCase.headline.value} text={`${clinicCase.headline.text} No ads running.`} rows={clinicCase.rows} />
+      </div>
+    </div>
+  </section>
+
 
   <section class="section" id="problems" aria-labelledby="problems-h">
     <div class="wrap">
@@ -106,21 +125,6 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
     </div>
   </section>
 
-  <section class="band" id="results" aria-labelledby="results-h">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">Results</p>
-        <h2 id="results-h">Real businesses. Real numbers.</h2>
-        <p class="muted">Measured in our clients’ own systems. {resultsNote}</p>
-      </div>
-      <div class="results-grid">
-        <ResultCard label={pearlCase.label} value={pearlCase.headline.value} text={pearlCase.headline.text} rows={pearlCase.rows} />
-        <ResultCard label={`${clinicCase.label} · ${clinicCase.built}`} value={clinicCase.headline.value} text={`${clinicCase.headline.text} No ads running.`} rows={clinicCase.rows} />
-      </div>
-    </div>
-  </section>
-
-
   <section class="section alt" id="how" aria-labelledby="how-h">
     <div class="wrap">
       <div class="head">
@@ -133,6 +137,20 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
       </ol>
     </div>
   </section>
+
+  <section class="section portfolio" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Selected work</p><h2 id="work-h">Built around the business, not a template.</h2><p class="muted">Explore real websites and the systems that make them useful.</p></div>
+      <div class="portfolio-grid">{featured.map(p => <ProjectCard p={p} />)}</div>
+      <a class="btn btn-ghost all-work" href="/work">Explore all our work</a>
+    </div>
+  </section>
+  {videoReviews.slice(0,1).map(r => <VideoReview r={r} heading="Hear it from a business owner." />)}
+  <section class="section-tight client-proof"><div class="wrap">
+    <div class="head"><h2>What our clients say.</h2></div>
+    {textReviews.slice(0,1).map(r => <TextReview r={r} />)}
+    <a class="btn btn-ghost all-work" href="/clients">Meet our clients</a>
+  </div></section>
 
   <section class="section" id="services" aria-labelledby="services-h">
     <div class="wrap">
@@ -206,6 +224,11 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
   .play[hidden] { display: none; }
   figcaption { font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
   .muted { color: var(--muted); }
+  .portfolio { border-bottom:1px solid var(--line); }
+  .portfolio-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+  .all-work { margin-top:28px; }
+  .client-proof { background:var(--bg-2); border-block:1px solid var(--line); }
+  @media(max-width:850px) { .portfolio-grid { grid-template-columns:1fr; } }
   .band { background: #050706; border-block: 1px solid var(--line); padding-block: clamp(64px, 9vw, 120px); scroll-margin-top: 68px; }
   .head h2 { font-size: clamp(2.2rem, 1.6rem + 3vw, 4rem); }
   .results-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
