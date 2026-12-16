@@ -14,11 +14,14 @@ interface Props {
   /** Extra JSON-LD objects for this page (e.g. FAQPage). */
   schema?: object[];
   minimal?: boolean;
+  /** With minimal: keep the full footer (ad landing pages that hide the nav). */
+  fullFooter?: boolean;
 }
 const {
   title,
   noWhatsApp = false,
   minimal = false,
+  fullFooter = false,
   schema = [],
   description = 'In Motion Digital builds custom websites, booking systems and CRMs, and helps growing businesses get found through SEO, Meta ads and social media.',
 } = Astro.props;
@@ -28,7 +31,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const links = [
   { href: '/services', label: 'Services' },
   { href: '/work', label: 'Work' },
-  { href: '/#packages', label: 'Pricing' },
+  { href: '/clinics', label: 'Clinics' },
 ];
 const isActive = (href: string) => path === href || path.startsWith(href + '/');
 const year = new Date().getFullYear();
@@ -102,7 +105,7 @@ const siteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', name:
       <slot />
     </main>
 
-    {minimal ? <footer class="footer minimal-footer">
+    {minimal && !fullFooter ? <footer class="footer minimal-footer">
       <div class="wrap"><a href="/privacy">Privacy policy</a></div>
     </footer> : <footer class="footer">
       <div class="wrap footer-grid">
@@ -113,7 +116,7 @@ const siteSchema = { '@context': 'https://schema.org', '@type': 'WebSite', name:
         </div>
         <div class="foot-links">
           <ul>
-            <li><a href="/#packages">Pricing</a></li>
+            <li><a href="/clinics">Clinics</a></li>
             <li><a href="/services">Services</a></li>
             <li><a href="/work">Work</a></li>
             <li><a href="/#about">About</a></li>

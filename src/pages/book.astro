@@ -93,6 +93,8 @@ const packageIds = [...takeoverPackages.map(({ id }) => id), 'website'];
   };
   const fail = (el, msg) => { $(el).textContent = msg; $(el).hidden = !msg; };
   const form = $('p1');
+  // Prefill from the clinic application (/clinics/apply) or any link that passes these.
+  [['name', 'b-name'], ['business', 'b-biz'], ['email', 'b-email'], ['goal', 'b-goal']].forEach(([k, id]) => { const v = qs.get(k); if (v && $(id) && !$(id).value) $(id).value = v.slice(0, 200); });
   const pkg = qs.get('package');
   const selectedPackage = packageIds.includes(pkg) ? pkg : '';
   const country = state.tz === 'Africa/Johannesburg' ? ['ZA', 'South Africa']
