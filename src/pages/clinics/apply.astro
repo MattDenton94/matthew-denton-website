@@ -170,7 +170,7 @@ const total = questions.length + 2; // clinic name + questions + contact details
       toCrm(fit);
       const book = '/book?' + new URLSearchParams({
         name: val('a-name'), business: val('a-biz'), email: val('a-email'),
-        goal: 'Clinic Growth System', utm_source: qs.get('utm_source') || '', utm_campaign: qs.get('utm_campaign') || '',
+        goal: 'Clinic Growth System', industry: 'Aesthetics & skin', utm_source: qs.get('utm_source') || '', utm_campaign: qs.get('utm_campaign') || '',
       });
       if (fit) {
         track('Lead', { content_name: 'clinic_growth_system', currency: region().currency });

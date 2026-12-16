@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import { contact, BOOKING_API, takeoverPackages } from '../data/site';
 const packageIds = [...takeoverPackages.map(({ id }) => id), 'website'];
+// Same values as INDUSTRIES in the CRM (clinic-crm/src/lib/constants.js), so they match its Industry column and filter.
+const industries = ['Aesthetics & skin', 'Hair & beauty', 'Barbers', 'Fitness', 'Cafés & restaurants', 'Jewellery', 'HVAC', 'Plumbing', 'Roofing', 'Driveways & paving', 'Auto detailing', 'Hardware', 'Car rental', 'Other'];
 ---
 <Base title="Book a free strategy call | In Motion Digital" description="Find out what’s costing you customers in a free 30-minute strategy call with Matt, founder of In Motion Digital." minimal>
   <section class="booking-section">
@@ -30,6 +32,13 @@ const packageIds = [...takeoverPackages.map(({ id }) => id), 'website'];
           <div class="two">
             <div class="field"><label for="b-name">Your name</label><input id="b-name" name="name" autocomplete="name" required /></div>
             <div class="field"><label for="b-biz">Business name</label><input id="b-biz" name="business" autocomplete="organization" required /></div>
+          </div>
+          <div class="field">
+            <label for="b-industry">What industry are you in?</label>
+            <select id="b-industry" name="industry" required>
+              <option value="">Choose one</option>
+              {industries.map((i) => <option value={i}>{i}</option>)}
+            </select>
           </div>
           <div class="field"><label for="b-email">Email</label><input id="b-email" name="email" type="email" autocomplete="email" required /></div>
           <div class="field">
@@ -81,7 +90,7 @@ const packageIds = [...takeoverPackages.map(({ id }) => id), 'website'];
   </section>
 </Base>
 
-<script define:vars={{ API: BOOKING_API, packageIds }}>
+<script define:vars={{ API: BOOKING_API, packageIds, industries }}>
   const $ = (id) => document.getElementById(id);
   const qs = new URLSearchParams(location.search);
   const state = { slots: [], day: '', slot: '', tz: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC', duration: 30 };
@@ -94,6 +103,8 @@ const packageIds = [...takeoverPackages.map(({ id }) => id), 'website'];
   const fail = (el, msg) => { $(el).textContent = msg; $(el).hidden = !msg; };
   const form = $('p1');
   // Prefill from the clinic application (/clinics/apply) or any link that passes these.
+  const ind = qs.get('industry');
+  if (ind && industries.includes(ind)) $('b-industry').value = ind;
   [['name', 'b-name'], ['business', 'b-biz'], ['email', 'b-email'], ['goal', 'b-goal']].forEach(([k, id]) => { const v = qs.get(k); if (v && $(id) && !$(id).value) $(id).value = v.slice(0, 200); });
   const pkg = qs.get('package');
   const selectedPackage = packageIds.includes(pkg) ? pkg : '';
@@ -168,6 +179,7 @@ const packageIds = [...takeoverPackages.map(({ id }) => id), 'website'];
     const fields = new FormData(form);
     if (!String(fields.get('name')).trim()) return fail('e1', 'Add your name.'), $('b-name').focus();
     if (!String(fields.get('business')).trim()) return fail('e1', 'Add your business name.'), $('b-biz').focus();
+    if (!String(fields.get('industry')).trim()) return fail('e1', 'Choose your industry.'), $('b-industry').focus();
     fail('e1', '');
     show('p2', 'time-heading');
     if (!state.slots.length) loadSlots();
@@ -189,7 +201,7 @@ const packageIds = [...takeoverPackages.map(({ id }) => id), 'website'];
     const val = (key) => String(fields.get(key) || '').trim();
     const body = {
       action: 'book', name: val('name'), business: val('business'), email: val('email'), phone: phone(),
-      website: '', country: country[0], country_name: country[1], industry: '',
+      website: '', country: country[0], country_name: country[1], industry: val('industry'),
       needs: [], package: selectedPackage, timeline: '', goal: val('goal'), company_url: val('company_url'),
       call_type: callType(), starts_at: state.slot, timezone: state.tz,
       source: (qs.get('utm_source') || '').toLowerCase() === 'whatsapp' ? 'WhatsApp ad' : /facebook|instagram|meta|fb|ig/i.test(qs.get('utm_source') || '') ? 'Meta ad' : 'Website booking',
