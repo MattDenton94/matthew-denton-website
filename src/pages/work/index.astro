@@ -2,6 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import ResultCard from '../../components/ResultCard.astro';
+import { ecommerceCase, resultsNote } from '../../data/proof';
 import { projects } from '../../data/site';
 const featured = ['adamant-aesthetics','creative-pearls','party-starters'].map(slug => projects.find(p => p.slug === slug)!);
 const other = projects.filter(p => ['nafts','tnt-fitness'].includes(p.slug));
@@ -16,6 +18,17 @@ const archive = projects.filter(p => ['harlan','my-au-pairs'].includes(p.slug));
       <div class="btn-row"><a class="btn btn-primary" href="#featured">Explore our work</a><a class="btn btn-ghost" href="/clients">Hear from our clients</a></div>
     </div>
   </header>
+  <section class="section-tight performance" aria-labelledby="performance-h">
+    <div class="wrap performance-grid">
+      <div class="performance-copy">
+        <p class="eyebrow">Measured results</p>
+        <h2 id="performance-h">Growth beyond the launch.</h2>
+        <p>Real performance recorded in a client's own online store, shown anonymously to protect their privacy.</p>
+        <p class="muted">{resultsNote}</p>
+      </div>
+      <ResultCard label={ecommerceCase.label} value={ecommerceCase.headline.value} text={ecommerceCase.headline.text} rows={ecommerceCase.rows} note={ecommerceCase.note} />
+    </div>
+  </section>
   <section class="section-tight" id="featured" aria-labelledby="featured-h">
     <div class="wrap">
       <div class="head"><h2 id="featured-h">Featured projects</h2><p>Three different businesses. Three solutions built around how they actually operate.</p></div>
@@ -38,6 +51,10 @@ const archive = projects.filter(p => ['harlan','my-au-pairs'].includes(p.slug));
   #featured { scroll-margin-top:75px; }
   .features,.grid { display:grid; gap:24px; }
   .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .performance { background:var(--bg-2); border-bottom:1px solid var(--line); }
+  .performance-grid { display:grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap:clamp(24px, 5vw, 72px); align-items:center; }
+  .performance-copy { display:grid; gap:16px; max-width:42ch; }
+  .performance-copy > p:not(.eyebrow) { color:var(--muted); }
   .archive { border-top:1px solid var(--line); background:var(--bg-2); }
-  @media(max-width:680px) { .grid { grid-template-columns:1fr; } }
+  @media(max-width:680px) { .performance-grid, .grid { grid-template-columns:1fr; } }
 </style>
