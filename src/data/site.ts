@@ -1,68 +1,161 @@
+export const agencyName = 'In Motion Digital';
+
 export const contact = {
   name: 'Matthew Denton',
-  email: 'mattdenton94@gmail.com',
+  email: 'matt@inmotiondigital.agency',
   whatsappDisplay: '+27 60 802 6755',
   whatsappNumber: '27608026755',
-  linkedin: 'https://www.linkedin.com/in/matthew-denton94',
+  city: 'Cape Town',
+  region: 'Western Cape',
+  country: 'ZA',
+  countryName: 'South Africa',
 };
 
-export const wa = (text = "Hi Matt, I'd like to chat about a project for my business.") =>
+/* ---------- Tracking ----------
+   Paste the IDs in and redeploy. Each tag only loads once its ID is filled in.
+   GA_ID: the Google tag ID from Google Analytics (Admin > Data streams > View tag instructions),
+   either a 'GTM-' container tag or a 'G-' measurement ID.
+   META_PIXEL_ID: the number from Meta Events Manager, e.g. '123456789012345'. */
+export const GA_ID = 'GTM-M8Z9Q44C';
+export const META_PIXEL_ID = '1028847063594072';
+
+/* ---------- Social profiles ----------
+   Add full profile URLs. They show in the footer and tell Google these accounts are yours. */
+export const socials: { label: string; url: string }[] = [
+  { label: 'Instagram', url: 'https://www.instagram.com/in_motion_digital/' },
+  { label: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61595615517635' },
+  // { label: 'LinkedIn', url: 'https://www.linkedin.com/company/...' },
+];
+
+/* Form submissions also land in the CRM as leads (Supabase function "lead-intake"). */
+export const CRM_INTAKE = 'https://qnabommmawrfnpiekcqz.supabase.co/functions/v1/lead-intake';
+/* Discovery call bookings on /book: free times, booking, cancelling (Supabase function "booking"). */
+export const BOOKING_API = 'https://qnabommmawrfnpiekcqz.supabase.co/functions/v1/booking';
+
+export const wa = (text = "Hi In Motion Digital, I'd like to chat about a project for my business.") =>
   `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(text)}`;
 
 export const projectMsg =
-  "Hi Matt, I'd like a quote.\n\nBusiness name:\nWhat I need:\nWebsite or Instagram:";
+  "Hi In Motion Digital, I'd like a quote.\n\nBusiness name:\nWhat I need:\nWebsite or Instagram:";
 
-/* ---------- What I build ---------- */
+/* ---------- What we build ---------- */
 export type Service = { slug: string; icon: string; title: string; line: string; items: string[] };
 
 export const services: Service[] = [
-  { slug: 'websites', icon: 'browser', title: 'Custom websites', line: 'Hand-coded, fast and built to turn visitors into enquiries. No templates that look like everyone else.', items: ['Designed around your brand', 'Fast on every phone', 'Easy for you to update'] },
-  { slug: 'booking', icon: 'calendar', title: 'Booking systems', line: 'Clients book and pay on your own site, at any hour, without phoning or messaging first.', items: ['Your services and prices', 'Live availability', 'Automatic confirmations'] },
-  { slug: 'crm', icon: 'users', title: 'CRMs', line: 'Every lead, client and conversation in one place, with reminders so nobody gets forgotten.', items: ['Pipeline you can drag', 'Follow-up reminders', 'Built for your team'] },
-  { slug: 'back-office', icon: 'grid', title: 'Back offices and dashboards', line: 'The admin side of your business, finally in one system instead of ten spreadsheets.', items: ['Orders, stock and staff', 'Reports at a glance', 'Logins for your team'] },
-  { slug: 'stores', icon: 'bag', title: 'Online stores', line: 'Shopify and custom shops that look premium and make checking out effortless.', items: ['Shopify or custom', 'Bundles and gift flows', 'Payments set up'] },
-  { slug: 'branding', icon: 'pen', title: 'Logos and branding', line: 'A logo, colours and type that make a small business look established from day one.', items: ['Logo and variations', 'Colours and fonts', 'Social and print files'] },
-  { slug: 'ads', icon: 'target', title: 'Meta ads', line: 'Facebook and Instagram campaigns measured on enquiries and sales, not likes.', items: ['Campaign setup', 'Pixel and tracking', 'Monthly results'] },
-  { slug: 'creative', icon: 'play', title: 'Ad creative and UGC', line: 'Scroll-stopping images and short videos that feel real, made for your ads and socials.', items: ['Scripts and hooks', 'Edited video cuts', 'Fresh creative monthly'] },
+  { slug: 'websites', icon: 'browser', title: 'Custom websites', line: 'Hand-coded around your brand, fast on every phone, and built with one job: turning visitors into enquiries.', items: ['Designed around your brand', 'Fast on every device', 'Easy for you to update'] },
+  { slug: 'booking', icon: 'calendar', title: 'Booking systems', line: 'Customers pick a service and a time on your own site, day or night, without a phone call or a back-and-forth.', items: ['Your services and prices', 'Live availability', 'Automatic confirmations'] },
+  { slug: 'crm', icon: 'users', title: 'CRMs', line: 'Every lead, customer and conversation in one place, with follow-up reminders so no enquiry goes cold.', items: ['Drag-and-drop pipeline', 'Follow-up reminders', 'Logins for your team'] },
+  { slug: 'seo', icon: 'search', title: 'SEO', line: 'Help customers find your business in Google Search and Maps.', items: ['Technical audit and fixes', 'Service page optimisation', 'Local search and reporting'] },
+  { slug: 'ads', icon: 'target', title: 'Meta ads', line: 'Facebook and Instagram campaigns judged on enquiries, bookings and sales. Never on likes.', items: ['Strategy and setup', 'Pixel and tracking', 'Monthly results report'] },
+  { slug: 'social', icon: 'spark', title: 'Social media management', line: 'Content planned, written and published for you, so your channels stay active and on-brand every week.', items: ['Monthly content plan', 'Posts and captions', 'Scheduling and publishing'] },
 ];
+export const extraServices = ['Back offices and dashboards', 'Online stores', 'Logos and branding', 'Ad creative and UGC'];
+
+export const takeoverPackages = [
+  { id: 'full', name: 'Full Digital Takeover', shortName: 'Full Takeover', price: '$1,500', description: 'All six services, including SEO. We build and run them together.' },
+  { id: 'custom', name: 'Custom Digital Takeover', shortName: 'Custom Takeover', price: '$750', description: 'Choose any three of the six services. SEO can be one of your three.' },
+];
+export const takeoverTerms = 'Three-month minimum, then month to month with 30 days\u2019 notice. Leaving before three months carries an early exit fee of one month\u2019s package fee. Your ad budget is paid directly to Meta and is not included in the package price.';
+export const ownershipTerms = 'Your domain, content, customer data and ad accounts are always in your name. After your first three months, the website and systems we built are yours outright, with no transfer fee.';
+export const oneOffNote = 'Just need a website? One-off builds start from $1,500.';
 
 /* ---------- How a project runs ---------- */
 export const process = [
-  { t: 'Chat', d: 'A quick call or WhatsApp about your business, what is slowing you down and what you want to build.' },
-  { t: 'Plan and quote', d: 'A clear scope and a fixed price in writing, so you know exactly what you are getting before anything starts.' },
-  { t: 'Build', d: 'I design and build it, and you see progress along the way. Two rounds of changes are included.' },
-  { t: 'Launch and grow', d: 'It goes live, I show you how to use it, and I stay on to support it, add features and run your ads.' },
+  { t: 'Discovery call', d: 'A short call about your business, what is holding it back and what success looks like for you.' },
+  { t: 'Scope in writing', d: 'You get the scope, price and timeline in writing before any work begins. No surprises.' },
+  { t: 'Build', d: 'We design and build it, and you see progress throughout. Two rounds of revisions are included.' },
+  { t: 'Launch and grow', d: 'We launch, train your team, then keep improving it, supporting it and running your ads.' },
 ];
 
 /* ---------- Clients ---------- */
 export type Client = { name: string; industry: string; logo: string; bg: string; wide?: boolean; mark?: string; fallback?: string; url?: string };
 export const clients: Client[] = [
-  { name: 'TNT Fitness', industry: 'Fitness', logo: '/clients/tnt.webp', bg: '#121110', wide: true, url: 'https://tnt-fitness-ojru0r8zs-matt-517e.vercel.app' },
+  { name: 'TNT Fitness', industry: 'Fitness', logo: '/clients/tnt.webp', bg: '#121110', wide: true },
   { name: 'Party Starters', industry: 'Events and party hire', logo: '/clients/party-starters.webp', bg: '#ffffff', url: 'https://www.partystarters.co.za' },
   { name: 'Nautical Aerial & Fitness', industry: 'Fitness', logo: '/clients/nautical.webp', bg: '#2a4560', url: 'https://www.nafts.co.za' },
   { name: 'Adamant Aesthetics', industry: 'Skin and laser clinic', logo: '/clients/adamant.webp', bg: '#faf6f2', wide: true, url: 'https://www.adamantaesthetics.co.za' },
-  { name: 'Harlan', industry: 'Jewellery', logo: '/clients/harlan.webp', bg: '#fbf7f2', wide: true, url: 'https://harlan.co.za' },
-  { name: 'My Au Pairs', industry: 'Childcare agency', logo: '/clients/my-au-pairs.svg', bg: '#eef3f7', mark: 'My Au Pairs', url: 'https://myaupairs.myaupairs.workers.dev' },
+  { name: 'Harlan', industry: 'Jewellery', logo: '/clients/harlan.webp', bg: '#fbf7f2', wide: true },
+  { name: 'My Au Pairs', industry: 'Childcare agency', logo: '/clients/my-au-pairs.svg', bg: '#eef3f7', mark: 'My Au Pairs' },
   { name: 'Creative Pearls', industry: 'Handmade jewellery', logo: '/clients/creative-pearls.webp', bg: '#ffffff', url: 'https://creativepearls.co.za' },
 ];
 
-/* ---------- Numbers (keep these real) ---------- */
-export const stats = [
-  { value: 6, prefix: '', suffix: '', label: 'Active clients right now' },
-  { value: 30, prefix: 'R', suffix: 'k+', label: 'In client sales generated' },
-  { value: 7, prefix: '', suffix: '', label: 'Brands built and grown' },
-  { value: 5, prefix: '', suffix: '', label: 'Industries served' },
+/* ---------- Numbers (keep these real) ----------
+   roas: fill in value once total client ad spend is confirmed (client sales / ad spend).
+   A stat with value 0 is hidden. */
+export const stats: { value: number; decimals?: number; prefix: string; suffix: string; label: string; note?: string }[] = [
+  { value: 0, decimals: 1, prefix: '', suffix: 'x', label: 'Average return on client ad spend' },
+  { value: 100, prefix: '', suffix: '%', label: 'Custom-coded. Zero templates.' },
+  { value: 4, prefix: '2–', suffix: '', label: 'Weeks from deposit to a live website' },
+  { value: 24, prefix: '<', suffix: 'h', label: 'To your written plan and quote' },
 ];
 
 /* ---------- Work ---------- */
 export type Shot = { src: string; alt: string; kind: 'phone' | 'post' | 'desktop'; caption: string };
 export type Result = { value: string; label: string };
 
+/* A client's own review. Only add real reviews, in the client's words; trim, never reword. */
+export type VideoReview = {
+  name: string;
+  role: string;
+  business: string;
+  projectSlug?: string;
+  video: string;
+  poster: string;
+  captions: string;
+  width: number;
+  height: number;
+  /** ISO date the client recorded or sent it. */
+  date: string;
+  duration: string; // ISO 8601, e.g. PT1M55S
+  quote: string;
+  transcript: string;
+};
+
+export const videoReviews: VideoReview[] = [
+  {
+    name: 'Kerry-Ann',
+    role: 'Owner',
+    business: 'Adamant Aesthetics',
+    projectSlug: 'adamant-aesthetics',
+    video: '/reviews/adamant-review.mp4',
+    poster: '/reviews/adamant-review-poster.jpg',
+    captions: '/reviews/adamant-review.vtt',
+    width: 478,
+    height: 850,
+    date: '2026-12-06',
+    duration: 'PT1M55S',
+    quote:
+      'Matt just blew me away because he was so kind and on it and consistent. It was a breath of fresh air to deal with a service provider who is genuine. He was accommodating. He was professional. I can highly, highly recommend him.',
+    transcript:
+      'OK, just a quick shout out between clients. So Matt Denton from In Motion Digital redid my business\'s website and integrated an online booking system. So basically, I just wanted to give my website and the business a facelift, if you want to call it that, and make it easier for clients to get onto the booking site, find exactly what it is they need, what they\'re looking for, and just make it seamless for them in terms of booking. And Matt just blew me away because he was so kind and on it and consistent. And yeah, he was just very human. And this year, I\'ve been through, like I have been scammed in business, like it\'s been a rough year. And it was so nice and refreshing. It was a breath of fresh air to deal with someone in a service industry or deal with a service provider who is genuine, genuine kind. He was accommodating. He was professional. So I can highly, highly recommend him. And I\'m loving my new website, my booking system. So yeah, if you guys need a referral for a web developer, then let me know. I\'m happy to vouch for Matt. And I\'ll share his details as well, along with this reel because also times are tough. We\'re, you know, the economy is, we\'re struggling here. So if we can support some small businesses, like that\'s changing our lives, you know, as opposed to supporting the big corporations. And yes, maybe AI can do some of the stuff, but it all ends up looking the same, doesn\'t it? So, okay, that\'s a really long shout out. Hey Matt, good job. Five stars.',
+  },
+];
+
+/* Written reviews, cleaned of filler words only. Never change what the client meant. */
+export type TextReview = { name: string; role: string; business: string; projectSlug?: string; initials: string; photo?: string; paragraphs: string[] };
+
+export const textReviews: TextReview[] = [
+  {
+    name: 'Riana Smith',
+    role: 'Owner',
+    business: 'Creative Pearls',
+    projectSlug: 'creative-pearls',
+    initials: 'RS',
+    photo: '/reviews/riana.webp',
+    paragraphs: [
+      'I can really recommend Matt. He is excellent at what he does and takes pride in his work.',
+      'Since he took over my website, things have really changed, and I get a lot of compliments from my old and existing clients.',
+      "I'm not tech savvy, so anything I ask him, he can sort out. Matt spends time on your website. He is in constant contact with you, suggesting things to change and try. And my sales have increased since he took over.",
+      "He's very nice to work with. I hope you make use of him.",
+    ],
+  },
+];
+
 export type Project = {
   slug: string;
   name: string;
   kind: string;
-  tag: 'My own brand' | 'Client' | 'Ongoing client' | 'New client';
+  tag: 'Our own brand' | 'Client' | 'Ongoing client' | 'New client';
   year: string;
   summary: string;
   lesson: string;
@@ -83,19 +176,16 @@ export const projects: Project[] = [
     slug: 'harlan',
     name: 'Harlan',
     kind: 'Jewellery gift brand',
-    tag: 'My own brand',
+    tag: 'Our own brand',
     year: '2026',
     summary:
-      'My own brand. A guided build-your-box experience where the customer picks three pieces, a box, a note and a delivery date. I run the site, the offer and the Meta ads with my own money.',
-    lesson: 'Every ad tactic I recommend has been tested on my own budget first.',
+      'Our in-house brand. A guided build-your-box experience where the customer picks three pieces, a box, a note and a delivery date. We run the site, the offer and the Meta ads with our own budget.',
+    lesson: 'Every ad tactic we recommend has been tested on our own budget first.',
     services: ['Shopify', 'Guided booking flow', 'Meta ads', 'Creative'],
-    url: 'https://harlan.co.za',
-    urlLabel: 'harlan.co.za',
     tone: 'harlan',
     shots: [
-      { src: '/work/harlan-home.webp', alt: 'Harlan homepage on a phone: "The gift she\'ll never take off." with a Build Her Box button', kind: 'phone', caption: 'One promise, one button. The visitor knows exactly what to do next.' },
-      { src: '/work/harlan-builder.webp', alt: 'Harlan gift builder step one: Choose her 3 pieces, with filters and product cards', kind: 'phone', caption: 'A guided, step-by-step flow. The same thinking makes any booking feel easy.' },
-      { src: '/work/harlan-occasions.webp', alt: 'Harlan Shop by Occasion section with cards for her birthday, anniversary, for Mom and more', kind: 'phone', caption: 'Shop by occasion. People see their own reason for buying before they see a product.' },
+      { src: '/work/harlan-shop.webp', alt: 'Harlan shop on a phone: product cards for the Layered Necklace Set, Triple Knot Bracelet and resin necklaces, each with its price and an Add to Cart button', kind: 'phone', caption: 'Large photos, clear prices and one button per piece, so buying takes a single tap.' },
+      { src: '/work/harlan-reviews.webp', alt: 'Harlan reviews section on a phone: "Loved across South Africa", rated 4.9 from 24 reviews, with verified buyer reviews', kind: 'phone', caption: 'Verified reviews up front. A 4.9 rating does the convincing before the customer has to ask.' },
     ],
     results: [],
     brief:
@@ -103,23 +193,23 @@ export const projects: Project[] = [
     built: [
       { title: 'A guided flow instead of a catalogue', body: 'Pick three pieces, choose the box, add a note, choose delivery speed and a date. Each step asks one question, so nobody gets stuck choosing.' },
       { title: 'Organised around the customer\'s reason', body: 'Birthday, anniversary, for Mom, just because. Visitors start from their own situation, not a product list.' },
-      { title: 'Ads I pay for myself', body: 'Meta campaigns, creative and offers tested on my own money and measured on purchases, not reach.' },
+      { title: 'Ads on our own budget', body: 'Meta campaigns, creative and offers tested with our own money and measured on purchases, not reach.' },
     ],
     facts: [
       { label: 'Platform', value: 'Shopify' },
       { label: 'Flow', value: '6 guided steps' },
       { label: 'Traffic', value: 'Meta ads' },
-      { label: 'Run by', value: 'Me' },
+      { label: 'Run by', value: 'In Motion Digital' },
     ],
   },
   {
     slug: 'party-starters',
     name: 'Party Starters',
-    kind: 'Party hire, Cape Town',
+    kind: 'Party and event hire',
     tag: 'Client',
     year: '2026',
     summary:
-      'A custom website and full back office for a Cape Town party hire company. Customers build a party list and request a quote, and the team runs services, prices, photos and quote requests from their own admin portal.',
+      'A custom website and full back office for a party hire company. Customers build a party list and request a quote, and the team runs services, prices, photos and quote requests from their own admin portal.',
     lesson: 'A website the owner runs herself, with every quote landing on her phone.',
     services: ['Custom website', 'Back office', 'Quote system', 'Google reviews', 'SEO'],
     url: 'https://www.partystarters.co.za',
@@ -150,7 +240,7 @@ export const projects: Project[] = [
   {
     slug: 'adamant-aesthetics',
     name: 'Adamant Aesthetics',
-    kind: 'Skin and laser clinic, Brackenfell',
+    kind: 'Skin and laser clinic',
     tag: 'Client',
     year: '2026',
     summary:
@@ -185,16 +275,14 @@ export const projects: Project[] = [
   {
     slug: 'my-au-pairs',
     name: 'My Au Pairs & Nannies',
-    kind: 'Childcare agency, South Africa',
+    kind: 'Childcare agency',
     tag: 'Client',
     year: '2026',
     summary:
-      'A platform that connects South African families with verified au pairs and nannies. Caregivers create profiles, every check is shown with the date it was completed, and families browse for free and buy a Search Pass when they are ready to make contact.',
+      'A platform that connects families with verified au pairs and nannies. Caregivers create profiles, every check is shown with the date it was completed, and families browse for free and buy a Search Pass when they are ready to make contact.',
     lesson: 'Trust you can see, and a business model built in.',
     services: ['Web app', 'Accounts and profiles', 'Online payments', 'Back office'],
-    url: 'https://myaupairs.myaupairs.workers.dev',
-    urlLabel: 'View the site',
-    tone: 'aupairs',
+        tone: 'aupairs',
     shots: [
       { src: '/work/map-home.webp', alt: 'My Au Pairs and Nannies homepage on a phone: "Exceptional childcare starts with exceptional people."', kind: 'phone', caption: 'A clear promise for families, with separate paths for au pairs and nannies.' },
       { src: '/work/map-verified.webp', alt: 'Verified badge section listing ID verified, First Aid certificate, background cleared and references confirmed', kind: 'phone', caption: 'One Verified badge, with every check listed and dated on each profile.' },
@@ -224,15 +312,16 @@ export const projects: Project[] = [
     tag: 'Ongoing client',
     year: '2026',
     summary:
-      'Twenty years of handmade pearl jewellery from one maker\'s studio. I refresh the site and brand pieces and run their Meta ads.',
+      'Twenty years of handmade pearl jewellery from one maker\'s studio. We refreshed the site and brand pieces and run their Meta ads.',
     lesson: 'Beauty-led, product-first ads that sell without the owner on camera.',
     services: ['Shopify', 'Brand', 'Meta ads'],
     url: 'https://creativepearls.co.za',
     urlLabel: 'creativepearls.co.za',
     tone: 'pearls',
     shots: [
-      { src: '/work/pearls-home.webp', alt: 'Creative Pearls homepage on a phone: "20 Years. One Pair of Hands."', kind: 'phone', caption: 'Twenty years of craft in one line, then straight into the shop.' },
-      { src: '/work/pearls-about.webp', alt: 'Creative Pearls story section with a quote from the founder', kind: 'phone', caption: 'The maker\'s story in her own words, without needing her on camera.' },
+      { src: '/work/pearls-hero.webp', alt: 'Creative Pearls homepage on a phone: a baroque pearl necklace and the headline "Freshwater pearls. Made to be noticed."', kind: 'phone', caption: 'One striking piece and one line. The pearls do the selling from the first screen.' },
+      { src: '/work/pearls-newin.webp', alt: 'Creative Pearls "Just landed" section on a phone with pearl earrings and necklaces, prices and sold-out labels', kind: 'phone', caption: 'New pieces up front, with prices and stock on every card so shoppers know what is left.' },
+      { src: '/work/pearls-maker.webp', alt: 'Creative Pearls "Meet the maker" section on a phone: Riana at her pearl stand, with "20 years. One pair of hands."', kind: 'phone', caption: 'The maker front and centre. Twenty years of craft, and the person who answers your WhatsApp.' },
     ],
     results: [],
     brief:
@@ -252,14 +341,12 @@ export const projects: Project[] = [
     slug: 'tnt-fitness',
     name: 'TNT Fitness',
     kind: 'Boxing, strength and self-defence',
-    tag: 'Ongoing client',
+    tag: 'Client',
     year: '2026',
     summary:
       'A full rebuild for a training studio. Real members, real results and real coaches, built to turn a scroll into a booked first session.',
     lesson: 'Proof from real clients, and booking one tap away on every screen.',
     services: ['Website', 'Copywriting'],
-    url: 'https://tnt-fitness-ojru0r8zs-matt-517e.vercel.app',
-    urlLabel: 'View the site',
     tone: 'tnt',
     shots: [
       { src: '/work/tnt-home.webp', alt: 'TNT Fitness homepage on a phone: members boxing outdoors, headline "You won\'t leave the same." and a booking button', kind: 'phone', caption: 'Real members, one line that sticks, and booking one tap away.' },
@@ -285,7 +372,7 @@ export const projects: Project[] = [
     slug: 'nafts',
     name: 'Nautical Aerial & Fitness',
     kind: 'Aerial and fitness studio',
-    tag: 'Ongoing client',
+    tag: 'Client',
     year: '2026',
     summary:
       'An editorial site built around real photography, with a specialty for every kind of client, so a serious studio stops looking like a hobby class.',
@@ -317,27 +404,31 @@ export const projects: Project[] = [
 
 export const faqs = [
   {
-    q: 'Do you only work with certain industries?',
-    a: 'No. I work with businesses of every kind: fitness studios, event and party hire, childcare agencies, jewellery brands, beauty and skin clinics and more. If you have customers to win and admin to simplify, I can help.',
+    q: 'Do you specialise in one industry?',
+    a: 'No. We work with service businesses, clinics, retailers, event companies, agencies and more. If you have customers to win and admin to simplify, we can help.',
   },
   {
     q: 'Why custom-built instead of a template?',
-    a: 'Templates make you bend your business to fit them, and they look like everyone else. I build around how you actually work, so it does exactly what you need, loads fast and looks like your brand, not a theme.',
+    a: 'Templates make you bend your business to fit them, and they look like everyone else. We build around how you actually work, so it does exactly what you need, loads fast and looks like your brand, not a theme.',
   },
   {
-    q: 'Do I have to take everything?',
-    a: 'No. Some clients start with a logo or a website, others with a booking system or ads. Start with what will make the biggest difference now and add the rest when you are ready.',
+    q: 'What does it cost?',
+    a: 'Full Digital Takeover includes all six services for $1,500 a month. Custom Digital Takeover lets you choose three, including SEO if you want it, for $750 a month. One-off websites start from $1,500.',
+  },
+  {
+    q: 'Is there a contract or minimum term?',
+    a: takeoverTerms,
+  },
+  {
+    q: 'Who owns the website?',
+    a: ownershipTerms + ' One-off builds are yours outright once paid.',
   },
   {
     q: 'How long does a project take?',
-    a: 'Most websites take two to four weeks once I have your content. Systems like CRMs and back offices depend on what they need to do. You get a timeline with your quote.',
+    a: 'Most websites go live two to four weeks after we have your content. Systems like CRMs and back offices depend on what they need to do, and your timeline is in your proposal.',
   },
   {
-    q: 'How much does it cost?',
-    a: 'Every business is different, so every project gets a fixed quote after a short chat. You see the scope and the price in writing before anything starts, with a 50% deposit to begin.',
-  },
-  {
-    q: 'Where are you based?',
-    a: 'Cape Town, South Africa, and I work with businesses anywhere. Everything runs over WhatsApp, calls and email, and you deal with me directly from start to finish.',
+    q: 'Where is your team based?',
+    a: 'We work remotely with businesses in the United States, the United Kingdom and South Africa. Calls are booked in your time zone, and you always have a direct line to the founder.',
   },
 ];

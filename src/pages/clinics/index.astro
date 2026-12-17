@@ -1,0 +1,135 @@
+---
+// Landing page for aesthetic and skin clinics. Meta ads for clinics send people here.
+import Base from '../../layouts/Base.astro';
+import ResultCard from '../../components/ResultCard.astro';
+import { clinicCase, resultsNote } from '../../data/proof';
+
+const pains = [
+  { t: 'Midweek gaps', d: 'Your diary is full on Saturdays and empty on Tuesdays.' },
+  { t: 'Lost enquiries', d: 'DMs and missed calls after hours that never become bookings.' },
+  { t: 'Admin at night', d: 'You treat clients all day, then answer messages until 10pm.' },
+  { t: 'Burned before', d: 'An agency got you likes. Not one extra client in the chair.' },
+];
+const steps = [
+  { t: 'Ads to people near your clinic', d: 'Meta ads for the treatments you most want to fill, shown to people nearby.', fix: 'Relying on referrals and boosted posts.' },
+  { t: 'Booking that never sleeps', d: 'A clinic website where clients pick a treatment and book a slot, 24/7.', fix: 'Back-and-forth messages to find a time.' },
+  { t: 'A back office that follows up', d: 'Reminders, client records and follow-ups in one place you own.', fix: 'No-shows and clients who never rebook.' },
+];
+---
+<Base title="More Booked Clients for Aesthetic Clinics | In Motion Digital" description="A clinic website that takes bookings 24/7, and Meta ads that send new clients straight to it. Live in 21 days, or your first month is free." minimal noWhatsApp>
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <p class="eyebrow">For aesthetic clinics, skin clinics and med spas</p>
+      <h1>How many bookings are you missing after hours?</h1>
+      <p class="lede">Clients message after hours and never hear back. We build your clinic a website that takes bookings 24/7, and run Meta ads that send new clients straight to it.</p>
+      <p class="claim">One skin clinic now gets 2 in 3 bookings online, without a single call or message.</p>
+      <a class="btn btn-primary big" href="/clinics/apply">See if we’re a fit</a>
+      <p class="small">8 quick questions. Then pick a time for a free 30-minute call.</p>
+    </div>
+  </section>
+
+  <section class="section alt" aria-labelledby="pain-h">
+    <div class="wrap">
+      <h2 id="pain-h" class="sec-h">Sound familiar?</h2>
+      <ul class="pains">
+        {pains.map((p) => <li><h3>{p.t}</h3><p>{p.d}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="case-h">
+    <div class="wrap case-grid">
+      <div class="case-copy">
+        <p class="eyebrow">{clinicCase.label} · first 5 weeks</p>
+        <h2 id="case-h"><span class="big-num num">{clinicCase.afterHours.value}</span> {clinicCase.afterHours.text}</h2>
+        <blockquote>
+          <p>“{clinicCase.quote}”</p>
+          <footer>{clinicCase.quoteBy}</footer>
+        </blockquote>
+      </div>
+      <ResultCard label={clinicCase.built} value={clinicCase.headline.value} text={clinicCase.headline.text} rows={clinicCase.clinicRows} note={`Website and booking system only, no ads running. ${resultsNote}`} />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="sys-h">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">What we do</p>
+        <h2 id="sys-h">The Clinic Growth System</h2>
+        <p class="muted">Live in 21 days. Built around new clients who actually walk through your door.</p>
+      </div>
+      <ol class="system">
+        {steps.map((s) => <li><h3>{s.t}</h3><p>{s.d}</p><p class="fix">Fixes: {s.fix}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap promise-grid">
+      <div class="promise">
+        <p class="eyebrow">Our promise</p>
+        <h3>Live in 21 days, or your first month is free.</h3>
+        <p>The clock starts once we have your treatments, prices, photos and access to your accounts.</p>
+      </div>
+      <div class="fit">
+        <p class="eyebrow muted-eb">Who it’s for</p>
+        <h3>Owner-run clinics with open slots to fill.</h3>
+        <p>Best fit: one location, owner-run, with at least 10 free appointment slots a week and a budget for ads.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-h">
+    <div class="wrap cta-inner">
+      <h2 id="cta-h">Ready to stop answering bookings at 10pm?</h2>
+      <p>Answer 8 quick questions to see if the Clinic Growth System fits your clinic. Then pick a time for a free call.</p>
+      <a class="btn" href="/clinics/apply">See if we’re a fit</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-block: clamp(48px, 8vw, 104px); }
+  .hero-inner { display: grid; justify-items: center; text-align: center; gap: 22px; max-width: 900px; }
+  h1 { font-size: clamp(2.7rem, 6vw, 5.2rem); line-height: .98; letter-spacing: -.055em; }
+  .lede { max-width: 46ch; }
+  .claim { color: var(--accent); font-weight: 650; }
+  .big { padding: 18px 30px; font-size: 1.08rem; }
+  .small { font-size: .92rem; color: var(--muted); }
+  .muted { color: var(--muted); }
+  .alt { background: var(--bg-2); border-block: 1px solid var(--line); }
+  .sec-h { font-size: var(--step-3); margin-bottom: clamp(24px, 4vw, 40px); }
+  .head h2 { font-size: clamp(2.2rem, 1.6rem + 3vw, 4rem); }
+  .pains, .system { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+  .pains { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pains li { display: grid; align-content: start; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .pains h3 { font-size: var(--step-1); }
+  .pains p, .system p, .promise p, .fit p { color: var(--muted); }
+  .band { background: #050706; border-block: 1px solid var(--line); padding-block: clamp(64px, 9vw, 120px); }
+  .case-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .case-copy { display: grid; gap: 24px; }
+  .case-copy h2 { font-size: var(--step-2); line-height: 1.2; font-weight: 600; }
+  .big-num { display: block; font-size: clamp(4.5rem, 10vw, 8rem); line-height: .9; letter-spacing: -.05em; color: var(--accent); font-weight: 700; margin-bottom: 8px; }
+  blockquote { margin: 0; border-left: 0; display: grid; gap: 8px; }
+  blockquote p { font-size: var(--step-1); }
+  blockquote footer { color: var(--muted); font-size: .92rem; }
+  .system { grid-template-columns: repeat(3, minmax(0, 1fr)); counter-reset: s; }
+  .system li { counter-increment: s; display: grid; align-content: start; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(22px, 3vw, 32px); }
+  .system li::before { content: counter(s, decimal-leading-zero); font-family: var(--f-display); font-weight: 700; font-size: 2.6rem; line-height: 1; color: var(--accent); }
+  .system h3 { font-size: var(--step-2); }
+  .system .fix { color: var(--blush-ink); font-size: .92rem; font-weight: 600; }
+  .promise-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .promise, .fit { display: grid; align-content: start; gap: 12px; border-radius: var(--radius); padding: clamp(24px, 3.5vw, 40px); border: 1px solid var(--line); }
+  .promise { background: var(--accent-soft); border-color: rgba(79,209,184,.3); }
+  .fit { background: var(--surface); }
+  .promise h3, .fit h3 { font-size: var(--step-2); }
+  .muted-eb { color: var(--muted); }
+  .cta { background: var(--accent); color: var(--accent-ink); padding-block: clamp(64px, 9vw, 112px); }
+  .cta-inner { display: grid; justify-items: center; text-align: center; gap: 18px; }
+  .cta h2 { font-size: clamp(2.4rem, 1.6rem + 4vw, 4.6rem); }
+  .cta p { max-width: 50ch; }
+  .cta .btn { background: var(--accent-ink); color: var(--ink); }
+  @media (max-width: 960px) { .pains { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 860px) { .case-grid, .system, .promise-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .pains { grid-template-columns: 1fr; } }
+</style>

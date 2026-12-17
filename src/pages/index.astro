@@ -1,556 +1,289 @@
 ---
 import Base from '../layouts/Base.astro';
-import CrmBoard from '../components/CrmBoard.astro';
-import Phone from '../components/Phone.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import CtaBand from '../components/CtaBand.astro';
+import ResultCard from '../components/ResultCard.astro';
 import Icon from '../components/Icon.astro';
-import { services, process, clients, stats, projects, faqs } from '../data/site';
+import { contact, projects, videoReviews, textReviews } from '../data/site';
+import ProjectCard from '../components/ProjectCard.astro';
+import VideoReview from '../components/VideoReview.astro';
+import TextReview from '../components/TextReview.astro';
+const featured = ['adamant-aesthetics','creative-pearls','party-starters'].map(slug => projects.find(p => p.slug === slug)!);
+import { clinicCase, ecommerceCase, resultsNote } from '../data/proof';
 
-const featured = projects.find((p) => p.slug === 'party-starters')!;
-const others = ['adamant-aesthetics', 'my-au-pairs', 'harlan', 'nafts', 'creative-pearls', 'tnt-fitness'].map((slug) => projects.find((p) => p.slug === slug)!).filter(Boolean);
-const words = ['custom websites', 'booking systems', 'CRMs', 'back offices', 'brands and logos', 'Meta ads'];
-const marquee = ['Websites', 'Booking systems', 'CRMs', 'Back offices', 'Online stores', 'Logos', 'Branding', 'Meta ads', 'UGC'];
-const path = [
-  { when: '2016 to 2020', what: 'Advanced Life Support paramedic', why: 'Four years in emergency care taught me to stay calm, think in systems and look after people properly.' },
-  { when: 'Then', what: 'Team lead in AI operations', why: 'Led data and quality teams at Invisible Technologies and FyxerAI. Process, automation and getting the details right.' },
-  { when: 'Along the way', what: 'Café owner', why: 'I have run a business and worked in it on the same day, so I build tools for how small businesses really work.' },
-  { when: 'Now', what: 'Building for businesses', why: 'Websites, systems, brands and ads for clients across five industries, plus my own brand, Harlan.' },
+const problems = [
+  { q: '“Nobody finds us online.”', fix: 'SEO and Meta ads', d: 'We put you in front of people searching for what you do, and people nearby who are ready to buy.', goal: 'Nobody finds us online' },
+  { q: '“People enquire, but they don’t book.”', fix: 'Website and online booking', d: 'A fast site with booking or checkout built in, so interest turns into a booking on the spot.', proof: 'A skin clinic now gets 2 in 3 bookings online.', goal: 'People enquire but don’t book' },
+  { q: '“Leads get lost in DMs and missed calls.”', fix: 'CRM and follow-up', d: 'Every enquiry lands in one place, with reminders and follow-ups, so nobody falls through the cracks.', goal: 'Leads get lost in DMs and missed calls' },
+  { q: '“I’m doing admin at night.”', fix: 'Booking system and back office', d: 'Clients book, reschedule and get reminders without you. You get your evenings back.', proof: '1 in 3 of a clinic’s online bookings came in while it was closed.', goal: 'I’m doing admin at night' },
+  { q: '“Our ads get likes, not sales.”', fix: 'Meta ads and creative', d: 'Ads and creative built to sell, sent to a page built to convert, reported on in sales.', proof: 'One online store recorded 635% total sales growth over 12 weeks.', goal: 'Our ads get likes, not sales' },
 ];
-const values = [
-  { t: 'You deal with me', d: 'No account managers or handovers. The person who builds it is the person who answers your WhatsApp.' },
-  { t: 'Built, not templated', d: 'Every site and system is coded around your business, so it looks like you and works the way you work.' },
-  { t: 'Measured on results', d: 'Enquiries, bookings and sales. Not likes, not reach.' },
-  { t: 'Tested on my own money', d: 'I run my own brands, so the ads and offers I recommend have been tried with my own budget first.' },
+const businesses = [
+  { title: 'Appointment-based businesses', copy: 'Fill the gaps in your diary with customers who book online, day or night.', href: '/services/booking-systems', link: 'Explore booking systems' },
+  { title: 'Fitness studios and gyms', copy: 'Turn trial sign-ups into members, without chasing every lead by hand.', href: '/book?industry=Fitness&goal=Fitness%20studio', link: 'Book a free call' },
+  { title: 'Online stores and brands', copy: 'A store built to sell more per order, and ads that bring in buyers.', href: '/book?goal=Online%20store', link: 'Book a free call' },
 ];
+const system = [
+  { t: 'Get seen by the right people', d: 'Meta ads aimed at people near you who are ready to buy or book.', fix: 'Boosted posts that only bring likes.' },
+  { t: 'Turn visitors into bookings', d: 'A fast website with booking or checkout that works 24/7.', fix: 'Clients who leave before they book.' },
+  { t: 'Never lose an enquiry', d: 'A simple CRM that catches every lead, sends reminders and follows up.', fix: 'DMs and missed calls that go cold.' },
+];
+const services = [
+  { t: 'Meta ads', d: 'Ads, creative and reporting on sales, not likes.', href: '/services/meta-ads' },
+  { t: 'Booking systems', d: 'Online booking and a back office you own.', href: '/services/booking-systems' },
+  { t: 'Websites and Shopify stores', d: 'Built to convert visitors and raise order value.', href: '/services/web-design' },
+  { t: 'SEO', d: 'Show up when locals search for what you do.', href: '/services/seo' },
+  { t: 'Content creation', d: 'Photos, video and ad creative for your brand.', href: '/services/social-media-management' },
+  { t: 'CRM and brand design', d: 'One place for every lead, and a look people remember.', href: '/services/crm-development' },
+];
+const faqs = [
+  { q: 'How is this different from boosting posts?', a: 'Boosting gets likes. We send people to a page built to book or buy, and we track every client back to the ad that brought them.' },
+  { q: 'Am I locked in?', a: 'Monthly services have a 3-month minimum, so there is time to see results. Website and booking builds are one-off, and you own what we build.' },
+  { q: 'What if my problem isn’t on the list?', a: 'Tell us anyway on the call. If it’s not something we fix, we’ll say so and point you to someone who can.' },
+  { q: 'Do you work with businesses outside your area?', a: 'Yes. We work with businesses wherever they are, over video calls and email.' },
+];
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 ---
-<Base title="Matthew Denton | Custom websites, systems, branding and Meta ads">
-  <!-- HERO -->
+<script>
+  const v = document.getElementById('intro') as HTMLVideoElement | null;
+  const b = document.getElementById('play');
+  b?.addEventListener('click', () => {
+    if (!v) return;
+    v.controls = true;
+    v.classList.add('playing');
+    v.play();
+    b.hidden = true;
+    try { (window as any).fbq?.('trackCustom', 'IntroVideoPlay'); } catch (e) {}
+  });
+  v?.addEventListener('ended', () => { v.controls = false; v.classList.remove('playing'); v.load(); if (b) b.hidden = false; });
+</script>
+
+<Base title="Websites, Booking Systems & Meta Ads | In Motion Digital" description="In Motion Digital builds websites, online booking systems, CRMs and marketing that help growing businesses win customers and simplify admin." schema={[faqSchema]} noWhatsApp>
   <section class="hero">
-    <div class="hero-bg" aria-hidden="true">
-      <span class="orb o1"></span><span class="orb o2"></span><span class="grid-lines"></span>
-    </div>
-    <div class="wrap hero-inner">
-      <p class="avail" data-h="1"><span class="pulse"></span>Taking on new projects</p>
-      <h1 class="h-title">
-        <span class="ln" data-h="2"><span>I build</span></span>
-        <span class="ln rot-ln" data-h="3">
-          <span class="rot" aria-live="off">
-            {words.map((w, i) => <span class={`w ${i === 0 ? 'on' : ''}`}>{w}</span>)}
-          </span>
-          <span class="sr-only">custom websites, booking systems, CRMs, back offices, brands and Meta ads</span>
-        </span>
-        <span class="ln" data-h="4"><span>that grow your business.</span></span>
-      </h1>
-      <div class="hero-foot" data-h="5">
-        <p class="lede">One person, start to finish. Design, code, branding and ads, built around how your business actually works, so you look the part and your enquiries turn into paying customers.</p>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Websites, bookings and marketing for growing businesses</p>
+        <h1>More clients. More bookings. <em>Less admin.</em></h1>
+        <p class="lede">We build websites, booking systems and marketing that help customers find you, choose you and book or buy, without you chasing every enquiry.</p>
         <div class="btn-row">
-          <a class="btn btn-primary btn-big magnet" href="/contact">Start a project <Icon name="arrow" /></a>
-          <a class="btn btn-ghost btn-big" href="/work">See my work</a>
+          <a class="btn btn-primary" href="/book">Book a free growth audit</a>
+          <a class="btn btn-ghost" href="#results">See our results</a>
         </div>
       </div>
-    </div>
-    <div class="ticker" aria-hidden="true">
-      <div class="tk-track">{[...marquee, ...marquee].map((m) => <span>{m}<i>✦</i></span>)}</div>
-      <div class="tk-track">{[...marquee, ...marquee].map((m) => <span>{m}<i>✦</i></span>)}</div>
+      <figure class="founder-photo">
+        <div class="intro-video" id="intro-video">
+          <video id="intro" src="/video/founder-intro.mp4" poster="/matt.webp" preload="none" playsinline aria-label="A 1-minute intro from Matt Denton, founder of In Motion Digital"></video>
+          <button type="button" class="play" id="play" aria-label="Play the 1-minute intro from Matt">
+            <span class="play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+            <span>Watch the 1-minute intro</span>
+          </button>
+        </div>
+        <figcaption>Matt Denton · Founder</figcaption>
+      </figure>
     </div>
   </section>
 
-  <!-- CLIENTS -->
-  <section class="section clients" aria-labelledby="clients-h">
+  <section class="band" id="results" aria-labelledby="results-h">
     <div class="wrap">
-      <div class="head head-row">
-        <div>
-          <p class="eyebrow">Clients</p>
-          <h2 id="clients-h">Trusted by businesses across five industries.</h2>
-        </div>
-        <p class="lede sm">Fitness, events, childcare, jewellery and skin care. Different customers, same goal: look the part and get more bookings.</p>
+      <div class="head">
+        <p class="eyebrow">Results</p>
+        <h2 id="results-h">Real businesses. Real numbers.</h2>
+        <p class="muted">Measured in our clients’ own systems. {resultsNote}</p>
       </div>
-      <ul class="logo-wall">
-        {clients.map((c) => (
-          <li class={`logo-tile ${c.wide ? 'wide' : ''}`} style={`--tile:${c.bg}`}>
-            {c.url ? (
-              <a class="lt-link" href={c.url} target="_blank" rel="noopener" aria-label={`Visit the ${c.name} website (opens in a new tab)`}>
-                <div class="lt-inner" data-name={c.name}>
-                  <img src={c.logo} alt={`${c.name} logo`} loading="lazy" decoding="async" referrerpolicy="no-referrer" />
-                  {c.mark && <span class="lt-mark">{c.mark}</span>}
-                </div>
-                <span class="lt-cap"><b>{c.name} <span class="lt-go" aria-hidden="true">↗</span></b><span>{c.industry}</span></span>
-              </a>
-            ) : (
-              <>
-                <div class="lt-inner" data-name={c.name}>
-                  <img src={c.logo} alt={`${c.name} logo`} loading="lazy" decoding="async" referrerpolicy="no-referrer" />
-                  {c.mark && <span class="lt-mark">{c.mark}</span>}
-                </div>
-                <span class="lt-cap"><b>{c.name}</b>{c.industry}</span>
-              </>
-            )}
+      <div class="results-grid">
+        <ResultCard label={ecommerceCase.label} value={ecommerceCase.headline.value} text={ecommerceCase.headline.text} rows={ecommerceCase.rows} note={ecommerceCase.note} />
+        <ResultCard label={`${clinicCase.label} · ${clinicCase.built}`} value={clinicCase.headline.value} text={`${clinicCase.headline.text} No ads running.`} rows={clinicCase.rows} />
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section" id="problems" aria-labelledby="problems-h">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">The problems we fix</p>
+        <h2 id="problems-h">Which one sounds like you?</h2>
+      </div>
+      <ul class="problems">
+        {problems.map((p) => (
+          <li>
+            <a href={`/book?goal=${encodeURIComponent(p.goal)}`}>
+              <h3>{p.q}</h3>
+              <p class="fixwith">We fix it with: <b>{p.fix}</b></p>
+              <p>{p.d}</p>
+              {p.proof && <p class="proof">{p.proof}</p>}
+              <span class="tile-link">That’s me <Icon name="arrow" /></span>
+            </a>
           </li>
         ))}
-        <li class="logo-tile wide next-tile">
-          <a href="/contact" class="nt-inner">
-            <span class="nt-plus" aria-hidden="true">+</span>
-            <span class="nt-t">Your business next?</span>
-            <span class="nt-s">Let's build something you're proud to show off.</span>
+        <li class="other">
+          <a href="/book">
+            <h3>Something else?</h3>
+            <p>Tell us what’s going on. If we can’t fix it, we’ll tell you who can.</p>
+            <span class="tile-link">Tell me what’s not working <Icon name="arrow" /></span>
           </a>
         </li>
       </ul>
     </div>
   </section>
 
-  <!-- STATS -->
-  <section class="stats-sec" aria-label="Numbers">
-    <div class="wrap">
-      <dl class="stats">
-        {stats.map((s) => (
-          <div class="stat">
-            <dt>{s.label}</dt>
-            <dd class="num">{s.prefix}<span class="count" data-to={s.value}>{s.value}</span>{s.suffix}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-  </section>
-
-  <!-- SERVICES -->
-  <section class="section" id="services" aria-labelledby="svc-h">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">What I build</p>
-        <h2 id="svc-h">Everything your business needs to look good and run smoothly.</h2>
-        <p class="lede">Pick one thing or the whole lot. It all works together because the same person builds it.</p>
-      </div>
-      <ul class="svc-grid">
-        {services.map((s, i) => (
-          <li class="svc">
-            <span class="svc-n num">{String(i + 1).padStart(2, '0')}</span>
-            <span class="svc-ic"><Icon name={s.icon} /></span>
-            <h3>{s.title}</h3>
-            <p>{s.line}</p>
-            <ul class="svc-items">{s.items.map((it) => <li>{it}</li>)}</ul>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <!-- SYSTEMS SHOWCASE -->
-  <section class="section systems">
-    <div class="wrap sys-grid">
-      <div class="sys-copy">
-        <p class="eyebrow">Systems</p>
-        <h2>Stop running your business from WhatsApp and spreadsheets.</h2>
-        <p class="lede">I build booking systems, CRMs and back offices around the way you already work. Enquiries get answered, bookings land in the diary, and nothing falls through the cracks.</p>
-        <ul class="ticks">
-          <li>Every enquiry from your website, Instagram, Facebook and WhatsApp in one place</li>
-          <li>Instant replies and reminders that run on their own</li>
-          <li>Your services, staff, prices and rules, not someone else's template</li>
-        </ul>
-      </div>
-      <div class="board-wrap" data-r>
-        <CrmBoard />
-        <div class="toast" aria-hidden="true">
-          <span class="toast-dot"></span>
-          <div class="toast-body">
-            <span class="toast-tag">Example</span>
-            <span class="toast-t">New enquiry: website quote</span>
-            <span class="toast-s">Replied in 38 s, call booked Thu 10:00</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WORK -->
-  <section class="section work" id="work">
-    <div class="wrap">
-      <div class="head head-row">
-        <div>
-          <p class="eyebrow">Selected work</p>
-          <h2>Recent builds.</h2>
-        </div>
-        <a class="btn btn-ghost" href="/work">All work <Icon name="arrow" /></a>
-      </div>
-      <div class="feature">
-        <div class="feature-copy">
-          <span class="tag">Featured build</span>
-          <h3>{featured.name}</h3>
-          <p>{featured.summary}</p>
-          <ul class="bo-list">
-            <li>Quote requests by email and WhatsApp</li>
-            <li>Admin portal with its own login</li>
-            <li>Services, prices and packages edited in-house</li>
-            <li>Photo uploads and Google reviews on autopilot</li>
-          </ul>
-          <div class="feature-links">
-            <a class="btn btn-primary" href={`/work/${featured.slug}`}>How I built it <Icon name="arrow" /></a>
-            <a class="btn btn-ghost" href={featured.url} target="_blank" rel="noopener">Visit {featured.urlLabel} <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-        <a class="feature-shots" href={`/work/${featured.slug}`} aria-label={`How I built ${featured.name}`}>
-          {featured.shots.slice(0, 2).map((sh, i) => <Phone src={sh.src} alt={sh.alt} crop class={`fs fs${i}`} />)}
-        </a>
-      </div>
-      <div class="work-grid">
-        {others.map((p) => <ProjectCard p={p} />)}
-      </div>
-    </div>
-  </section>
-
-  <!-- PROCESS -->
-  <section class="section process">
+  <section class="section alt" id="how" aria-labelledby="how-h">
     <div class="wrap">
       <div class="head">
         <p class="eyebrow">How it works</p>
-        <h2>From first message to live, without the headaches.</h2>
+        <h2 id="how-h">The In Motion System</h2>
+        <p class="muted">Three parts. Each one fixes a place where businesses lose clients.</p>
       </div>
-      <ol class="proc">
-        {process.map((s, i) => (
-          <li><span class="proc-n num">{String(i + 1).padStart(2, '0')}</span><h3>{s.t}</h3><p>{s.d}</p></li>
-        ))}
+      <ol class="system">
+        {system.map((s) => <li><h3>{s.t}</h3><p>{s.d}</p><p class="fix">Fixes: {s.fix}</p></li>)}
       </ol>
     </div>
   </section>
 
-  <!-- ABOUT -->
-  <section class="section about" id="about" aria-labelledby="about-h">
-    <div class="wrap about-grid">
-      <div class="about-photo" data-r>
-        <img src="/matt.webp" alt="Matthew Denton" width="720" height="960" loading="lazy" />
-        <span class="ph-tag">Matthew Denton<br /><small>Cape Town, South Africa</small></span>
-      </div>
-      <div class="about-copy">
-        <p class="eyebrow">About me</p>
-        <h2 id="about-h">Hi, I'm Matt. I build things that make businesses easier to run and easier to buy from.</h2>
-        <p class="lede">I'm a developer and designer from Cape Town. I build custom websites, booking systems, CRMs and back offices, design logos and brands, and run Meta ads, all under one roof.</p>
-        <p>My path here wasn't typical. I spent four years as an Advanced Life Support paramedic, led data and quality teams in AI operations, and owned a café. Each of those taught me something I bring to every project: stay calm, think in systems, and never forget there is a real person on the other side of the screen.</p>
-        <p>Today I work with fitness studios, party hire companies, childcare agencies, jewellery brands and skin clinics, and I run my own brand, <a href="/work/harlan">Harlan</a>, where I test everything with my own money first.</p>
-        <ol class="path">
-          {path.map((p) => (<li><span class="when">{p.when}</span><b>{p.what}</b><span class="why">{p.why}</span></li>))}
-        </ol>
-      </div>
-    </div>
+  <section class="section portfolio" id="work" aria-labelledby="work-h">
     <div class="wrap">
-      <ul class="vals">
-        {values.map((v) => (<li><h3>{v.t}</h3><p>{v.d}</p></li>))}
+      <div class="head"><p class="eyebrow">Selected work</p><h2 id="work-h">Built around the business, not a template.</h2><p class="muted">Explore real websites and the systems that make them useful.</p></div>
+      <div class="portfolio-grid">{featured.map(p => <ProjectCard p={p} />)}</div>
+      <a class="btn btn-ghost all-work" href="/work">Explore all our work</a>
+    </div>
+  </section>
+  {videoReviews.slice(0,1).map(r => <VideoReview r={r} heading="Hear it from a business owner." />)}
+  <section class="section-tight client-proof"><div class="wrap">
+    <div class="head"><h2>What our clients say.</h2></div>
+    {textReviews.slice(0,1).map(r => <TextReview r={r} />)}
+    <a class="btn btn-ghost all-work" href="/clients">Meet our clients</a>
+  </div></section>
+
+  <section class="section" id="services" aria-labelledby="services-h">
+    <div class="wrap">
+      <h2 id="services-h" class="sec-h">What we build</h2>
+      <ul class="services">
+        {services.map((s) => <li><a href={s.href}><h3>{s.t}</h3><p>{s.d}</p></a></li>)}
       </ul>
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section class="section faq">
-    <div class="wrap faq-grid">
+  <section class="section" id="who" aria-labelledby="who-h">
+    <div class="wrap">
       <div class="head">
-        <p class="eyebrow">Questions</p>
-        <h2>Good to know</h2>
+        <p class="eyebrow">Who we work with</p>
+        <h2 id="who-h">Businesses that live on enquiries and bookings.</h2>
       </div>
-      <div class="faq-list">
-        {faqs.map((f) => (
-          <details><summary>{f.q}</summary><p>{f.a}</p></details>
+      <ul class="tiles">
+        {businesses.map((i) => (
+          <li><a href={i.href}><h3>{i.title}</h3><p>{i.copy}</p><span class="tile-link">{i.link} <Icon name="arrow" /></span></a></li>
         ))}
+      </ul>
+      <p class="muted after">Not on the list? <a href="/book">Book a free call anyway.</a> We also work with salons, trades, event companies, cafés and more.</p>
+    </div>
+  </section>
+
+  <section class="section alt" id="about" aria-labelledby="about-h">
+    <div class="wrap about-grid">
+      <blockquote class="quote">
+        <p>“{clinicCase.quote}”</p>
+        <footer>{clinicCase.quoteBy}</footer>
+      </blockquote>
+      <div class="about">
+        <h2 id="about-h">You’ll work directly with me.</h2>
+        <p class="muted">I’m Matt, founder of In Motion Digital. Before this I was a paramedic and ran a café, so I know what it’s like to run a business where every client counts. I build around how your business actually works, from the first enquiry to the follow-up.</p>
       </div>
     </div>
   </section>
 
-  <CtaBand />
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap faq-wrap">
+      <h2 id="faq-h" class="sec-h">Questions people ask before the call</h2>
+      {faqs.map(({ q, a }) => <details><summary>{q}</summary><p>{a}</p></details>)}
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-h">
+    <div class="wrap cta-inner">
+      <h2 id="cta-h">Tell me what’s not working.</h2>
+      <p>Book a free 30-minute call. Bring your biggest problem, and leave knowing what to fix first.</p>
+      <div class="btn-row"><a class="btn" href="/book">Book a free call</a><a class="write-link" href={`mailto:${contact.email}`}>Prefer to email?</a></div>
+    </div>
+  </section>
 </Base>
 
-<script>
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Hero entrance, after the intro loader.
-  const start = () => document.documentElement.classList.add('hero-in');
-  if (document.documentElement.classList.contains('loading')) window.addEventListener('md:ready', start, { once: true });
-  else start();
-
-  // Rotating word in the headline.
-  const ws = Array.from(document.querySelectorAll<HTMLElement>('.rot .w'));
-  if (ws.length && !reduce) {
-    let i = 0;
-    setInterval(() => {
-      const cur = ws[i];
-      i = (i + 1) % ws.length;
-      cur.classList.remove('on');
-      cur.classList.add('off');
-      ws[i].classList.remove('off');
-      ws[i].classList.add('on');
-      setTimeout(() => cur.classList.remove('off'), 700);
-    }, 2400);
-  }
-
-  // Count-up numbers.
-  const counts = document.querySelectorAll<HTMLElement>('.count');
-  if (!reduce && 'IntersectionObserver' in window) {
-    counts.forEach((el) => (el.textContent = '0'));
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        const el = e.target as HTMLElement;
-        io.unobserve(el);
-        const to = Number(el.dataset.to || 0);
-        const t0 = performance.now();
-        const tick = (t: number) => {
-          const p = Math.min(1, (t - t0) / 1700);
-          el.textContent = String(Math.round(to * (1 - Math.pow(1 - p, 3))));
-          if (p < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      });
-    }, { threshold: 0.6 });
-    counts.forEach((el) => io.observe(el));
-  }
-
-  // Spotlight that follows the pointer across service cards and logo tiles.
-  document.querySelectorAll<HTMLElement>('.svc, .logo-tile').forEach((card) => {
-    card.addEventListener('pointermove', (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      card.style.setProperty('--my', `${e.clientY - r.top}px`);
-    });
-  });
-
-  // Magnetic primary button.
-  if (!reduce && window.matchMedia('(pointer: fine)').matches) {
-    document.querySelectorAll<HTMLElement>('.magnet').forEach((b) => {
-      b.addEventListener('pointermove', (e) => {
-        const r = b.getBoundingClientRect();
-        b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.18}px, ${(e.clientY - r.top - r.height / 2) * 0.3}px)`;
-      });
-      b.addEventListener('pointerleave', () => (b.style.transform = ''));
-    });
-  }
-
-  // Live enquiry toast on the systems board.
-  const toast = document.querySelector<HTMLElement>('.toast');
-  const msgs = [
-    ['New enquiry: website quote', 'Replied in 38 s, call booked Thu 10:00'],
-    ['Instagram DM: jumping castle for Saturday?', 'Answered in 41 s, deposit paid'],
-    ['Booking reminder sent', 'Client confirmed Tue 14:30'],
-    ['Missed call at 19:12', 'Text-back sent, booked Sat 09:30'],
-  ];
-  if (toast) {
-    const t = toast.querySelector('.toast-t')!;
-    const s = toast.querySelector('.toast-s')!;
-    let i = 0;
-    const show = () => { t.textContent = msgs[i][0]; s.textContent = msgs[i][1]; toast.classList.add('show'); i = (i + 1) % msgs.length; };
-    if (reduce) show();
-    else {
-      const io = new IntersectionObserver((en) => {
-        if (!en[0].isIntersecting) return;
-        io.disconnect();
-        setTimeout(show, 1200);
-        setInterval(() => { toast.classList.remove('show'); setTimeout(show, 600); }, 5200);
-      }, { threshold: 0.4 });
-      io.observe(toast.parentElement!);
-    }
-  }
-
-  // Logo fallback: if a remote logo fails, show the name instead.
-  document.querySelectorAll<HTMLImageElement>('.logo-tile img').forEach((img) => {
-    const fail = () => { img.closest('.logo-tile')?.classList.add('no-img'); };
-    if (img.complete && img.naturalWidth === 0) fail();
-    img.addEventListener('error', fail);
-  });
-</script>
-
 <style>
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-  /* Hero */
-  .hero { position: relative; overflow: hidden; padding-block: clamp(48px, 7vw, 104px) 0; min-height: calc(100svh - 68px); display: flex; flex-direction: column; justify-content: space-between; gap: clamp(48px, 7vw, 96px); }
-  .hero-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-  .orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .55; }
-  .o1 { width: 46vw; height: 46vw; right: -10vw; top: -14vw; background: radial-gradient(circle, rgba(79,209,184,.5), transparent 65%); animation: float1 16s ease-in-out infinite alternate; }
-  .o2 { width: 34vw; height: 34vw; left: -12vw; bottom: -10vw; background: radial-gradient(circle, rgba(35,102,94,.6), transparent 65%); animation: float2 20s ease-in-out infinite alternate; }
-  @keyframes float1 { to { transform: translate(-8vw, 10vw) scale(1.1); } }
-  @keyframes float2 { to { transform: translate(10vw, -6vw) scale(1.15); } }
-  .grid-lines { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%); }
-  .hero-inner { position: relative; z-index: 1; display: grid; gap: clamp(22px, 3vw, 34px); }
-  .avail { display: inline-flex; align-items: center; gap: 10px; justify-self: start; font-size: .9rem; font-weight: 600; color: var(--ink); border: 1px solid var(--line); background: rgba(255,255,255,.03); padding: 8px 14px; border-radius: 999px; }
-  .pulse { width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 0 0 rgba(61,220,132,.6); animation: pulse 2s infinite; }
-  @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(61,220,132,0); } 100% { box-shadow: 0 0 0 0 rgba(61,220,132,0); } }
-  .h-title { font-size: clamp(2.3rem, 0.9rem + 7vw, 6.4rem); font-weight: 750; letter-spacing: -0.045em; line-height: .98; max-width: none; display: grid; }
-  .ln { display: block; overflow: hidden; padding-bottom: .06em; }
-  .ln > span:not(.rot):not(.sr-only) { display: inline-block; }
-  .rot { position: relative; display: inline-grid; color: var(--accent); font-size: min(1em, 10.4vw); }
-  .rot .w { grid-area: 1 / 1; white-space: nowrap; transform: translateY(105%); opacity: 0; transition: transform .7s cubic-bezier(.2,.8,.2,1), opacity .7s ease; }
-  .rot .w.on { transform: translateY(0); opacity: 1; }
-  .rot .w.off { transform: translateY(-105%); opacity: 0; }
-  .hero-foot { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(24px, 4vw, 64px); align-items: end; margin-top: 8px; }
-  .hero-foot .lede { max-width: 52ch; }
-  .hero-foot .btn-row { justify-content: flex-end; }
-  .btn-big { padding: 17px 28px; font-size: 1.05rem; }
-  .btn :global(.icon) { width: 18px; height: 18px; }
-  @media (max-width: 860px) { .hero-foot { grid-template-columns: 1fr; } .hero-foot .btn-row { justify-content: flex-start; } }
-
-  /* Hero entrance */
-  @media (prefers-reduced-motion: no-preference) {
-    :global(html:not(.hero-in)) [data-h] { opacity: 0; transform: translateY(28px); }
-    [data-h] { transition: opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1); }
-    [data-h="2"] { transition-delay: .08s; } [data-h="3"] { transition-delay: .16s; } [data-h="4"] { transition-delay: .24s; } [data-h="5"] { transition-delay: .4s; }
+  .hero { padding-block: clamp(40px, 7vw, 96px) clamp(48px, 7vw, 96px); }
+  .hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(30px, 6vw, 80px); align-items: center; }
+  .hero-copy { display: grid; justify-items: start; gap: 22px; }
+  h1 { font-size: clamp(2.9rem, 6vw, 5.4rem); line-height: .98; letter-spacing: -.055em; }
+  h1 em { display: block; }
+  em { color: var(--accent); font-style: normal; }
+  .lede { max-width: 44ch; }
+  .founder-photo { margin: 0; display: grid; gap: 10px; }
+  .intro-video { position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: #000; aspect-ratio: 4 / 5; }
+  .intro-video video { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; }
+  .intro-video video.playing { object-fit: contain; }
+  .play { position: absolute; left: 50%; bottom: 20px; translate: -50% 0; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 18px 8px 8px; border: 0; border-radius: 999px; background: rgba(9,11,10,.82); color: var(--ink); font: 650 .98rem var(--f-body); cursor: pointer; white-space: nowrap; backdrop-filter: blur(6px); }
+  .play:hover .play-icon { transform: scale(1.06); }
+  .play-icon { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); transition: transform .15s; }
+  .play-icon svg { width: 18px; height: 18px; margin-left: 2px; }
+  .play[hidden] { display: none; }
+  figcaption { font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .muted { color: var(--muted); }
+  .portfolio { border-bottom:1px solid var(--line); }
+  .portfolio-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+  .all-work { margin-top:28px; }
+  .client-proof { background:var(--bg-2); border-block:1px solid var(--line); }
+  @media(max-width:850px) { .portfolio-grid { grid-template-columns:1fr; } }
+  .band { background: #050706; border-block: 1px solid var(--line); padding-block: clamp(64px, 9vw, 120px); scroll-margin-top: 68px; }
+  .head h2 { font-size: clamp(2.2rem, 1.6rem + 3vw, 4rem); }
+  .results-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .tiles, .services, .system { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .problems { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .problems a { display: grid; align-content: start; gap: 12px; height: 100%; text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(22px, 3vw, 32px); transition: border-color .2s, transform .2s; }
+  .problems a:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .problems h3 { font-size: var(--step-2); line-height: 1.12; }
+  .problems p { color: var(--muted); }
+  .problems .fixwith { color: var(--ink); font-size: .95rem; }
+  .problems .fixwith b { color: var(--accent); }
+  .problems .proof { color: var(--ink); font-size: .92rem; font-weight: 600; border-left: 3px solid var(--accent); padding-left: 10px; }
+  .problems .tile-link { margin-top: auto; }
+  .problems .other a { background: transparent; border-style: dashed; }
+  .tiles a { display: grid; align-content: start; gap: 12px; height: 100%; text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(22px, 3vw, 32px); transition: border-color .2s, transform .2s; }
+  .tiles a:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .tiles h3, .system h3 { font-size: var(--step-2); }
+  .tiles p, .system p, .services p { color: var(--muted); }
+  .tile-link { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-weight: 650; }
+  .tile-link :global(svg) { width: 18px; height: 18px; }
+  .after { margin-top: 20px; }
+  .after a { color: var(--accent); }
+  .alt { background: var(--bg-2); border-block: 1px solid var(--line); }
+  .system { grid-template-columns: repeat(3, minmax(0, 1fr)); counter-reset: s; }
+  .system li { counter-increment: s; display: grid; align-content: start; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(22px, 3vw, 32px); }
+  .system li::before { content: counter(s, decimal-leading-zero); font-family: var(--f-display); font-weight: 700; font-size: 2.6rem; line-height: 1; color: var(--accent); }
+  .system .fix { color: var(--blush-ink); font-size: .92rem; font-weight: 600; }
+  .sec-h { font-size: var(--step-3); margin-bottom: clamp(24px, 4vw, 40px); }
+  .services { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; }
+  .services a { display: grid; gap: 6px; text-decoration: none; border-top: 2px solid var(--ink); padding-top: 16px; }
+  .services a:hover h3 { color: var(--accent); }
+  .services h3 { font-size: var(--step-1); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .quote { margin: 0; display: grid; gap: 16px; }
+  .quote p { font-family: var(--f-display); font-size: var(--step-2); line-height: 1.25; font-weight: 600; letter-spacing: -.02em; }
+  .quote footer { color: var(--muted); }
+  .about { display: grid; gap: 14px; }
+  .about h2 { font-size: var(--step-2); }
+  .faq-wrap { max-width: 860px; }
+  details { border-top: 1px solid var(--line); }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 650; font-size: var(--step-1); padding-block: 18px; }
+  details p { color: var(--muted); padding-bottom: 18px; max-width: 64ch; }
+  .cta { background: var(--accent); color: var(--accent-ink); padding-block: clamp(64px, 9vw, 112px); }
+  .cta-inner { display: grid; justify-items: center; text-align: center; gap: 18px; }
+  .cta h2 { font-size: clamp(2.4rem, 1.6rem + 4vw, 4.6rem); }
+  .cta p { max-width: 52ch; }
+  .cta .btn { background: var(--accent-ink); color: var(--ink); }
+  .write-link { display: inline-flex; align-items: center; min-height: 44px; }
+  @media (max-width: 900px) {
+    .hero-grid, .results-grid, .about-grid { grid-template-columns: 1fr; }
+    .tiles, .system, .problems { grid-template-columns: 1fr; }
+    .services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .founder-photo { max-width: 420px; }
   }
-
-  .ticker { position: relative; z-index: 1; border-block: 1px solid var(--line); padding-block: 18px; display: flex; overflow: hidden; background: rgba(255,255,255,.015); }
-  .tk-track { display: flex; flex-shrink: 0; gap: 36px; padding-right: 36px; animation: slide 40s linear infinite; }
-  .tk-track span { display: inline-flex; align-items: center; gap: 36px; font-family: var(--f-display); font-weight: 700; font-size: clamp(1.1rem, .9rem + 1vw, 1.7rem); letter-spacing: -0.02em; color: var(--muted); white-space: nowrap; }
-  .tk-track i { font-style: normal; color: var(--accent); font-size: .8em; }
-  @keyframes slide { to { transform: translateX(-100%); } }
-
-  /* Heads */
-  .head-row { display: flex; justify-content: space-between; align-items: end; gap: 16px 40px; max-width: none; flex-wrap: wrap; }
-  .head-row > div { display: grid; gap: 16px; max-width: 760px; }
-  .lede.sm { font-size: var(--step-0); max-width: 42ch; }
-
-  /* Clients */
-  .clients { padding-bottom: clamp(40px, 6vw, 72px); }
-  .logo-wall { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 1.6vw, 18px); }
-  .logo-tile { position: relative; display: grid; grid-template-rows: 1fr auto; border-radius: var(--radius); overflow: hidden; background: var(--surface); border: 1px solid var(--line); transition: transform .4s cubic-bezier(.2,.8,.2,1), border-color .3s; }
-  .logo-tile.wide { grid-column: span 2; }
-  .logo-tile:hover { transform: translateY(-6px); border-color: rgba(79,209,184,.35); }
-  .lt-inner { background: var(--tile); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: clamp(150px, 15vw, 200px); padding: clamp(18px, 3vw, 32px); position: relative; overflow: hidden; }
-  .lt-inner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,.22) 50%, transparent 70%); transform: translateX(-120%); transition: transform .9s ease; pointer-events: none; }
-  .logo-tile:hover .lt-inner::after { transform: translateX(120%); }
-  .lt-inner img { max-width: min(82%, 340px); max-height: 120px; width: auto; height: auto; object-fit: contain; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
-  .logo-tile:hover .lt-inner img { transform: scale(1.05); }
-  .lt-mark { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 1.35rem; color: #1e4e6e; letter-spacing: -0.01em; }
-  .logo-tile:not(.wide) .lt-inner img { max-height: 130px; }
-  .logo-tile[style*='#ffffff'] .lt-inner img, .logo-tile[style*='#fbf7f2'] .lt-inner img { max-height: 110px; }
-  .lt-cap { display: flex; justify-content: space-between; gap: 10px; padding: 12px 16px; font-size: .85rem; color: var(--muted); border-top: 1px solid var(--line); }
-  .lt-cap b { color: var(--ink); font-weight: 650; }
-  .lt-link { display: grid; grid-template-rows: 1fr auto; text-decoration: none; color: inherit; height: 100%; }
-  .lt-go { color: var(--accent); font-weight: 700; display: inline-block; transition: transform .3s; }
-  .logo-tile:hover .lt-go { transform: translate(3px, -3px); }
-  .no-img .lt-inner img { display: none; }
-  .no-img .lt-inner::before { content: attr(data-name); font-family: var(--f-display); font-weight: 750; font-size: 1.6rem; color: #fff; letter-spacing: -0.02em; }
-  .next-tile { border-style: dashed; border-color: rgba(79,209,184,.35); background: transparent; }
-  .nt-inner { display: grid; place-content: center; justify-items: center; gap: 8px; text-align: center; min-height: 100%; padding: clamp(24px, 3vw, 36px); text-decoration: none; color: var(--ink); grid-row: 1 / -1; }
-  .nt-plus { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; font-size: 1.8rem; color: var(--accent-ink); background: var(--accent); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
-  .next-tile:hover .nt-plus { transform: rotate(90deg) scale(1.08); }
-  .nt-t { font-family: var(--f-display); font-weight: 750; font-size: var(--step-2); letter-spacing: -0.03em; }
-  .nt-s { color: var(--muted); font-size: .9rem; }
-  .next-tile .nt-t { font-size: 1.35rem; }
-  .next-tile .nt-plus { width: 44px; height: 44px; font-size: 1.5rem; }
-  .logo-tile:not(.wide) .lt-cap { flex-direction: column; gap: 2px; }
-  @media (max-width: 900px) { .logo-wall { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 520px) { .lt-inner { min-height: 120px; padding: 16px; } .lt-inner img { max-height: 80px !important; } .lt-cap { flex-direction: column; gap: 2px; padding: 10px 12px; font-size: .8rem; } .lt-mark { font-size: 1rem; } }
-
-  /* Stats */
-  .stats-sec { padding-block: clamp(24px, 4vw, 48px) clamp(56px, 8vw, 104px); }
-  .stats { margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-  .stat { background: var(--bg-2); padding: clamp(22px, 3vw, 36px); display: flex; flex-direction: column-reverse; gap: 8px; }
-  .stat dd { margin: 0; font-family: var(--f-display); font-weight: 750; font-size: clamp(2.6rem, 1.4rem + 3.6vw, 4.4rem); line-height: 1; letter-spacing: -0.045em; background: linear-gradient(180deg, #fff, var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .stat dt { color: var(--muted); font-weight: 550; }
-  @media (max-width: 860px) { .stats { grid-template-columns: repeat(2, 1fr); } }
-
-  /* Services */
-  .svc-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 1.6vw, 18px); }
-  .svc { position: relative; display: grid; gap: 12px; align-content: start; padding: clamp(22px, 2.4vw, 30px); border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); overflow: hidden; transition: transform .4s cubic-bezier(.2,.8,.2,1), border-color .3s; isolation: isolate; }
-  .svc::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(79,209,184,.14), transparent 60%); opacity: 0; transition: opacity .3s; }
-  .svc:hover { transform: translateY(-6px); border-color: rgba(79,209,184,.35); }
-  .svc:hover::before { opacity: 1; }
-  .svc-n { position: absolute; top: 18px; right: 20px; font-size: .8rem; color: var(--muted); font-weight: 600; }
-  .svc-ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); margin-bottom: 6px; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
-  .svc:hover .svc-ic { transform: rotate(-8deg) scale(1.08); }
-  .svc-ic :global(.icon) { width: 24px; height: 24px; }
-  .svc h3 { font-size: 1.3rem; letter-spacing: -0.02em; }
-  .svc p { color: var(--muted); font-size: .97rem; }
-  .svc-items { list-style: none; margin: 4px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line); display: grid; gap: 6px; font-size: .9rem; color: var(--ink); }
-  .svc-items li { padding-left: 16px; position: relative; }
-  .svc-items li::before { content: ''; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-  @media (max-width: 1080px) { .svc-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 560px) { .svc-grid { grid-template-columns: 1fr; } }
-
-  /* Systems */
-  .systems { background: var(--bg-2); border-block: 1px solid var(--line); }
-  .sys-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(40px, 6vw, 88px); align-items: center; }
-  .sys-copy { display: grid; gap: 20px; }
-  .sys-copy h2 { font-size: var(--step-3); }
-  .ticks { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 12px; }
-  .ticks li { position: relative; padding-left: 32px; }
-  .ticks li::before { content: '✓'; position: absolute; left: 0; top: 1px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: .75rem; font-weight: 800; background: var(--accent-soft); color: var(--accent); }
-  @media (max-width: 960px) { .sys-grid { grid-template-columns: 1fr; } }
-  .board-wrap { position: relative; padding-bottom: 60px; }
-  .toast { position: absolute; left: clamp(-28px, -2vw, -12px); bottom: 0; z-index: 2; display: flex; gap: 12px; align-items: flex-start; background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px 12px 14px; box-shadow: 0 24px 48px -20px rgba(0,0,0,.8); max-width: 300px; opacity: 0; translate: 0 12px; transition: opacity .45s ease, translate .45s ease; pointer-events: none; }
-  .toast.show { opacity: 1; translate: 0 0; }
-  .toast-dot { flex: none; width: 10px; height: 10px; margin-top: 6px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 0 4px rgba(61,220,132,.18); }
-  .toast-body { display: grid; gap: 1px; line-height: 1.35; }
-  .toast-tag { font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-  .toast-t { font-family: var(--f-display); font-weight: 700; font-size: .98rem; letter-spacing: -0.01em; }
-  .toast-s { font-size: .88rem; color: var(--accent); font-weight: 600; }
-  @media (max-width: 960px) { .toast { left: 12px; max-width: calc(100% - 24px); } }
-
-  /* Work */
-  .feature { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; text-decoration: none; background: linear-gradient(135deg, #2a1520, #120f10); border: 1px solid var(--line); color: var(--ink); border-radius: var(--radius); padding: clamp(24px, 4vw, 56px); margin-bottom: clamp(40px, 5vw, 64px); overflow: hidden; transition: border-color .3s; }
-  .feature:hover { border-color: rgba(79,209,184,.35); }
-  .feature-copy { display: grid; gap: 14px; justify-items: start; }
-  .feature h3 { font-size: var(--step-3); }
-  .feature p { color: var(--muted); max-width: 46ch; }
-  .tag { font-size: .82rem; font-weight: 650; padding: 4px 10px; border-radius: 999px; background: #a5676b; color: #fff; }
-  .link { display: inline-flex; align-items: center; gap: 8px; font-weight: 650; color: var(--accent); }
-  .link :global(.icon) { width: 18px; height: 18px; transition: transform .25s; }
-  .feature:hover .link :global(.icon) { transform: translateX(4px); }
-  .bo-list { list-style: none; margin: 4px 0 6px; padding: 0; display: grid; gap: 8px; }
-  .bo-list li { position: relative; padding-left: 26px; color: var(--ink); }
-  .bo-list li::before { content: ''; position: absolute; left: 4px; top: .5em; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
-  .feature-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
-  .feature-shots { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 2vw, 24px); align-items: start; }
-  .feature-shots :global(.fs) { transition: transform .6s cubic-bezier(.2,.8,.2,1); }
-  .feature-shots :global(.fs1) { margin-top: 36px; }
-  .feature:hover .feature-shots :global(.fs0) { transform: translateY(-10px) rotate(-1.5deg); }
-  .feature:hover .feature-shots :global(.fs1) { transform: translateY(-4px) rotate(1.5deg); }
-  .work-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(24px, 3vw, 40px); }
-  @media (max-width: 860px) { .feature { grid-template-columns: 1fr; } }
-  @media (max-width: 960px) { .work-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 620px) { .work-grid { grid-template-columns: 1fr; } }
-
-  /* Process */
-  .process { padding-top: 0; }
-  .proc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(16px, 2vw, 24px); counter-reset: p; }
-  .proc li { position: relative; display: grid; gap: 10px; align-content: start; padding-top: 26px; border-top: 1px solid var(--line); }
-  .proc li::before { content: ''; position: absolute; left: 0; top: -1px; height: 2px; width: 0; background: var(--accent); transition: width 1s cubic-bezier(.2,.8,.2,1) var(--d, 0ms); }
-  .proc :global(li.in)::before, :global(html:not(.reveal-on)) .proc li::before { width: 100%; }
-  .proc-n { font-family: var(--f-display); font-weight: 750; font-size: 2.4rem; letter-spacing: -0.04em; color: var(--accent); line-height: 1; }
-  .proc h3 { font-size: var(--step-1); letter-spacing: -0.02em; }
-  .proc p { color: var(--muted); }
-  @media (max-width: 900px) { .proc { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 520px) { .proc { grid-template-columns: 1fr; } }
-
-  /* About */
-  .about { background: var(--bg-2); border-block: 1px solid var(--line); }
-  .about-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(36px, 6vw, 88px); align-items: start; }
-  .about-photo { position: sticky; top: 100px; border-radius: calc(var(--radius) + 6px); overflow: hidden; border: 1px solid var(--line); }
-  .about-photo img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; filter: grayscale(.15) contrast(1.05); transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
-  .about-photo:hover img { transform: scale(1.04); }
-  .ph-tag { position: absolute; left: 16px; bottom: 16px; background: rgba(9,11,10,.75); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--line); padding: 10px 14px; border-radius: 12px; font-family: var(--f-display); font-weight: 700; line-height: 1.25; }
-  .ph-tag small { font-family: var(--f-body); font-weight: 500; color: var(--muted); font-size: .82rem; }
-  .about-copy { display: grid; gap: 18px; }
-  .about-copy h2 { font-size: var(--step-3); }
-  .about-copy > p:not(.eyebrow):not(.lede) { color: var(--muted); }
-  .about-copy a { color: var(--accent); }
-  .path { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 0; border-left: 1px solid var(--line); }
-  .path li { position: relative; display: grid; gap: 2px; padding: 0 0 20px 22px; }
-  .path li::before { content: ''; position: absolute; left: -5px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--bg-2); border: 2px solid var(--accent); }
-  .path li:last-child::before { background: var(--accent); }
-  .when { font-size: .8rem; font-weight: 650; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
-  .path b { font-family: var(--f-display); font-size: 1.12rem; letter-spacing: -0.015em; }
-  .why { color: var(--muted); font-size: .95rem; }
-  .vals { list-style: none; margin: clamp(48px, 6vw, 80px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 1.6vw, 18px); }
-  .vals li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(20px, 2.4vw, 28px); display: grid; gap: 8px; align-content: start; }
-  .vals h3 { font-size: 1.15rem; letter-spacing: -0.015em; }
-  .vals p { color: var(--muted); font-size: .95rem; }
-  @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } .about-photo { position: relative; top: 0; max-width: 420px; } .vals { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 520px) { .vals { grid-template-columns: 1fr; } }
-
-  /* FAQ */
-  .faq-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(24px, 5vw, 72px); align-items: start; }
-  .faq-list { border-top: 1px solid var(--line); }
-  details { border-bottom: 1px solid var(--line); }
-  summary { cursor: pointer; list-style: none; padding: 22px 44px 22px 0; font-family: var(--f-display); font-weight: 650; font-size: var(--step-1); letter-spacing: -0.015em; position: relative; transition: color .2s; }
-  summary:hover { color: var(--accent); }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: '+'; position: absolute; right: 4px; top: 50%; translate: 0 -50%; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-size: 1.2rem; color: var(--accent); transition: rotate .25s ease, background .25s; }
-  details[open] summary::after { rotate: 45deg; background: var(--accent-soft); }
-  details p { color: var(--muted); padding-bottom: 22px; max-width: 62ch; }
-  @media (max-width: 860px) { .faq-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .services { grid-template-columns: 1fr; } }
 </style>

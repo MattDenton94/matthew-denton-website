@@ -1,0 +1,32 @@
+---
+interface Props {
+  label: string;
+  value: string;
+  text: string;
+  rows: { label: string; value: string }[];
+  note?: string;
+}
+const { label, value, text, rows, note } = Astro.props;
+---
+<article class="result-card">
+  <p class="rc-label">{label}</p>
+  <p class="rc-value num">{value}</p>
+  <p class="rc-text">{text}</p>
+  <dl>
+    {rows.map((r) => <div><dt>{r.label}</dt><dd class="num">{r.value}</dd></div>)}
+  </dl>
+  {note && <p class="rc-note">{note}</p>}
+</article>
+
+<style>
+  .result-card { display: grid; align-content: start; gap: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(22px, 3vw, 36px); }
+  .rc-label { font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .rc-value { font-family: var(--f-display); font-weight: 700; font-size: clamp(3.4rem, 7vw, 6rem); line-height: .92; letter-spacing: -.05em; color: var(--accent); }
+  .rc-text { font-size: var(--step-1); line-height: 1.35; }
+  dl { margin: 0; border-top: 1px solid var(--line); }
+  dl div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: .95rem; }
+  dl div:last-child { border-bottom: 0; }
+  dt { color: var(--muted); }
+  dd { margin: 0; font-weight: 650; white-space: nowrap; }
+  .rc-note { font-size: .85rem; color: var(--muted); }
+</style>

@@ -2,27 +2,59 @@
 import Base from '../../layouts/Base.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import ResultCard from '../../components/ResultCard.astro';
+import { ecommerceCase, resultsNote } from '../../data/proof';
 import { projects } from '../../data/site';
+const featured = ['adamant-aesthetics','creative-pearls','party-starters'].map(slug => projects.find(p => p.slug === slug)!);
+const other = projects.filter(p => ['nafts','tnt-fitness'].includes(p.slug));
+const archive = projects.filter(p => ['harlan','my-au-pairs'].includes(p.slug));
 ---
-<Base title="Work | Matthew Denton" description="Websites, booking flows, branding and ads for Harlan, Creative Pearls, TNT Fitness, Nautical Aerial & Fitness and more.">
-  <section class="section">
+<Base title="Client Work & Digital Systems | In Motion Digital" description="Explore real websites, booking systems, Shopify stores, quote builders and back offices built by In Motion Digital.">
+  <header class="section-tight portfolio-hero">
     <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">Work</p>
-        <h1>Recent work.</h1>
-        <p class="lede">My own brand and clients across events, skin care, childcare, fitness and jewellery. Different businesses, same job: look the part and turn visitors into customers.</p>
-      </div>
-      <div class="grid">
-        {[...projects].sort((a, b) => (a.slug === 'party-starters' ? -1 : b.slug === 'party-starters' ? 1 : 0)).map((p) => <ProjectCard p={p} />)}
-      </div>
+      <p class="eyebrow">Selected work</p>
+      <h1>Good-looking websites.<br/><em>Even better systems.</em></h1>
+      <p class="lede">From a clinic taking appointments to an events company managing quotes, here’s how we turn everyday business problems into digital systems that work.</p>
+      <div class="btn-row"><a class="btn btn-primary" href="#featured">Explore our work</a><a class="btn btn-ghost" href="/clients">Hear from our clients</a></div>
     </div>
+  </header>
+  <section class="section-tight performance" aria-labelledby="performance-h">
+    <div class="wrap performance-grid">
+      <div class="performance-copy">
+        <p class="eyebrow">Measured results</p>
+        <h2 id="performance-h">Growth beyond the launch.</h2>
+        <p>Real performance recorded in a client's own online store, shown anonymously to protect their privacy.</p>
+        <p class="muted">{resultsNote}</p>
+      </div>
+      <ResultCard label={ecommerceCase.label} value={ecommerceCase.headline.value} text={ecommerceCase.headline.text} rows={ecommerceCase.rows} note={ecommerceCase.note} />
+    </div>
+  </section>
+  <section class="section-tight" id="featured" aria-labelledby="featured-h">
+    <div class="wrap">
+      <div class="head"><h2 id="featured-h">Featured projects</h2><p>Three different businesses. Three solutions built around how they actually operate.</p></div>
+      <div class="features">{featured.map(p => <ProjectCard p={p} featured />)}</div>
+    </div>
+  </section>
+  <section class="section-tight" aria-labelledby="more-h">
+    <div class="wrap"><div class="head"><h2 id="more-h">More client work</h2></div><div class="grid">{other.map(p => <ProjectCard p={p} />)}</div></div>
+  </section>
+  <section class="section-tight archive" aria-labelledby="archive-h">
+    <div class="wrap"><div class="head"><h2 id="archive-h">Earlier builds</h2><p>Archived project examples. These screenshots show the original builds; the live sites may have changed.</p></div><div class="grid">{archive.map(p => <ProjectCard p={p} />)}</div></div>
   </section>
   <CtaBand />
 </Base>
 <style>
-  h1 { font-size: var(--step-4); max-width: 16ch; }
-  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(32px, 4vw, 56px) clamp(24px, 3vw, 40px); }
-  .grid > :global(:first-child) { grid-column: 1 / -1; }
-  .grid > :global(:first-child .stage) { aspect-ratio: 16 / 7; }
-  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } .grid > :global(:first-child .stage) { aspect-ratio: 4 / 3; } }
+  .portfolio-hero { background:radial-gradient(ellipse at 85% 15%, #4fd1b818, transparent 60%); border-bottom:1px solid var(--line); }
+  .portfolio-hero .wrap { display:grid; gap:24px; justify-items:start; }
+  h1 { font-size:var(--step-4); max-width:19ch; } em { color:var(--accent); font-style:normal; }
+  .lede { max-width:55ch; } .head p { color:var(--muted); max-width:64ch; }
+  #featured { scroll-margin-top:75px; }
+  .features,.grid { display:grid; gap:24px; }
+  .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .performance { background:var(--bg-2); border-bottom:1px solid var(--line); }
+  .performance-grid { display:grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap:clamp(24px, 5vw, 72px); align-items:center; }
+  .performance-copy { display:grid; gap:16px; max-width:42ch; }
+  .performance-copy > p:not(.eyebrow) { color:var(--muted); }
+  .archive { border-top:1px solid var(--line); background:var(--bg-2); }
+  @media(max-width:680px) { .performance-grid, .grid { grid-template-columns:1fr; } }
 </style>

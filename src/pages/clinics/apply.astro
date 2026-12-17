@@ -1,0 +1,224 @@
+---
+// Clinic application: one question per screen, then pick a call time on /book.
+// Answers go to the CRM (lead-intake) whether or not the clinic qualifies.
+import Base from '../../layouts/Base.astro';
+import { contact, CRM_INTAKE } from '../../data/site';
+
+const questions = [
+  { name: 'treatments', q: 'Which treatments bring in most of your revenue?', opts: ['Injectables', 'Laser and skin treatments', 'Facials and peels', 'Body treatments', 'A mix of these'] },
+  { name: 'revenue', q: 'Roughly what does the clinic bring in a month?', regional: true },
+  { name: 'new_clients', q: 'How many new clients do you see a month right now?', opts: ['Under 10', '10 to 30', '30 to 60', 'More than 60'] },
+  { name: 'open_slots', q: 'How many open appointment slots do you have a week?', opts: ['Under 10', '10 to 25', 'More than 25'] },
+  { name: 'booking_now', q: 'How do clients book with you today?', opts: ['Phone calls', 'Messages or DMs', 'Booking software', 'On my website'] },
+  { name: 'ad_budget', q: 'Can you put a monthly budget into ads, on top of our fee?', regional: true },
+  { name: 'start', q: 'How soon do you want to start?', opts: ['Within 30 days', 'In 1 to 3 months', 'Just exploring'] },
+];
+// Revenue bands and minimum ad spend per region (from the Clinic Growth System offer doc).
+// The first revenue band is below the minimum for the full package.
+const regions = {
+  US: { revenue: ['Under $30,000', '$30,000 to $75,000', '$75,000 to $150,000', 'Over $150,000'], ad: 'Yes, $1,500 a month or more', currency: 'USD' },
+  UK: { revenue: ['Under £25,000', '£25,000 to £60,000', '£60,000 to £120,000', 'Over £120,000'], ad: 'Yes, £1,000 a month or more', currency: 'GBP' },
+  ZA: { revenue: ['Under R100,000', 'R100,000 to R300,000', 'R300,000 to R600,000', 'Over R600,000'], ad: 'Yes, R5,000 a month or more', currency: 'ZAR' },
+};
+const countries = [['US', 'United States'], ['UK', 'United Kingdom'], ['ZA', 'South Africa'], ['Other', 'Somewhere else']];
+const total = questions.length + 2; // clinic name + questions + contact details
+---
+<Base title="See if we’re a fit | In Motion Digital" description="8 quick questions to see if the Clinic Growth System is a fit for your clinic." minimal noWhatsApp>
+  <section class="apply">
+    <div class="wrap inner">
+      <form id="app" novalidate>
+        <p class="count" id="count" aria-live="polite">Question 1 of {total - 1}</p>
+
+        <div class="step" data-step="1">
+          <h1 class="q">What’s your clinic called?</h1>
+          <label for="a-biz">Clinic name</label>
+          <input id="a-biz" name="business" autocomplete="organization" placeholder="e.g. Glow Skin Studio" />
+          <label for="a-site">Website or Instagram <span class="opt-l">Optional</span></label>
+          <input id="a-site" name="website" autocomplete="url" placeholder="e.g. glowskinstudio.com" />
+          <label for="a-country">Where is your clinic?</label>
+          <select id="a-country" name="country">
+            <option value="">Choose one</option>
+            {countries.map(([v, l]) => <option value={v}>{l}</option>)}
+          </select>
+        </div>
+
+        {questions.map((item, i) => (
+          <div class="step" data-step={i + 2} hidden>
+            <h2 class="q">{item.q}</h2>
+            <div class="opts" data-name={item.name}>
+              {item.regional
+                ? (item.name === 'revenue' ? [0, 1, 2, 3] : [0, 1]).map((i) => <button type="button" class="opt" data-i={i}></button>)
+                : (item.opts || []).map((o) => <button type="button" class="opt" data-value={o}>{o}</button>)}
+            </div>
+          </div>
+        ))}
+
+        <div class="step" data-step={total} hidden>
+          <h2 class="q">Where should we send your details?</h2>
+          <label for="a-name">Your name</label>
+          <input id="a-name" name="name" autocomplete="name" />
+          <label for="a-phone">Phone number</label>
+          <input id="a-phone" name="phone" type="tel" autocomplete="tel" placeholder="Include your country code" />
+          <label for="a-email">Email</label>
+          <input id="a-email" name="email" type="email" autocomplete="email" />
+          <input id="a-hp" name="company_url" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp" />
+        </div>
+
+        <div class="step done" data-step="no" hidden>
+          <h2 class="q">Thanks, we’ve got your answers.</h2>
+          <p>The full system works best for clinics with steady monthly revenue, at least 10 open slots a week and time to start soon. You’re not far off.</p>
+          <p>We can still build your website and online booking on their own. Book a call or message us and we’ll tell you honestly what makes sense right now.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" id="no-book" href="/book">Book a free call</a>
+            <a class="btn btn-ghost" id="no-mail" href="#">Email Matt</a>
+          </div>
+        </div>
+
+        <div class="step done" data-step="yes" hidden>
+          <h2 class="q">You look like a great fit.</h2>
+          <p>Taking you to pick a time for your free call…</p>
+          <p class="small">Not moving? <a id="yes-book" href="/book">Pick a time here</a>.</p>
+        </div>
+
+        <p class="err" id="err" role="alert" hidden></p>
+        <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+        <div class="nav-btns" id="nav-btns">
+          <button type="button" class="btn btn-ghost" id="back" hidden>Back</button>
+          <button type="button" class="btn btn-primary" id="next">Continue</button>
+        </div>
+      </form>
+      <p class="trust">Free and no obligation · We reply within 24 hours</p>
+    </div>
+  </section>
+</Base>
+
+<script is:inline define:vars={{ CRM_INTAKE, email: contact.email, total, regions }}>
+  const track = (ev, data) => { try { if (window.fbq) fbq('track', ev, data || {}); } catch (e) {} };
+  const $ = (id) => document.getElementById(id);
+  const form = $('app');
+  const steps = [...form.querySelectorAll('.step')];
+  const ans = {};
+  let cur = 1;
+  const region = () => regions[$('a-country').value] || regions.US; // "Other" uses US dollars
+  const fillRegional = () => {
+    const rg = region();
+    form.querySelectorAll('[data-name="revenue"] .opt').forEach((b) => { b.textContent = b.dataset.value = rg.revenue[+b.dataset.i]; });
+    form.querySelectorAll('[data-name="ad_budget"] .opt').forEach((b) => { b.textContent = b.dataset.value = +b.dataset.i === 0 ? rg.ad : 'Not yet, website and booking only'; });
+  };
+
+  form.querySelectorAll('.opts').forEach((group) => {
+    group.addEventListener('click', (e) => {
+      const b = e.target.closest('.opt'); if (!b) return;
+      group.querySelectorAll('.opt').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on');
+      ans[group.dataset.name] = b.dataset.value;
+      $('err').hidden = true;
+      setTimeout(() => go(), 180); // one tap moves on
+    });
+  });
+
+  const show = (id) => {
+    steps.forEach((s) => (s.hidden = s.dataset.step !== String(id)));
+    const n = typeof id === 'number';
+    $('bar').style.width = (n ? (id / total) * 100 : 100) + '%';
+    $('count').textContent = !n ? '' : id < total ? `Question ${id} of ${total - 1}` : 'Last step';
+    $('back').hidden = !(n && id > 1);
+    $('nav-btns').hidden = !n;
+    $('next').textContent = id === total ? 'See if we’re a fit' : 'Continue';
+    const focus = steps.find((s) => !s.hidden)?.querySelector('input, .opt, a');
+    if (focus) focus.focus({ preventScroll: true });
+  };
+  const fail = (msg) => { $('err').textContent = msg; $('err').hidden = false; };
+  const val = (id) => String($(id).value || '').trim();
+
+  const qs = new URLSearchParams(location.search);
+  const utm = (qs.get('utm_source') || '').toLowerCase();
+  const source = qs.get('fbclid') || ['facebook', 'fb', 'ig', 'instagram', 'meta'].includes(utm) ? 'Meta ad' : 'Website';
+  const summary = () => [
+    `Clinic: ${val('a-biz')}${val('a-site') ? ' (' + val('a-site') + ')' : ''}, ${$('a-country').selectedOptions[0].text}`,
+    `Main treatments: ${ans.treatments}`, `Monthly revenue: ${ans.revenue}`, `New clients a month: ${ans.new_clients}`,
+    `Open slots a week: ${ans.open_slots}`, `Books today by: ${ans.booking_now}`, `Ad budget: ${ans.ad_budget}`, `Start: ${ans.start}`,
+  ].join('\n');
+  const toCrm = (qualified) => {
+    try {
+      const d = new FormData();
+      const add = (k, v) => d.append(k, v || '');
+      add('name', val('a-name')); add('business', val('a-biz')); add('phone', val('a-phone')); add('email', val('a-email'));
+      add('source', source); add('campaign', qs.get('utm_campaign') || ''); add('region', $('a-country').value || 'Other'); add('qualified', qualified ? 'yes' : 'no');
+      add('company_url', val('a-hp')); add('business_type', 'Clinic'); add('current_website', val('a-site'));
+      add('ad_budget', ans.ad_budget); add('start', ans.start);
+      Object.entries(ans).forEach(([k, v]) => add('clinic_' + k, v));
+      add('message', `Clinic Growth System application (${qualified ? 'qualified' : 'not a fit yet'}).\n` + summary());
+      fetch(CRM_INTAKE, { method: 'POST', body: d, keepalive: true }).catch(() => {});
+    } catch (e) { /* never block the next step */ }
+  };
+
+  const go = () => {
+    if (cur === 1) {
+      if (!val('a-biz')) return fail('Add your clinic name.');
+      if (!$('a-country').value) return fail('Choose where your clinic is.');
+      fillRegional();
+      track('InitiateCheckout');
+    } else if (cur < total) {
+      const name = steps.find((s) => s.dataset.step === String(cur)).querySelector('.opts').dataset.name;
+      if (!ans[name]) return fail('Pick one to continue.');
+    } else {
+      if (!val('a-name')) return fail('Add your name.');
+      if (val('a-phone').replace(/\D/g, '').length < 9) return fail('Add a phone number we can reach you on.');
+      if (!/^\S+@\S+\.\S+$/.test(val('a-email'))) return fail('Add an email address for your call invite.');
+      const fit = ans.revenue !== region().revenue[0] && ans.open_slots !== 'Under 10' && ans.start !== 'Just exploring';
+      toCrm(fit);
+      const book = '/book?' + new URLSearchParams({
+        name: val('a-name'), business: val('a-biz'), email: val('a-email'),
+        goal: 'Clinic Growth System', industry: 'Aesthetics & skin', utm_source: qs.get('utm_source') || '', utm_campaign: qs.get('utm_campaign') || '',
+      });
+      if (fit) {
+        track('Lead', { content_name: 'clinic_growth_system', currency: region().currency });
+        $('yes-book').href = book;
+        show('yes');
+        setTimeout(() => { location.href = book; }, 1200);
+      } else {
+        track('Contact', { content_name: 'clinic_not_fit_yet' });
+        $('no-book').href = book;
+        $('no-mail').href = `mailto:${email}?subject=${encodeURIComponent('Clinic application: ' + val('a-biz'))}&body=${encodeURIComponent('Hi Matt, I filled in the clinic application.\n\n' + summary())}`;
+        show('no');
+      }
+      return;
+    }
+    cur += 1; show(cur);
+  };
+
+  $('next').addEventListener('click', go);
+  $('back').addEventListener('click', () => { if (cur > 1) { cur -= 1; show(cur); } });
+  form.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); go(); } });
+  show(1);
+</script>
+
+<style>
+  .apply { padding-block: clamp(40px, 8vw, 96px); min-height: 70vh; }
+  .inner { max-width: 640px; display: grid; gap: 18px; }
+  form { display: grid; gap: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(22px, 4vw, 40px); }
+  .count { font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); min-height: 1em; }
+  .step { display: grid; gap: 12px; }
+  .q { font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.4rem); line-height: 1.1; margin-bottom: 6px; }
+  label { font-weight: 600; font-size: .95rem; margin-top: 4px; }
+  .opt-l { color: var(--muted); font-weight: 400; }
+  input, select { font: inherit; color: var(--ink); background: var(--bg); border: 1.5px solid var(--line); border-radius: 12px; padding: 14px 16px; min-height: 52px; }
+  input:focus, select:focus { border-color: var(--accent); outline: none; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .opts { display: grid; gap: 10px; }
+  .opt { text-align: left; font: inherit; font-size: 1.02rem; color: var(--ink); background: var(--bg); border: 1.5px solid var(--line); border-radius: 12px; padding: 16px 18px; min-height: 56px; cursor: pointer; transition: border-color .15s, background-color .15s; }
+  .opt:hover { border-color: var(--muted); }
+  .opt.on { border-color: var(--accent); background: var(--accent-soft); }
+  .done p { color: var(--muted); }
+  .small { font-size: .9rem; }
+  .small a { color: var(--accent); }
+  .err { color: var(--blush-ink); font-weight: 600; }
+  .bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 12%; background: var(--accent); transition: width .3s ease; }
+  .nav-btns { display: flex; justify-content: space-between; gap: 12px; }
+  .nav-btns #next { margin-left: auto; }
+  .nav-btns[hidden], .step[hidden], #back[hidden] { display: none; }
+  button.btn { cursor: pointer; }
+  .trust { text-align: center; color: var(--muted); font-size: .9rem; }
+</style>

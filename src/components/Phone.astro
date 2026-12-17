@@ -1,9 +1,10 @@
 ---
+import { dims } from '../lib/img';
 interface Props { src: string; alt: string; class?: string; crop?: boolean; eager?: boolean }
 const { src, alt, class: cls = '', crop = false, eager = false } = Astro.props;
 ---
 <figure class={`phone ${crop ? 'crop' : ''} ${cls}`}>
-  <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  <img src={src} alt={alt} {...dims(src)} loading={eager ? 'eager' : 'lazy'} decoding="async" />
 </figure>
 <style>
   .phone {
