@@ -27,10 +27,10 @@ export const socials: { label: string; url: string }[] = [
   // { label: 'LinkedIn', url: 'https://www.linkedin.com/company/...' },
 ];
 
-/* Form submissions also land in the CRM as leads (Supabase function "lead-intake"). */
-export const CRM_INTAKE = 'https://qnabommmawrfnpiekcqz.supabase.co/functions/v1/lead-intake';
-/* Discovery call bookings on /book: free times, booking, cancelling (Supabase function "booking"). */
-export const BOOKING_API = 'https://qnabommmawrfnpiekcqz.supabase.co/functions/v1/booking';
+/* Form submissions also land in the CRM as leads (Supabase function "imd-lead-intake", new CRM). */
+export const CRM_INTAKE = 'https://qnabommmawrfnpiekcqz.supabase.co/functions/v1/imd-lead-intake';
+/* Free growth audit bookings on /book: free times, booking, cancelling (Supabase function "imd-booking", new CRM). */
+export const BOOKING_API = 'https://qnabommmawrfnpiekcqz.supabase.co/functions/v1/imd-booking';
 
 export const wa = (text = "Hi In Motion Digital, I'd like to chat about a project for my business.") =>
   `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(text)}`;
