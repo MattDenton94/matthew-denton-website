@@ -114,10 +114,12 @@ body { background-image: radial-gradient(1200px 600px at 85% -10%, rgba(79,209,1
 .menu-btn { display: none; background: none; border: 1.5px solid var(--line); border-radius: 999px; padding: 8px 14px; font: 600 0.9rem var(--f-body); color: var(--ink); cursor: pointer; }
 @media (max-width: 820px) {
   .menu-btn { display: inline-flex; }
-  .nav-links { display: none; position: absolute; left: 0; right: 0; top: 68px; flex-direction: column; align-items: stretch; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px var(--gutter) 20px; }
+  .nav-links { display: none; position: absolute; left: 0; right: 0; top: 68px; height: calc(100vh - 68px - env(safe-area-inset-top, 0px)); height: calc(100dvh - 68px - env(safe-area-inset-top, 0px)); overflow-y: auto; overscroll-behavior: contain; flex-direction: column; align-items: stretch; gap: 0; background: var(--bg); border-top: 1px solid var(--line); padding: 8px var(--gutter) calc(28px + env(safe-area-inset-bottom, 0px)); }
+  body.menu-open { overflow: hidden; }
+  body.menu-open .nav { background: var(--bg); }
   .nav-links.open { display: flex; }
   .nav-links li a { display: block; padding: 12px 0; font-size: 1.1rem; }
-  .nav-links .btn { margin-top: 8px; justify-content: center; }
+  .nav-links .btn { margin-top: 8px; justify-content: center; text-align: center; }
 }
 
 /* Chips */

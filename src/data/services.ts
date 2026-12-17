@@ -208,7 +208,7 @@ export const servicePages: ServicePage[] = [
       'Owners who would rather run their business than learn Ads Manager',
     ],
     steps: [
-      { t: 'Strategy call', d: 'We look at your offer, your customers, your budget and what has or has not worked before.' },
+      { t: 'Free growth audit', d: 'We look at your offer, your customers, your budget and what has or has not worked before.' },
       { t: 'Setup', d: 'We set up or fix your ad account, Pixel, tracking and lead capture.' },
       { t: 'Launch', d: 'Your first campaigns go live with several ad variations to test against each other.' },
       { t: 'Optimise and report', d: 'We keep improving the campaigns and send you a results report every month.' },
