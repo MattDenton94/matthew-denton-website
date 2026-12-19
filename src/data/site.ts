@@ -149,6 +149,20 @@ export const textReviews: TextReview[] = [
       "He's very nice to work with. I hope you make use of him.",
     ],
   },
+  {
+    /* Written feedback sent on WhatsApp, 19 Dec 2026, with permission to share and name the clinic. Trimmed only. */
+    name: 'Kerry-Ann',
+    role: 'Owner',
+    business: 'Adamant Aesthetics',
+    projectSlug: 'adamant-aesthetics',
+    initials: 'KA',
+    paragraphs: [
+      'I think the new system makes a big difference in accessibility. Clients can now Google the clinic, find the website and book directly without having to first contact me on WhatsApp and wait for a response.',
+      "It's a much smoother, more convenient process for both the client and myself. It removes a barrier to booking and makes the clinic accessible 24/7.",
+      "Messages coming in after hours or over weekends could easily get missed or delayed. There's always the possibility that someone would simply book elsewhere rather than wait for a response.",
+      'The automated reminder emails are definitely a useful feature. They make the process more professional and help keep appointments front of mind.',
+    ],
+  },
 ];
 
 export type Project = {
@@ -258,7 +272,7 @@ export const projects: Project[] = [
     ],
     results: [],
     brief:
-      'Kerry-Ann runs her clinic on her own. Clients had to message to ask about prices and times, and her old site did little to build trust. She wanted a site that shows her work and prices honestly, takes bookings while she is with a client, and lets her stay in control of her diary.',
+      'Kerry-Ann runs her clinic on her own. Most clients found her on Google, messaged her on WhatsApp, and were then sent to a separate booking link, so there was an extra step before anyone could book. Messages after hours and over weekends could be missed, and her old site did little to build trust. She wanted a site that shows her work and prices honestly, takes bookings while she is with a client, and lets her stay in control of her diary.',
     built: [
       { title: 'Online booking, built in', body: 'Clients pick their treatments, a free day and time, and add their details. The slot is held straight away and Kerry-Ann confirms each booking personally by email. Payment happens at the clinic.' },
       { title: 'Her own back office', body: 'A private admin area with its own login, where she manages bookings, treatments and prices, opening hours and time off, the before and after gallery, reviews and the text on the site.' },

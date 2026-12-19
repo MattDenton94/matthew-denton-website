@@ -1,14 +1,14 @@
 /* ---------- Case study stats ----------
    Source: the "proof/case-study-stats.md" doc in the In Motion Digital project (16 Dec 2026).
    Rules from that doc:
-   - Clinic: keep the client unnamed until the owner says yes ("Skin and laser clinic"). No location or currency, so it reads for any market.
+   - Clinic: Adamant Aesthetics. Kerry-Ann agreed in writing on WhatsApp (19 Dec 2026) to share her results and feedback and to name the clinic. No location or currency, so it reads for any market.
    - E-commerce case: always anonymous; never link results to a named project.
    - Show "Results from one client; yours will vary." wherever results appear. */
 
 export const resultsNote = 'Results from one client; yours will vary.';
 
 export const clinicCase = {
-  label: 'Skin and laser clinic',
+  label: 'Adamant Aesthetics · Skin and laser clinic',
   built: 'Website, booking system and back office',
   window: 'First 5 weeks after launch, no ads running',
   headline: { value: '2 in 3', text: 'bookings now come in online, without a single call or message.' },
@@ -27,7 +27,9 @@ export const clinicCase = {
     { label: 'Earliest and latest booking', value: '5am · 11pm' },
   ],
   quote: 'It was a breath of fresh air to deal with a service provider who is genuine.',
-  quoteBy: 'Clinic owner',
+  quoteBy: 'Kerry-Ann, owner of Adamant Aesthetics',
+  /* Her written feedback, 19 Dec 2026, trimmed only. */
+  clinicQuote: 'It removes a barrier to booking and makes the clinic accessible 24/7.',
 };
 
 export const ecommerceCase = {
